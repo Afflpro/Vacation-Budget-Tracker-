@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Voice Engine — Agri-Predictor Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #F4F7F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAF9;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0F172A;
+      --muted: #64748B;
+      --forest: #0B6B3A;
+      --forest-dark: #064E29;
+      --forest-soft: rgba(11, 107, 58, 0.09);
+      --saffron: #F59E0B;
+      --danger: #DC2626;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(860px 480px at 8% -6%, rgba(16, 185, 129, 0.11), transparent 62%),
+        radial-gradient(700px 420px at 94% 4%, rgba(245, 158, 11, 0.09), transparent 58%),
+        var(--bg);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6, 56, 31, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 13px 20px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10B981, #F59E0B);
+      display: grid;
+      place-items: center;
+      color: #052E16;
+    }
+    .brand h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: #A7F3D0;
+      font-weight: 500;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+    .live-pill.sarvam .live-dot {
+      background: #FBBF24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28);
+    }
+    .btn-link {
+      text-decoration: none;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.2px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease;
+    }
+    .btn-link:hover { background: rgba(255, 255, 255, 0.20); }
+    .btn-link svg { width: 14px; height: 14px; }
+
+    .wrap {
+      max-width: 920px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 28px -14px rgba(6, 56, 31, 0.14);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title svg { width: 18px; height: 18px; color: var(--forest); }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Provider Switcher Cards */
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .provider-card {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+    .provider-card:hover {
+      border-color: rgba(11, 107, 58, 0.45);
+      transform: translateY(-2px);
+    }
+    .provider-card.active {
+      border-color: var(--forest);
+      background: linear-gradient(155deg, rgba(11, 107, 58, 0.09) 0%, #FFFFFF 70%);
+      box-shadow: 0 12px 26px -12px rgba(11, 107, 58, 0.28);
+    }
+    .provider-card.sarvam.active {
+      border-color: #D97706;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.11) 0%, #FFFFFF 72%);
+      box-shadow: 0 12px 26px -12px rgba(217, 119, 6, 0.28);
+    }
+    .p-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .p-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .p-badge {
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.07);
+      color: var(--muted);
+    }
+    .provider-card.active .p-badge {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+    .provider-card.sarvam.active .p-badge {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+    .p-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .p-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .field label span.hint { font-weight: 500; color: var(--muted); font-size: 11.2px; }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(11, 107, 58, 0.13);
+    }
+    .key-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .key-row input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest-dark), var(--forest));
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(11, 107, 58, 0.55);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      color: #1C1917;
+      box-shadow: 0 8px 20px -8px rgba(245, 158, 11, 0.55);
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--forest); color: var(--forest); }
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      color: var(--danger);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .switch-row strong { font-size: 13px; display: block; }
+    .switch-row small { font-size: 11.8px; color: var(--muted); }
+    .toggle {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .toggle input:checked + .toggle-slider { background: var(--forest); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    .actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.8px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .status-box.show { display: block; }
+    .status-box.ok { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #065F46; }
+    .status-box.err { background: rgba(220, 38, 38, 0.09); border: 1px solid rgba(220, 38, 38, 0.30); color: #991B1B; }
+
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .preset-btn:hover { border-color: var(--forest); color: var(--forest); }
+    audio { width: 100%; margin-top: 12px; display: none; }
+    audio.show { display: block; }
+
+    @media (max-width: 680px) {
+      .provider-grid, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="sliders-horizontal" style="width:18px;height:18px;"></i></div>
+        <div>
+          <h1>Voice Engine Manager</h1>
+          <small>Private Admin Console &bull; Live Hot-Swap (Hidden from Main App)</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="live-pill" id="activeProviderPill">
+          <span class="live-dot"></span>
+          <span id="activeProviderText">Loading...</span>
+        </span>
+        <a href="/" target="_blank" class="btn-link">
+          <i data-lucide="external-link"></i> Open Main App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. ENGINE SWITCHER -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><i data-lucide="audio-waveform"></i> Active Speech Output Engine</div>
+          <div class="card-sub">Switch live between Microsoft Neural Speech (default) and Sarvam AI without restarting FastAPI.</div>
+        </div>
+      </div>
+
+      <div class="provider-grid">
+        <button type="button" class="provider-card" id="cardMicrosoft" onclick="selectProvider('microsoft')">
+          <div class="p-top">
+            <span class="p-name">Microsoft Neural Speech</span>
+            <span class="p-badge" id="badgeMicrosoft">Default</span>
+          </div>
+          <div class="p-desc">Existing Edge TTS engine (Madhur, Swara, Prabhat, Neerja). Free, reliable, zero API key needed.</div>
+          <div class="p-tags">
+            <span class="tag">Default Engine</span>
+            <span class="tag">HI + EN-IN</span>
+            <span class="tag">Zero Quota Cost</span>
+          </div>
+        </button>
+
+        <button type="button" class="provider-card sarvam" id="cardSarvam" onclick="selectProvider('sarvam')">
+          <div class="p-top">
+            <span class="p-name">Sarvam AI Voice (Bulbul)</span>
+            <span class="p-badge" id="badgeSarvam">Ready</span>
+          </div>
+          <div class="p-desc">Natural Indian-accent neural speech via Sarvam AI REST API with dedicated Hindi &amp; Indian English speakers.</div>
+          <div class="p-tags">
+            <span class="tag">Bulbul v2 / v3</span>
+            <span class="tag">API Key Managed</span>
+            <span class="tag">Auto-Fallback Safe</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. SARVAM CONFIGURATION -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><i data-lucide="key-round"></i> Sarvam AI API Key &amp; Voice Settings</div>
+          <div class="card-sub">Saved locally in <code>voice_config.json</code> (git-ignored). Changes take effect immediately on Kisan Sahayak AI.</div>
+        </div>
+        <span class="tag" id="keyStatusTag">API Key: Checking...</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field full">
+          <label>
+            <span>Sarvam AI API Subscription Key</span>
+            <span class="hint" id="maskedKeyHint">Leave blank to keep existing saved key</span>
+          </label>
+          <div class="key-row">
+            <input type="password" id="sarvamApiKey" placeholder="Paste your Sarvam API key here..." autocomplete="off" />
+            <button type="button" class="btn btn-outline" onclick="toggleKeyVis()" title="Show/Hide key" style="padding:10px 12px;">
+              <i data-lucide="eye" id="keyEyeIcon"></i>
+            </button>
+            <button type="button" class="btn btn-danger" onclick="clearSavedKey()" title="Remove saved key">
+              <i data-lucide="trash-2"></i> Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>Sarvam TTS Model</span><span class="hint">v2 is most stable</span></label>
+          <select id="sarvamModel" onchange="syncSpeakerHints()">
+            <option value="bulbul:v2">bulbul:v2 (Recommended Stable)</option>
+            <option value="bulbul:v3">bulbul:v3 (Latest Generation)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>
+            <span>Base Speech Pace</span>
+            <span class="hint" id="paceValLabel">1.00x</span>
+          </label>
+          <input type="range" id="sarvamPace" min="0.70" max="1.40" step="0.05" value="1.00" oninput="document.getElementById('paceValLabel').textContent = Number(this.value).toFixed(2) + 'x'" />
+        </div>
+
+        <div class="field">
+          <label><span>Hindi Speaker (hi-IN)</span><span class="hint">Or type custom name below</span></label>
+          <select id="speakerHi">
+            <option value="abhilash">Abhilash (Male — Warm)</option>
+            <option value="anushka">Anushka (Female — Clear)</option>
+            <option value="karun">Karun (Male — Deep)</option>
+            <option value="manisha">Manisha (Female — Natural)</option>
+            <option value="hitesh">Hitesh (Male — Crisp)</option>
+            <option value="vidya">Vidya (Female — Calm)</option>
+            <option value="arya">Arya (Female — Bright)</option>
+            <option value="shubh">Shubh (v3 Male)</option>
+            <option value="ritu">Ritu (v3 Female)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label><span>English Speaker (en-IN)</span><span class="hint">Used for English replies</span></label>
+          <select id="speakerEn">
+            <option value="anushka">Anushka (Female — Clear)</option>
+            <option value="abhilash">Abhilash (Male — Warm)</option>
+            <option value="manisha">Manisha (Female — Natural)</option>
+            <option value="karun">Karun (Male — Deep)</option>
+            <option value="hitesh">Hitesh (Male — Crisp)</option>
+            <option value="vidya">Vidya (Female — Calm)</option>
+            <option value="arya">Arya (Female — Bright)</option>
+            <option value="shubh">Shubh (v3 Male)</option>
+            <option value="ritu">Ritu (v3 Female)</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label><span>Custom Speaker Override (Optional)</span><span class="hint">Leave empty to use dropdowns above</span></label>
+          <input type="text" id="customSpeaker" placeholder="e.g. meera, pavithra, shubh (only if you want a custom Sarvam speaker ID)" />
+        </div>
+
+        <div class="field full">
+          <div class="switch-row">
+            <div>
+              <strong>Auto-Fallback to Microsoft Neural Speech</strong>
+              <small>If Sarvam API fails, times out, or runs out of credits, automatically speak via Microsoft Edge TTS.</small>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="autoFallback" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <span style="font-size:12px; color:var(--muted);" id="lastUpdatedMeta">Ready</span>
+        <button type="button" class="btn btn-primary" id="btnSaveConfig" onclick="saveConfig()">
+          <i data-lucide="save"></i> Save &amp; Apply Live
+        </button>
+      </div>
+      <div class="status-box" id="saveStatus"></div>
+    </section>
+
+    <!-- 3. LIVE TEST LAB -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title"><i data-lucide="volume-2"></i> Live Voice Test Bench</div>
+          <div class="card-sub">Compare Sarvam AI and Microsoft Speech side-by-side before switching the live app.</div>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="setTestText('hi')">Hindi Farmer Sample</button>
+        <button type="button" class="preset-btn" onclick="setTestText('en')">Indian English Sample</button>
+      </div>
+
+      <div class="field">
+        <textarea id="testText" rows="2">नमस्ते किसान भाई, प्रयागराज मंडी में आज गेहूँ का भाव 3267 रुपये प्रति क्विंटल है और मौसम छिड़काव के लिए बिल्कुल सुरक्षित है।</textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn btn-amber" id="btnTestSarvam" onclick="runVoiceTest('sarvam')">
+          <i data-lucide="sparkles"></i> Test Sarvam AI
+        </button>
+        <button type="button" class="btn btn-outline" id="btnTestMs" onclick="runVoiceTest('microsoft')">
+          <i data-lucide="mic"></i> Test Microsoft (Default)
+        </button>
+        <button type="button" class="btn btn-primary" id="btnTestActive" onclick="runVoiceTest('active')">
+          <i data-lucide="play"></i> Test Active Live Engine
+        </button>
+      </div>
+
+      <audio id="testAudioPlayer" controls></audio>
+      <div class="status-box" id="testStatus"></div>
+    </section>
+  </main>
+
+  <script>
+    let currentProvider = "microsoft";
+    let hasSavedKey = false;
+
+    function refreshIcons() {
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    }
+
+    function showBox(id, msg, ok = true) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `status-box show ${ok ? "ok" : "err"}`;
+    }
+
+    function renderProviderUI() {
+      const isSarvam = currentProvider === "sarvam";
+      document.getElementById("cardMicrosoft").classList.toggle("active", !isSarvam);
+      document.getElementById("cardSarvam").classList.toggle("active", isSarvam);
+      document.getElementById("badgeMicrosoft").textContent = !isSarvam ? "ACTIVE" : "Standby";
+      document.getElementById("badgeSarvam").textContent = isSarvam ? "ACTIVE" : "Standby";
+
+      const pill = document.getElementById("activeProviderPill");
+      pill.classList.toggle("sarvam", isSarvam);
+      document.getElementById("activeProviderText").textContent = isSarvam
+        ? "Sarvam AI Voice Active"
+        : "Microsoft Neural Active";
+    }
+
+    function selectProvider(prov) {
+      currentProvider = prov === "sarvam" ? "sarvam" : "microsoft";
+      renderProviderUI();
+      saveConfig();
+    }
+
+    function toggleKeyVis() {
+      const inp = document.getElementById("sarvamApiKey");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function setTestText(lang) {
+      const ta = document.getElementById("testText");
+      ta.value = lang === "en"
+        ? "Hello farmer! Live Agmarknet wheat price is 3,267 rupees per quintal, and the 3-day weather window is clear for spraying."
+        : "नमस्ते किसान भाई, प्रयागराज मंडी में आज गेहूँ का भाव 3267 रुपये प्रति क्विंटल है और मौसम छिड़काव के लिए बिल्कुल सुरक्षित है।";
+    }
+
+    function syncSpeakerHints() {
+      const model = document.getElementById("sarvamModel").value;
+      const hiSel = document.getElementById("speakerHi");
+      const enSel = document.getElementById("speakerEn");
+      if (model.startsWith("bulbul:v3")) {
+        if (!["shubh", "ritu"].includes(hiSel.value)) hiSel.value = "shubh";
+        if (!["shubh", "ritu"].includes(enSel.value)) enSel.value = "ritu";
+      } else {
+        if (["shubh", "ritu"].includes(hiSel.value)) hiSel.value = "abhilash";
+        if (["shubh", "ritu"].includes(enSel.value)) enSel.value = "anushka";
+      }
+    }
+
+    async function loadConfig() {
+      try {
+        const res = await fetch("/api/manage/voice-config");
+        const cfg = await res.json();
+        currentProvider = cfg.provider || "microsoft";
+        hasSavedKey = !!cfg.has_api_key;
+
+        document.getElementById("sarvamModel").value = cfg.sarvam_model || "bulbul:v2";
+        document.getElementById("speakerHi").value = cfg.sarvam_speaker_hi || "abhilash";
+        document.getElementById("speakerEn").value = cfg.sarvam_speaker_en || "anushka";
+        document.getElementById("customSpeaker").value = cfg.custom_speaker || "";
+        document.getElementById("sarvamPace").value = Number(cfg.sarvam_pace || 1.0).toFixed(2);
+        document.getElementById("paceValLabel").textContent = Number(cfg.sarvam_pace || 1.0).toFixed(2) + "x";
+        document.getElementById("autoFallback").checked = cfg.auto_fallback !== false;
+
+        document.getElementById("keyStatusTag").textContent = hasSavedKey
+          ? `API Key Saved (${cfg.masked_key})`
+          : "API Key: Not Set";
+        document.getElementById("maskedKeyHint").textContent = hasSavedKey
+          ? `Saved key: ${cfg.masked_key} (leave blank to keep, or paste new key to replace)`
+          : "Paste your Sarvam AI api-subscription-key";
+        document.getElementById("lastUpdatedMeta").textContent = cfg.updated_at
+          ? `Last saved: ${cfg.updated_at}`
+          : "Using default Microsoft Neural Speech";
+
+        renderProviderUI();
+      } catch (e) {
+        showBox("saveStatus", "Could not load voice configuration from server.", false);
+      }
+    }
+
+    async function saveConfig(clearKey = false) {
+      const btn = document.getElementById("btnSaveConfig");
+      btn.disabled = true;
+      const newKey = document.getElementById("sarvamApiKey").value.trim();
+
+      if (currentProvider === "sarvam" && !hasSavedKey && !newKey && !clearKey) {
+        showBox("saveStatus", "Tip: Switched to Sarvam AI, but please paste your Sarvam API key below so Sarvam audio can run (Auto-Fallback will use Microsoft until a key is saved).", false);
+      }
+
+      try {
+        const payload = {
+          provider: currentProvider,
+          sarvam_api_key: newKey,
+          clear_api_key: clearKey,
+          sarvam_model: document.getElementById("sarvamModel").value,
+          sarvam_speaker_hi: document.getElementById("speakerHi").value,
+          sarvam_speaker_en: document.getElementById("speakerEn").value,
+          custom_speaker: document.getElementById("customSpeaker").value.trim(),
+          sarvam_pace: parseFloat(document.getElementById("sarvamPace").value) || 1.0,
+          auto_fallback: document.getElementById("autoFallback").checked,
+        };
+        const res = await fetch("/api/manage/voice-config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBox("saveStatus", data.error || "Failed to save settings.", false);
+        } else {
+          document.getElementById("sarvamApiKey").value = "";
+          await loadConfig();
+          showBox(
+            "saveStatus",
+            `Saved! Live app is now using: ${currentProvider === "sarvam" ? "Sarvam AI Voice (" + payload.sarvam_model + ")" : "Microsoft Neural Speech (Default)"}.`,
+            true
+          );
+        }
+      } catch (e) {
+        showBox("saveStatus", "Server connection error while saving settings.", false);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function clearSavedKey() {
+      if (!confirm("Remove the saved Sarvam API key from voice_config.json?")) return;
+      document.getElementById("sarvamApiKey").value = "";
+      await saveConfig(true);
+    }
+
+    async function runVoiceTest(mode) {
+      const text = document.getElementById("testText").value.trim();
+      if (!text) return showBox("testStatus", "Please enter some sample text to test.", false);
+
+      const btns = ["btnTestSarvam", "btnTestMs", "btnTestActive"].map((id) => document.getElementById(id));
+      btns.forEach((b) => (b.disabled = true));
+      showBox("testStatus", `Synthesizing live audio via ${mode.toUpperCase()}...`, true);
+
+      const t0 = performance.now();
+      try {
+        const res = await fetch("/api/manage/test-voice", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            provider_override: mode,
+            text,
+            sarvam_api_key_override: document.getElementById("sarvamApiKey").value.trim(),
+            sarvam_model: document.getElementById("sarvamModel").value,
+            sarvam_speaker_hi: document.getElementById("speakerHi").value,
+            sarvam_speaker_en: document.getElementById("speakerEn").value,
+            custom_speaker: document.getElementById("customSpeaker").value.trim(),
+            sarvam_pace: parseFloat(document.getElementById("sarvamPace").value) || 1.0,
+          }),
+        });
+
+        const ct = res.headers.get("content-type") || "";
+        if (!res.ok || ct.includes("application/json")) {
+          const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+          showBox("testStatus", `Failed: ${err.error || err.detail || "Unknown TTS error"}`, false);
+          return;
+        }
+
+        const blob = await res.blob();
+        const ms = Math.round(performance.now() - t0);
+        const usedProv = res.headers.get("X-Voice-Provider") || mode;
+        const player = document.getElementById("testAudioPlayer");
+        player.src = URL.createObjectURL(blob);
+        player.classList.add("show");
+        await player.play().catch(() => {});
+
+        showBox(
+          "testStatus",
+          `Success! Played via ${usedProv.toUpperCase()} in ${ms} ms (${(blob.size / 1024).toFixed(1)} KB, ${blob.type || "audio"}).`,
+          true
+        );
+      } catch (e) {
+        showBox("testStatus", "Network error testing voice endpoint.", false);
+      } finally {
+        btns.forEach((b) => (b.disabled = false));
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      refreshIcons();
+      loadConfig();
+    });
+  </script>
+</body>
+</html>

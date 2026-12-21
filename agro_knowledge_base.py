@@ -597,3 +597,63 @@ def apply_regional_agronomic_filter(
         filtered_probs = crop_probabilities.copy()
 
     return filtered_probs
+
+# --- PAN-INDIA 36-CROP EXTENSION REGISTRY ---
+_NEW_SEASON_ADDITIONS = {
+    "Auto-Detect / Year-Round (All Seasons)": [
+        "wheat", "mustard", "potato", "barley", "bajra", "jowar", "ragi",
+        "soybean", "groundnut", "sugarcane", "tea", "onion", "tomato", "turmeric",
+    ],
+    "Kharif (Monsoon Sowing: June - October)": [
+        "bajra", "jowar", "ragi", "soybean", "groundnut", "turmeric",
+        "sugarcane", "tea", "onion", "tomato",
+    ],
+    "Rabi (Winter Sowing: October - March)": [
+        "wheat", "mustard", "potato", "barley",
+        "sugarcane", "tea", "onion", "tomato",
+    ],
+    "Zaid (Summer Sowing: March - June)": [
+        "sugarcane", "tea",
+    ],
+}
+
+for _skey, _crops_to_add in _NEW_SEASON_ADDITIONS.items():
+    if _skey in SEASONAL_CROP_CALENDAR and isinstance(SEASONAL_CROP_CALENDAR[_skey].get("crops"), list):
+        _cur = SEASONAL_CROP_CALENDAR[_skey]["crops"]
+        for _c in _crops_to_add:
+            if _c not in _cur:
+                _cur.append(_c)
+
+# Extend preset PAN_INDIA_REGIONS crop lists based on state/zone affinity
+for _rname, _rmeta in PAN_INDIA_REGIONS.items():
+    _list_key = next(
+        (k for k, v in _rmeta.items() if isinstance(v, list) and v and all(isinstance(x, str) for x in v)),
+        None,
+    )
+    if not _list_key:
+        continue
+    _rl = (_rname + " " + str(_rmeta.get("state", "")) + " " + str(_rmeta.get("zone", ""))).lower()
+    _add = []
+    if any(k in _rl for k in ("uttar pradesh", "bihar", "punjab", "haryana", "gangetic", "delhi")):
+        _add = ["wheat", "mustard", "potato", "sugarcane", "barley", "bajra", "onion", "tomato"]
+    elif any(k in _rl for k in ("rajasthan", "marusthali", "dry", "arid")):
+        _add = ["mustard", "bajra", "barley", "wheat", "jowar", "onion"]
+    elif any(k in _rl for k in ("maharashtra", "madhya pradesh", "central", "western plateau", "malwa")):
+        _add = ["soybean", "wheat", "sugarcane", "onion", "jowar", "bajra", "groundnut", "mustard", "tomato", "turmeric"]
+    elif any(k in _rl for k in ("gujarat",)):
+        _add = ["groundnut", "wheat", "mustard", "bajra", "jowar", "potato", "onion", "sugarcane", "tomato"]
+    elif any(k in _rl for k in ("karnataka", "telangana", "andhra", "tamil", "southern", "east coast")):
+        _add = ["ragi", "jowar", "groundnut", "sugarcane", "turmeric", "tomato", "onion", "tea"]
+    elif any(k in _rl for k in ("kerala", "goa", "konkan", "west coast", "island")):
+        _add = ["turmeric", "tea", "tomato"]
+    elif any(k in _rl for k in ("assam", "bengal", "sikkim", "meghalaya", "eastern himalayan", "lower gangetic")):
+        _add = ["tea", "potato", "mustard", "wheat", "turmeric", "tomato", "onion"]
+    elif any(k in _rl for k in ("himachal", "kashmir", "uttarakhand", "western himalayan", "ladakh")):
+        _add = ["wheat", "barley", "potato", "mustard", "tomato", "tea"]
+    else:
+        _add = ["wheat", "mustard", "potato", "onion", "tomato"]
+
+    for _c in _add:
+        if _c not in _rmeta[_list_key]:
+            _rmeta[_list_key].append(_c)
+
