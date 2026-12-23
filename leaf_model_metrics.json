@@ -1,0 +1,58 @@
+{
+  "model_file": "leaf_ml_model.pkl",
+  "backbone": "MobileNetV3-Large (960-d) + Agronomic Colorimetric CV (42-d)",
+  "feature_dim": 1002,
+  "sklearn_version": "1.9.1",
+  "dataset_source": "PlantDoc (IIT Gandhinagar, CC-BY-4.0 real outdoor field images)",
+  "total_images": 560,
+  "class_counts": {
+    "Healthy_Foliage": 140,
+    "Rust_Yellowing_Stress": 140,
+    "Spot_Blight_Necrosis": 140,
+    "Viral_Mosaic_Mildew": 140
+  },
+  "cv_folds": 5,
+  "cv_accuracy_pct": 71.79,
+  "macro_f1_pct": 71.6,
+  "per_class_f1_pct": {
+    "Healthy_Foliage": 79.0,
+    "Rust_Yellowing_Stress": 62.6,
+    "Spot_Blight_Necrosis": 64.1,
+    "Viral_Mosaic_Mildew": 80.7
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Healthy_Foliage",
+      "Rust_Yellowing_Stress",
+      "Spot_Blight_Necrosis",
+      "Viral_Mosaic_Mildew"
+    ],
+    "matrix": [
+      [
+        111,
+        8,
+        12,
+        9
+      ],
+      [
+        8,
+        82,
+        38,
+        12
+      ],
+      [
+        13,
+        23,
+        92,
+        12
+      ],
+      [
+        9,
+        9,
+        5,
+        117
+      ]
+    ]
+  },
+  "trained_at": "03 Dec 2026 22:28 IST"
+}

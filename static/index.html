@@ -2376,6 +2376,1218 @@
       letter-spacing: -0.025em !important;
     }
 
+
+    /* ============================================================
+       7F. STATE-LEVEL PRODUCTION MODULES (OCR, SPRAY, BIGHA/PROFIT, VISION)
+       ============================================================ */
+
+    /* 3-Day Rain & Spray Window Strip */
+    .spray-card {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .spray-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .spray-title {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .spray-title svg { width: 14px; height: 14px; color: var(--forest-800); }
+    .spray-days {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .spray-day {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .spray-day .sd-date { font-weight: 700; color: var(--text-primary); }
+    .spray-day .sd-rain { color: #0284C7; font-weight: 700; margin-top: 2px; font-family: var(--font-num); }
+    .spray-day .sd-temp { color: var(--text-muted); font-size: 11px; font-family: var(--font-num); }
+
+    /* Indian Farm Economics (Bigha/Acre + Net Profit + Khad Slip) Card */
+    .econ-card {
+      margin-bottom: 22px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface);
+    }
+    .econ-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .econ-num {
+      width: 78px !important;
+      padding: 7px 10px !important;
+      text-align: center;
+      font-family: var(--font-num) !important;
+      font-weight: 700 !important;
+    }
+    .econ-unit {
+      width: auto !important;
+      min-width: 158px;
+      padding: 7px 11px !important;
+      font-size: 12.5px !important;
+    }
+    .econ-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .em-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .em-box.profit {
+      background: var(--forest-800);
+      border-color: var(--forest-800);
+      color: #FFFFFF;
+    }
+    .em-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .em-box.profit .em-lbl { color: rgba(236, 253, 245, 0.82); }
+    .em-val {
+      font-family: var(--font-num);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .em-box.profit .em-val { color: #FDE68A; }
+    .em-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+    .em-box.profit .em-sub { color: #D1FAE5; }
+
+    .khad-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .khad-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .khad-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+    .khad-item.zero { opacity: 0.72; }
+    .khad-name { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+    .khad-bags {
+      font-family: var(--font-num);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--forest-800);
+      margin: 3px 0;
+    }
+    [data-theme="dark"] .khad-bags { color: #34D399; }
+    .khad-cost { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .cost-breakdown {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+    .cb-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      color: var(--text-secondary);
+      border-bottom: 1px dashed var(--border);
+    }
+    .cb-row:last-child { border-bottom: none; font-weight: 700; color: var(--text-primary); padding-top: 6px; }
+    .cb-row span:last-child { font-family: var(--font-num); font-weight: 700; }
+    .c-tool-btn.wa:hover { background: #DCFCE7; color: #15803D; }
+
+    @media (max-width: 980px) {
+      .econ-metrics { grid-template-columns: repeat(2, 1fr); }
+      .khad-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .khad-list, .spray-days { grid-template-columns: 1fr; }
+      .econ-metrics { grid-template-columns: 1fr 1fr; }
+    }
+
+
+    /* ============================================================
+       7G. PREMIUM UI POLISH & VOICE COMMAND STUDIO
+       ============================================================ */
+    body {
+      background-image:
+        radial-gradient(920px 520px at 8% -4%, rgba(16, 185, 129, 0.085), transparent 62%),
+        radial-gradient(760px 440px at 94% 6%, rgba(245, 158, 11, 0.07), transparent 58%);
+      background-attachment: fixed;
+    }
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(920px 520px at 8% -4%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(760px 440px at 94% 6%, rgba(245, 158, 11, 0.07), transparent 55%);
+    }
+
+    /* Frosted Glass Sticky Topbar */
+    .topbar {
+      background: rgba(6, 56, 31, 0.90) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 30px rgba(4, 34, 19, 0.18);
+    }
+
+    /* Architectural Card Elevation & Tactile Micro-Interactions */
+    .card {
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.075);
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 28px -12px rgba(6, 56, 31, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
+    }
+    [data-theme="dark"] .card {
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .card:hover {
+      box-shadow:
+        0 2px 6px rgba(15, 23, 42, 0.05),
+        0 18px 38px -14px rgba(6, 56, 31, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Refined KPI & Strategy Cards */
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--forest-800), #10B981, var(--saffron-500));
+      opacity: 0.78;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(11, 107, 58, 0.24);
+      box-shadow: 0 14px 28px -12px rgba(6, 56, 31, 0.18);
+    }
+
+    .rec-card {
+      border-radius: 17px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.22s ease;
+    }
+    .rec-card:hover { transform: translateY(-2px); }
+    .rec-card.active {
+      background: linear-gradient(135deg, #064E29 0%, #0B6B3A 58%, #0E7C44 100%) !important;
+      box-shadow: 0 14px 30px -10px rgba(6, 78, 41, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    }
+
+    /* Hero Glass Polish */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-stat-pill {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Luminous Primary Master CTA */
+    .btn-master {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 52%, #F59E0B 100%) !important;
+      box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+    }
+    .btn-master:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    }
+
+    /* Tactile Range Sliders */
+    input[type="range"] {
+      accent-color: var(--forest-800);
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px rgba(11, 107, 58, 0.16), 0 2px 6px rgba(6, 56, 31, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(11, 107, 58, 0.22), 0 3px 10px rgba(6, 56, 31, 0.34);
+    }
+
+    /* Elevated Kisan Sahayak AI Studio Drawer */
+    .chat-panel {
+      border-radius: 22px !important;
+      border: 1px solid rgba(11, 107, 58, 0.18) !important;
+      box-shadow: 0 28px 64px -16px rgba(4, 34, 19, 0.34), 0 6px 18px rgba(15, 23, 42, 0.10) !important;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: linear-gradient(135deg, #05351D 0%, #0B6B3A 62%, #0F7E46 100%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .chat-fab {
+      background: linear-gradient(135deg, #064E29 0%, #0B6B3A 55%, #118248 100%) !important;
+      box-shadow: 0 14px 32px -6px rgba(6, 78, 41, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.16) inset !important;
+    }
+
+    /* Voice Speed Toggle Pill inside Voice Controls Row */
+    .v-speed-btn {
+      height: 36px;
+      min-width: 44px;
+      padding: 0 9px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--forest-800);
+      font-family: var(--font-num);
+      font-size: 11.2px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    [data-theme="dark"] .v-speed-btn { color: #34D399; }
+    .v-speed-btn:hover { background: var(--forest-50); border-color: var(--forest-800); }
+    .v-speed-btn.slow { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
+    .voice-controls-row { gap: 6px !important; flex-wrap: wrap !important; }
+
+    /* Voice Command Hints Strip (1-tap voice command ideas) */
+    .vc-hints-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, rgba(11, 107, 58, 0.06), rgba(245, 158, 11, 0.06));
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .vc-hints-bar::-webkit-scrollbar { display: none; }
+    .vc-hint-tag {
+      font-weight: 800;
+      color: var(--forest-800);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .vc-hint-tag { color: #34D399; }
+    .vc-hint-tag svg { width: 12px; height: 12px; }
+    .vc-hint-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: var(--r-pill);
+      padding: 2px 9px;
+      font-size: 10.8px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .vc-hint-pill:hover {
+      border-color: var(--forest-800);
+      color: var(--forest-800);
+      background: var(--forest-50);
+    }
+
+    /* Live Voice Studio Recording Dock (Reactive Waveform + VAD Status) */
+    .voice-studio-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, #052E18 0%, #0B5D33 100%);
+      color: #FFFFFF;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      animation: vsFadeIn 0.2s ease;
+    }
+    .voice-studio-bar.active { display: flex; }
+    @keyframes vsFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vs-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: vsRecPulse 1.15s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes vsRecPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .vs-wave-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .vs-wave-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: #D1FAE5;
+    }
+    .vs-wave-timer { font-family: var(--font-num); color: #FDE68A; }
+    #vsWaveCanvas {
+      width: 100%;
+      height: 26px;
+      display: block;
+      border-radius: 6px;
+    }
+    .vs-act-btn {
+      border: none;
+      border-radius: var(--r-pill);
+      height: 32px;
+      padding: 0 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .vs-act-btn:active { transform: scale(0.95); }
+    .vs-act-btn.cancel { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; padding: 0 9px; }
+    .vs-act-btn.send { background: #FBBF24; color: #1C1917; box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35); }
+    .vs-act-btn svg { width: 13px; height: 13px; }
+
+    /* Mic Active Pulse Glow */
+    .mic-btn.is-listening {
+      background: #DC2626 !important;
+      color: #FFFFFF !important;
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.24) !important;
+    }
+
+    /* Hands-Free Command Executed Badge inside Chat Bubbles */
+    .vc-action-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, rgba(11, 107, 58, 0.12), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(11, 107, 58, 0.24);
+      color: var(--forest-800);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    [data-theme="dark"] .vc-action-pill { color: #34D399; border-color: rgba(52, 211, 153, 0.3); }
+    .vc-action-pill svg { width: 12px; height: 12px; color: var(--saffron-600); flex-shrink: 0; }
+    .vc-user-mic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 3px;
+      letter-spacing: 0.02em;
+    }
+    .vc-user-mic-tag svg { width: 11px; height: 11px; }
+
+
+    /* ============================================================
+       7H. REAL GPS VIRTUAL IOT TELEMETRY STRIP
+       ============================================================ */
+    .iot-sensor-strip {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(11, 107, 58, 0.07) 0%, rgba(2, 132, 199, 0.06) 100%);
+      border: 1px solid rgba(11, 107, 58, 0.18);
+    }
+    .iot-sensor-strip.show { display: block; }
+    .iot-gps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--forest-800);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    [data-theme="dark"] .iot-gps-head { color: #34D399; }
+    .iot-gps-coords {
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+    .iot-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .iot-mini-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .iot-mini-lbl { font-size: 10.2px; font-weight: 600; color: var(--text-muted); }
+    .iot-mini-val {
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+    @media (max-width: 600px) {
+      .iot-mini-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+
+    /* ============================================================
+       7I. LIVE LEAF SYMPTOM CAMERA SCANNER STUDIO
+       ============================================================ */
+    .leaf-scan-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px 16px 18px;
+      margin: 12px 0 16px;
+      border-radius: 18px;
+      background:
+        radial-gradient(360px 180px at 50% 0%, rgba(16, 185, 129, 0.14), transparent 72%),
+        linear-gradient(155deg, var(--forest-50) 0%, var(--surface-subtle) 58%, rgba(245, 158, 11, 0.08) 100%);
+      border: 1.5px dashed rgba(11, 107, 58, 0.34);
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    [data-theme="dark"] .leaf-scan-hero {
+      background:
+        radial-gradient(360px 180px at 50% 0%, rgba(16, 185, 129, 0.18), transparent 72%),
+        linear-gradient(155deg, rgba(11, 107, 58, 0.16) 0%, var(--surface-subtle) 100%);
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+    .leaf-scan-hero:hover {
+      transform: translateY(-2px);
+      border-color: var(--forest-800);
+      box-shadow: 0 14px 30px -12px rgba(6, 78, 41, 0.24);
+    }
+
+    .leaf-cam-orb {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #064E29 0%, #0B6B3A 56%, #10B981 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 12px 28px -6px rgba(11, 107, 58, 0.52),
+        0 0 0 6px rgba(16, 185, 129, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .leaf-scan-hero:hover .leaf-cam-orb {
+      transform: scale(1.06);
+      box-shadow:
+        0 16px 34px -6px rgba(11, 107, 58, 0.60),
+        0 0 0 9px rgba(16, 185, 129, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .leaf-cam-orb svg { width: 35px; height: 35px; stroke-width: 2.1; }
+    .leaf-cam-orb::before,
+    .leaf-cam-orb::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #FBBF24;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .leaf-cam-orb::before {
+      top: -6px; left: -6px;
+      border-width: 2.5px 0 0 2.5px;
+      border-top-left-radius: 7px;
+    }
+    .leaf-cam-orb::after {
+      bottom: -6px; right: -6px;
+      border-width: 0 2.5px 2.5px 0;
+      border-bottom-right-radius: 7px;
+    }
+
+    .leaf-scan-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .leaf-scan-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 350px;
+      line-height: 1.45;
+    }
+    .leaf-ml-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--forest-800);
+    }
+    [data-theme="dark"] .leaf-ml-badge-row { color: #34D399; }
+    .leaf-ml-chip {
+      background: var(--surface);
+      border: 1px solid rgba(11, 107, 58, 0.22);
+      border-radius: var(--r-pill);
+      padding: 2px 9px;
+      font-family: var(--font-num);
+    }
+
+    .leaf-scan-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .leaf-btn-cam {
+      border: none;
+      border-radius: var(--r-pill);
+      background: var(--forest-800);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      font-size: 12.2px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -4px rgba(11, 107, 58, 0.38);
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+    .leaf-btn-cam:hover { background: var(--forest-700); transform: translateY(-1px); }
+    .leaf-btn-cam svg { width: 14px; height: 14px; }
+    .leaf-btn-upload {
+      border: 1px solid var(--border);
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      color: var(--text-primary);
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .leaf-btn-upload:hover { border-color: var(--forest-800); color: var(--forest-800); }
+    .leaf-btn-upload svg { width: 13.5px; height: 13.5px; }
+
+    .leaf-report-card {
+      display: none;
+      margin: 0 0 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid rgba(11, 107, 58, 0.26);
+      box-shadow: 0 10px 26px -12px rgba(6, 56, 31, 0.18);
+    }
+    .leaf-report-card.show { display: block; animation: vsFadeIn 0.24s ease; }
+    .leaf-report-card.warn-only { border-color: rgba(245, 158, 11, 0.5); background: #FFFBEB; }
+    [data-theme="dark"] .leaf-report-card.warn-only { background: rgba(245, 158, 11, 0.12); }
+
+    .lr-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 11px; }
+    .lr-thumb {
+      width: 68px; height: 68px; border-radius: 13px;
+      object-fit: cover; border: 2px solid var(--forest-100); flex-shrink: 0;
+    }
+    .lr-head { flex: 1; min-width: 0; }
+    .lr-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+    .lr-title {
+      font-family: var(--font-display); font-size: 14.8px; font-weight: 700;
+      color: var(--text-primary); line-height: 1.25;
+    }
+    .lr-crop { font-size: 11.4px; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
+
+    .lr-proxy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .lr-proxy-vals { font-family: var(--font-num); color: var(--forest-800); }
+    [data-theme="dark"] .lr-proxy-vals { color: #34D399; }
+
+    .lr-ml-box {
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .lr-ml-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+    .lr-ml-row {
+      display: grid;
+      grid-template-columns: 124px 1fr 40px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+    .lr-ml-row:last-child { margin-bottom: 0; }
+    .lr-ml-name { color: var(--text-secondary); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lr-ml-track { height: 7px; border-radius: 99px; background: rgba(15, 23, 42, 0.08); overflow: hidden; }
+    [data-theme="dark"] .lr-ml-track { background: rgba(255, 255, 255, 0.10); }
+    .lr-ml-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0B6B3A, #10B981); }
+    .lr-ml-fill.top { background: linear-gradient(90deg, #0B6B3A, #F59E0B); }
+    .lr-ml-pct { font-family: var(--font-num); font-weight: 700; text-align: right; color: var(--text-primary); }
+
+    .lr-cv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .lr-cv-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 7px;
+      text-align: center;
+    }
+    .lr-cv-lbl { font-size: 9.8px; font-weight: 700; color: var(--text-muted); }
+    .lr-cv-val { font-family: var(--font-num); font-size: 12.8px; font-weight: 700; color: var(--text-primary); margin-top: 1px; }
+
+    .lr-body { font-size: 12.2px; color: var(--text-secondary); line-height: 1.5; display: flex; flex-direction: column; gap: 7px; }
+    .lr-diff {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(2, 132, 199, 0.07);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      color: var(--text-primary);
+      font-size: 11.8px;
+    }
+    .lr-remedy {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--forest-50);
+      border: 1px solid rgba(11, 107, 58, 0.16);
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+    [data-theme="dark"] .lr-remedy { background: rgba(16, 185, 129, 0.12); }
+    .lr-safety {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leaf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(3, 18, 10, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .leaf-modal-backdrop.open { display: flex; animation: vsFadeIn 0.2s ease; }
+
+    .leaf-cam-shell {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 24px;
+      background: #071A10;
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .lc-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(5, 38, 21, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .lc-brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+    .lc-brand svg { width: 17px; height: 17px; color: #34D399; }
+    .lc-top-btns { display: flex; align-items: center; gap: 6px; }
+    .lc-icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.18s ease;
+    }
+    .lc-icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .lc-icon-btn.on { background: #F59E0B; color: #1C1917; border-color: #F59E0B; }
+    .lc-icon-btn svg { width: 15px; height: 15px; }
+
+    .lc-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 58vh;
+      background: #030D08; overflow: hidden;
+    }
+    #leafCamVideo, #leafCamPreview { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #leafCamPreview { display: none; }
+
+    .lc-reticle {
+      position: absolute; inset: 14% 14%; border-radius: 18px; pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(3, 15, 9, 0.38);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      transition: border-color 0.25s ease;
+    }
+    .lc-reticle.locked { border-color: #FBBF24; }
+    .lc-laser {
+      position: absolute; left: 6%; right: 6%; height: 2.5px;
+      background: linear-gradient(90deg, transparent, #34D399, #FBBF24, #34D399, transparent);
+      box-shadow: 0 0 14px #34D399; top: 12%;
+      animation: lcLaserMove 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes lcLaserMove { 0% { top: 8%; opacity: 0.7; } 100% { top: 88%; opacity: 1; } }
+
+    .lc-hud-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: center; pointer-events: none; }
+    .lc-hud-pill {
+      padding: 5px 12px; border-radius: var(--r-pill);
+      background: rgba(5, 28, 16, 0.82); border: 1px solid rgba(52, 211, 153, 0.42);
+      font-size: 11.5px; font-weight: 700; color: #D1FAE5; backdrop-filter: blur(8px);
+    }
+    .lc-hud-pill.ready { background: rgba(11, 107, 58, 0.90); border-color: #FBBF24; color: #FDE68A; }
+
+    .lc-live-telemetry {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; pointer-events: none;
+    }
+    .lc-tel-chip {
+      background: rgba(5, 24, 14, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px; padding: 4px 6px; text-align: center; backdrop-filter: blur(6px);
+    }
+    .lc-tel-chip small { display: block; font-size: 9px; color: #94A3B8; text-transform: uppercase; }
+    .lc-tel-chip strong { font-family: var(--font-num); font-size: 11.5px; color: #FFFFFF; }
+
+    .lc-analyzing {
+      position: absolute; inset: 0; background: rgba(4, 24, 13, 0.86);
+      backdrop-filter: blur(6px); display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px;
+    }
+    .lc-analyzing.show { display: flex; }
+    .lc-spinner {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3.5px solid rgba(52, 211, 153, 0.25); border-top-color: #FBBF24;
+      animation: lcSpin 0.85s linear infinite;
+    }
+    @keyframes lcSpin { to { transform: rotate(360deg); } }
+
+    .lc-dock {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px 16px; background: #06170E;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lc-dock-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF; border-radius: var(--r-pill); padding: 8px 13px;
+      font-size: 11.8px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .lc-dock-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .lc-dock-btn.on { background: rgba(245, 158, 11, 0.22); border-color: #FBBF24; color: #FDE68A; }
+    .lc-dock-btn svg { width: 14px; height: 14px; }
+
+    .lc-shutter {
+      width: 64px; height: 64px; border-radius: 50%; border: 4px solid #FFFFFF;
+      background: radial-gradient(circle, #10B981 0%, #0B6B3A 100%);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.30); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+    .lc-shutter:hover { transform: scale(1.06); }
+    .lc-shutter:active { transform: scale(0.93); }
+    .lc-shutter svg { width: 24px; height: 24px; }
+
+    @media (max-width: 600px) {
+      .lr-cv-grid { grid-template-columns: repeat(2, 1fr); }
+      .lr-ml-row { grid-template-columns: 102px 1fr 38px; }
+      .leaf-modal-backdrop { padding: 8px; }
+    }
+
+
+    /* ============================================================
+       7J. SCANNED SOIL NPK & PH CALIBRATION PANEL + REMOVE LEGACY DROPDOWN
+       ============================================================ */
+    #symptomSelect,
+    #symptomInfo {
+      display: none !important;
+    }
+
+    .leaf-npk-panel {
+      margin: 0 0 14px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(11, 107, 58, 0.22);
+      box-shadow: 0 8px 24px -12px rgba(6, 56, 31, 0.14);
+    }
+    .leaf-npk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .leaf-npk-title {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .leaf-npk-title svg { width: 15px; height: 15px; color: var(--forest-800); }
+    [data-theme="dark"] .leaf-npk-title svg { color: #34D399; }
+
+    .leaf-npk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .leaf-npk-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .leaf-npk-card.optimal { border-color: rgba(16, 185, 129, 0.36); }
+    .leaf-npk-card.low     { border-color: rgba(245, 158, 11, 0.48); background: rgba(245, 158, 11, 0.05); }
+    .leaf-npk-card.high    { border-color: rgba(239, 68, 68, 0.42);  background: rgba(239, 68, 68, 0.05); }
+    .leaf-npk-lbl {
+      font-size: 10.2px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+    .leaf-npk-num {
+      font-family: var(--font-num);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin: 4px 0 2px;
+    }
+    .leaf-npk-unit {
+      font-size: 9.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .leaf-npk-pill {
+      display: inline-block;
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+    }
+    .leaf-npk-pill.optimal { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    .leaf-npk-pill.low     { background: rgba(245, 158, 11, 0.18); color: #B45309; }
+    .leaf-npk-pill.high    { background: rgba(239, 68, 68, 0.16);  color: #B91C1C; }
+    [data-theme="dark"] .leaf-npk-pill.optimal { color: #34D399; }
+    [data-theme="dark"] .leaf-npk-pill.low     { color: #FBBF24; }
+    [data-theme="dark"] .leaf-npk-pill.high    { color: #F87171; }
+
+    .leaf-npk-foot {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.2px;
+      color: var(--text-secondary);
+    }
+    .btn-sync-lab {
+      border: 1px solid rgba(11, 107, 58, 0.30);
+      background: var(--forest-50);
+      color: var(--forest-800);
+      border-radius: var(--r-pill);
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .btn-sync-lab:hover { background: var(--forest-800); color: #FFFFFF; }
+    [data-theme="dark"] .btn-sync-lab { background: rgba(16, 185, 129, 0.14); color: #34D399; }
+    .btn-sync-lab svg { width: 12px; height: 12px; }
+
+    @media (max-width: 600px) {
+      .leaf-npk-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+
+    /* ============================================================
+       7K. PAN-INDIA ZERO-DROPDOWN GPS LOCATOR HERO
+       ============================================================ */
+    .pan-geo-card {
+      margin: 4px 0 14px;
+      padding: 15px 15px 14px;
+      border-radius: 17px;
+      background:
+        radial-gradient(380px 160px at 90% 0%, rgba(16, 185, 129, 0.14), transparent 68%),
+        linear-gradient(155deg, var(--forest-50) 0%, var(--surface-subtle) 62%, rgba(245, 158, 11, 0.08) 100%);
+      border: 1.5px solid rgba(11, 107, 58, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    [data-theme="dark"] .pan-geo-card {
+      background:
+        radial-gradient(380px 160px at 90% 0%, rgba(16, 185, 129, 0.18), transparent 68%),
+        linear-gradient(155deg, rgba(11, 107, 58, 0.16) 0%, var(--surface-subtle) 100%);
+      border-color: rgba(52, 211, 153, 0.30);
+    }
+
+    .pan-geo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pan-geo-loc {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .pan-geo-pin {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #064E29, #0B6B3A, #10B981);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(11, 107, 58, 0.45);
+    }
+    .pan-geo-pin svg { width: 20px; height: 20px; }
+    .pan-geo-place {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .pan-geo-sub {
+      font-size: 11.6px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .pan-geo-status {
+      font-size: 10.6px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid rgba(11, 107, 58, 0.25);
+      color: var(--forest-800);
+      white-space: nowrap;
+      font-family: var(--font-num);
+    }
+    .pan-geo-status.locked {
+      background: var(--forest-800);
+      color: #FFFFFF;
+      border-color: var(--forest-800);
+    }
+    [data-theme="dark"] .pan-geo-status:not(.locked) { color: #34D399; }
+
+    .pan-geo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pan-geo-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pan-geo-chip svg { width: 12px; height: 12px; color: var(--forest-800); }
+    [data-theme="dark"] .pan-geo-chip svg { color: #34D399; }
+
+    .btn-pan-gps {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #064E29 0%, #0B6B3A 58%, #0F7E46 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -8px rgba(6, 78, 41, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+    .btn-pan-gps:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(6, 78, 41, 0.58);
+    }
+    .btn-pan-gps:disabled { opacity: 0.72; cursor: wait; }
+    .btn-pan-gps svg { width: 17px; height: 17px; }
+
+    .pan-geo-err {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: var(--text-primary);
+    }
+    .pan-geo-err.show { display: block; }
+
+    .season-cal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--forest-800);
+      background: var(--forest-50);
+      border: 1px solid rgba(11, 107, 58, 0.22);
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    [data-theme="dark"] .season-cal-pill { color: #34D399; background: rgba(16, 185, 129, 0.14); }
+
     /* ============================================================
        8. MOBILE BOTTOM NAVIGATION BAR
        ============================================================ */
@@ -2553,7 +3765,7 @@
       </div>
       <div class="hero-stats">
         <div class="hero-stat-pill">
-          <div class="hero-stat-val" data-i18n="heroStat1Val">22 Crops</div>
+          <div class="hero-stat-val" data-i18n="heroStat1Val">36 Crops</div>
           <div class="hero-stat-lbl" data-i18n="heroStat1Lbl">250-Tree AI Ensemble</div>
         </div>
         <div class="hero-stat-pill">
@@ -2606,6 +3818,7 @@
             </span>
             <span class="conf-badge">100%</span>
           </div>
+            
 
           <div class="nutrient-grid">
             <div class="nutrient-card">
@@ -2680,7 +3893,32 @@
             <span class="conf-badge">75%</span>
           </div>
           <div class="field">
-            <label for="symptomSelect"><i data-lucide="leaf"></i> <span data-i18n="lblSymSelect">Select Visible Leaf / Plant Stress Symptom</span></label>
+            <div class="leaf-scan-hero" id="leafScanHero" role="button" tabindex="0" onclick="openLeafCameraModal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLeafCameraModal();}">
+            <div class="leaf-cam-orb" aria-hidden="true">
+              <i data-lucide="camera"></i>
+            </div>
+            <div class="leaf-scan-title" data-i18n="leafCamTitle">Live Hybrid ML + AI Leaf Scanner</div>
+            <div class="leaf-scan-sub" data-i18n="leafCamSub">Scan any field leaf to run our trained MobileNetV3-Large + Colorimetric CV model &amp; Vision AI verifier.</div>
+            <div class="leaf-ml-badge-row" id="leafMlBadgeRow">
+              <span class="leaf-ml-chip">MobileNetV3-Large + 42-d CV</span>
+              <span class="leaf-ml-chip">560 Real Field Images &bull; 71.8% 5-Fold CV</span>
+            </div>
+            <div class="leaf-scan-actions">
+              <button type="button" class="leaf-btn-cam" onclick="event.stopPropagation(); openLeafCameraModal()">
+                <i data-lucide="scan"></i> <span data-i18n="leafBtnOpen">Open Live Camera</span>
+              </button>
+              <button type="button" class="leaf-btn-upload" onclick="event.stopPropagation(); document.getElementById('leafFileUpload').click()">
+                <i data-lucide="image-plus"></i> <span data-i18n="leafBtnUpload">Upload Photo</span>
+              </button>
+            </div>
+          </div>
+          <input type="file" id="leafFileUpload" accept="image/*" style="display:none;" onchange="handleLeafFileSelect(event)" />
+
+          <div class="leaf-npk-panel" id="leafNpkPanel"></div>
+
+          <div class="leaf-report-card" id="leafReportCard"></div>
+
+          <label for="symptomSelect"><i data-lucide="leaf"></i> <span data-i18n="lblSymSelect">Select Visible Leaf / Plant Stress Symptom</span></label>
             <select id="symptomSelect"></select>
           </div>
           <div id="symptomInfo" class="info-box"></div>
@@ -2716,7 +3954,29 @@
         </div>
 
         <div class="field">
-          <label for="zoneSelect"><i data-lucide="map-pin"></i> <span data-i18n="lblZone">State & Agro-Climatic Zone (ICAR Classification)</span></label>
+          <div class="pan-geo-card" id="panIndiaGeoHero">
+          <div class="pan-geo-top">
+            <div class="pan-geo-loc">
+              <div class="pan-geo-pin"><i data-lucide="locate-fixed"></i></div>
+              <div>
+                <div class="pan-geo-place" id="panGeoPlace">Tap below to detect your exact farm location</div>
+                <div class="pan-geo-sub" id="panGeoSub">Works across all 28 States &amp; 8 UTs — auto-detects District, ICAR Zone, Soil &amp; Live Weather</div>
+              </div>
+            </div>
+            <span class="pan-geo-status" id="panGeoStatus">Pan-India GPS</span>
+          </div>
+
+          <div class="pan-geo-chips" id="panGeoChips"></div>
+
+          <button type="button" class="btn-pan-gps" id="btnPanIndiaGps" onclick="fetchExactGpsWeather()">
+            <i data-lucide="navigation"></i>
+            <span id="btnPanIndiaGpsLabel">Fetch My Exact Farm Location (GPS)</span>
+          </button>
+
+          <div class="pan-geo-err" id="panGeoErr"></div>
+        </div>
+
+        <label for="zoneSelect"><i data-lucide="map-pin"></i> <span data-i18n="lblZone">State & Agro-Climatic Zone (ICAR Classification)</span></label>
           <select id="zoneSelect"></select>
         </div>
 
@@ -2768,6 +4028,23 @@
             <i data-lucide="cloud-sun"></i>
             <span id="weatherInsightText">Climate telemetry ready for real-time satellite sync.</span>
           </span>
+        </div>
+
+                <div class="iot-sensor-strip" id="iotSensorStrip">
+          <div class="iot-gps-head">
+            <span id="iotGpsPlace"><i data-lucide="crosshair" style="width:13px;height:13px;vertical-align:-2px;"></i> Exact GPS Lock</span>
+            <span class="iot-gps-coords" id="iotGpsCoords">--</span>
+          </div>
+          <div class="iot-mini-grid" id="iotMiniGrid"></div>
+        </div>
+
+        <div class="spray-card" id="sprayWindowCard" style="display:none;">
+          <div class="spray-head">
+            <span class="spray-title"><i data-lucide="cloud-drizzle"></i> <span data-i18n="sprayTitle">3-Day Rain & Spray Window</span></span>
+            <span class="badge ok" id="sprayBadge">Safe</span>
+          </div>
+          <div id="sprayAdviceText" style="font-size:12px; color:var(--text-secondary); line-height:1.45;"></div>
+          <div class="spray-days" id="sprayDaysGrid"></div>
         </div>
 
         <div class="iot-btn-stack">
@@ -2930,6 +4207,68 @@
         </div>
       </div>
 
+      <!-- PLOT-SIZE NET PROFIT, B:C RATIO & EXACT KHAD SHOPPING SLIP -->
+      <div class="card econ-card" id="farmEconCard">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div class="card-title-group">
+            <div class="card-ico"><i data-lucide="calculator"></i></div>
+            <div>
+              <div class="card-title" data-i18n="econTitle">My Farm Profit & Exact Khad Slip</div>
+              <div class="card-subtitle" data-i18n="econSub">Real net profit (B:C Ratio) & 45 kg Urea / DAP / MOP bag calculator</div>
+            </div>
+          </div>
+
+          <div class="econ-controls">
+            <input type="number" class="text-input econ-num" id="plotAreaInput" min="0.1" max="500" step="0.5" value="2" oninput="renderFarmEconomics()" aria-label="Plot size" />
+            <select class="econ-unit" id="plotUnitSelect" onchange="renderFarmEconomics()" aria-label="Land unit">
+              <option value="up_bigha">Pucca Bigha (UP)</option>
+              <option value="acre">Acre (एकड़)</option>
+              <option value="hectare">Hectare (हेक्टेयर)</option>
+              <option value="kaccha_bigha">Kaccha Bigha</option>
+              <option value="biswa">Biswa (बिस्वा)</option>
+            </select>
+            <button type="button" class="btn btn-outline" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="shareEconomicsOnWhatsApp()">
+              <i data-lucide="share-2"></i> <span data-i18n="btnShareWa">WhatsApp Slip</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="econ-metrics">
+          <div class="em-box">
+            <div class="em-lbl" data-i18n="emGross">Plot Gross Income</div>
+            <div class="em-val" id="emGrossVal">₹0</div>
+            <div class="em-sub" id="emAreaEq">0.51 ha</div>
+          </div>
+          <div class="em-box">
+            <div class="em-lbl" data-i18n="emCost">Est. Input Cost</div>
+            <div class="em-val" id="emCostVal">₹0</div>
+            <div class="em-sub" data-i18n="emCostSub">Seed + Khad + Labor</div>
+          </div>
+          <div class="em-box profit">
+            <div class="em-lbl" data-i18n="emNet">Est. Net Profit</div>
+            <div class="em-val" id="emNetVal">₹0</div>
+            <div class="em-sub" id="emMarginSub">0% Profit Margin</div>
+          </div>
+          <div class="em-box">
+            <div class="em-lbl" data-i18n="emBc">B:C Ratio (Return)</div>
+            <div class="em-val" id="emBcVal">0.0 : 1</div>
+            <div class="em-sub" id="emBcSub">Return per ₹1 spent</div>
+          </div>
+        </div>
+
+        <div class="khad-grid">
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-primary); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+              <i data-lucide="shopping-bag" style="width:14px;height:14px;color:var(--forest-800);"></i>
+              <span data-i18n="khadHeading">Exact Khad Shopping List (Adjusted for Your Plot)</span>
+            </div>
+            <div class="khad-list" id="khadListGrid"></div>
+          </div>
+
+          <div class="cost-breakdown" id="costBreakdownBox"></div>
+        </div>
+      </div>
+
       <!-- MARKET INTELLIGENCE: 7-DAY TABLE & 14-DAY CHART -->
       <div class="analytics-grid">
         <div class="card">
@@ -2937,9 +4276,16 @@
             <div class="card-title-group">
               <div class="card-ico"><i data-lucide="calendar-clock"></i></div>
               <div>
-                <div class="card-title" data-i18n="histTitle">Price History (Last 7 Days)</div>
+                <div class="card-title" data-i18n="histTitle">Official Agmarknet Price History</div>
                 <div class="card-subtitle" id="mandiSourceLabel">Agmarknet Official APMC Telemetry</div>
               </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <span class="badge ok" id="mandiVerifyBadge">Live Verified</span>
+              <button type="button" class="btn btn-outline" id="btnSyncMandi" onclick="syncLiveMandiNow()" style="min-height:30px; padding:4px 10px; font-size:11.5px;">
+                <i data-lucide="refresh-cw" style="width:13px;height:13px;"></i>
+                <span data-i18n="btnSyncMandi">Sync Live</span>
+              </button>
             </div>
           </div>
           <div class="table-box">
@@ -2948,7 +4294,7 @@
                 <tr>
                   <th data-i18n="thDate">Date</th>
                   <th data-i18n="thAvgPrice">Avg Price (₹/Q)</th>
-                  <th data-i18n="thArrival">Arrival (Q)</th>
+                  <th data-i18n="thArrival">Arrival (MT)</th>
                 </tr>
               </thead>
               <tbody id="historyTableBody"></tbody>
@@ -3125,6 +4471,8 @@
         </div>
       </div>
 
+            <button type="button" class="v-speed-btn" id="voiceSpeedBtn" onclick="cycleVoiceSpeed()" title="Voice Speed (Slow / Normal / Fast)">1x</button>
+
       <select class="v-lang-pill" id="chatVoiceSelect" title="Select Neural Voice Persona">
         <option value="hi-IN-MadhurNeural">Madhur • हिंदी</option>
         <option value="hi-IN-SwaraNeural">Swara • हिंदी</option>
@@ -3133,8 +4481,32 @@
       </select>
     </div>
 
+        <div class="vc-hints-bar" id="vcHintsBar" aria-label="Voice command ideas">
+      <span class="vc-hint-tag"><i data-lucide="mic"></i> <span data-i18n="vcTry">Voice Cmd:</span></span>
+      <button type="button" class="vc-hint-pill" onclick="sendQuickPrompt('मेरा खेत 4 बीघा है, मुनाफा और खाद पर्ची बताओ')">"4 बीघा मुनाफा"</button>
+      <button type="button" class="vc-hint-pill" onclick="sendQuickPrompt('प्रयागराज का लाइव मौसम और छिड़काव विंडो बताओ')">"मौसम व स्प्रे"</button>
+      <button type="button" class="vc-hint-pill" onclick="sendQuickPrompt('मेरी फसल का लाइव मंडी भाव और MSP अंतर बताओ')">"मंडी भाव व MSP"</button>
+    </div>
+
+    <div class="voice-studio-bar" id="voiceStudioBar" role="status" aria-live="polite">
+      <span class="vs-live-dot" aria-hidden="true"></span>
+      <div class="vs-wave-wrap">
+        <div class="vs-wave-meta">
+          <span id="vsWaveStatus">सुन रहा हूँ... साफ़ बोलें</span>
+          <span class="vs-wave-timer" id="vsWaveTimer">00:00</span>
+        </div>
+        <canvas id="vsWaveCanvas" width="220" height="26"></canvas>
+      </div>
+      <button type="button" class="vs-act-btn cancel" onclick="voiceStudio.finish(true)" title="Cancel recording">
+        <i data-lucide="x"></i>
+      </button>
+      <button type="button" class="vs-act-btn send" onclick="voiceStudio.finish(false)" title="Send voice command now">
+        <i data-lucide="check"></i><span data-i18n="vcSend">भेजें</span>
+      </button>
+    </div>
+
     <form class="chat-form" onsubmit="handleChatSubmit(event)">
-      <button type="button" class="mic-btn" id="micBtn" onclick="toggleVoiceRecording()" title="Bol kar poochein (Hindi / Hinglish / English)">
+      <button type="button" class="mic-btn" id="micBtn" onclick="toggleVoiceStudio()" title="Bol kar poochein (Hindi / Hinglish / English)">
         <i data-lucide="mic"></i>
       </button>
       <input type="text" class="text-input" id="chatInput" placeholder="Bolein ya type karein (हिंदी / Hinglish / EN)..." autocomplete="off" />
@@ -3165,6 +4537,70 @@
   </nav>
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <!-- LIVE HYBRID ML + AI LEAF CAMERA STUDIO MODAL -->
+  <div class="leaf-modal-backdrop" id="leafCamModal" role="dialog" aria-modal="true" aria-label="AI Leaf & Plant Camera Scanner">
+    <div class="leaf-cam-shell">
+      <div class="lc-topbar">
+        <div class="lc-brand">
+          <i data-lucide="scan-eye"></i>
+          <span data-i18n="leafCamModalTitle">Hybrid ML + AI Leaf Scanner</span>
+        </div>
+        <div class="lc-top-btns">
+          <button type="button" class="lc-icon-btn" id="lcTorchBtn" onclick="leafCam.toggleTorch()" title="Toggle Flashlight" style="display:none;">
+            <i data-lucide="flashlight"></i>
+          </button>
+          <button type="button" class="lc-icon-btn" onclick="leafCam.flipCamera()" title="Flip Camera">
+            <i data-lucide="switch-camera"></i>
+          </button>
+          <button type="button" class="lc-icon-btn" onclick="closeLeafCameraModal()" title="Close Scanner">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="lc-stage">
+        <video id="leafCamVideo" autoplay playsinline muted></video>
+        <img id="leafCamPreview" alt="Captured leaf frame" />
+        <canvas id="leafCvCanvas" width="320" height="240" style="display:none;"></canvas>
+
+        <div class="lc-reticle" id="lcReticle">
+          <div class="lc-laser"></div>
+        </div>
+
+        <div class="lc-hud-top">
+          <div class="lc-hud-pill" id="lcHudPill">Align leaf inside the green frame</div>
+        </div>
+
+        <div class="lc-live-telemetry">
+          <div class="lc-tel-chip"><small>Foliage</small><strong id="lcTelFol">--</strong></div>
+          <div class="lc-tel-chip"><small>VARI</small><strong id="lcTelVari">--</strong></div>
+          <div class="lc-tel-chip"><small>Chlorosis</small><strong id="lcTelChl">--</strong></div>
+          <div class="lc-tel-chip"><small>Focus</small><strong id="lcTelFocus">--</strong></div>
+        </div>
+
+        <div class="lc-analyzing" id="lcAnalyzing">
+          <div class="lc-spinner"></div>
+          <div style="font-family:var(--font-display); font-weight:700; font-size:15px;" id="lcAnalyzeTitle">Running Local ML + Vision AI...</div>
+          <div style="font-size:12px; color:#A7F3D0;" id="lcAnalyzeSub">Extracting MobileNetV3-Large + 42-d CV features &amp; verifying</div>
+        </div>
+      </div>
+
+      <div class="lc-dock">
+        <button type="button" class="lc-dock-btn" onclick="document.getElementById('leafFileUpload').click()">
+          <i data-lucide="image"></i> <span data-i18n="lcGallery">Gallery</span>
+        </button>
+
+        <button type="button" class="lc-shutter" id="lcShutterBtn" onclick="leafCam.captureAndScan()" title="Scan Leaf Now">
+          <i data-lucide="camera"></i>
+        </button>
+
+        <button type="button" class="lc-dock-btn" id="lcAutoBtn" onclick="leafCam.toggleAutoScan()" title="Auto-scan when leaf is steady">
+          <i data-lucide="sparkles"></i> <span data-i18n="lcAuto">Auto-Scan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const I18N = {
       EN: {
@@ -3214,9 +4650,9 @@
         kpiLive: "Current Live Mandi Price",
         kpiRange: "Market Price Range",
         kpiRevenue: "Estimated Gross Revenue",
-        histTitle: "Price History (Last 7 Days)",
+        histTitle: "Official Agmarknet Price History",
         foreTitle: "14-Day Price Forecast",
-        foreSub: "Projected wholesale mandi trajectory",
+        foreSub: "OLS linear trend from official Agmarknet prices",
         xaiTitle: "Explainable AI Matrix",
         xaiSub: "Understand why this crop is recommended",
         qualTitle: "Crop Quality Assessment AI",
@@ -3275,7 +4711,7 @@
         kpiRevenue: "अनुमानित कुल आय",
         histTitle: "मूल्य इतिहास (पिछले 7 दिन)",
         foreTitle: "14-दिन का मूल्य पूर्वानुमान",
-        foreSub: "अनुमानित मंडी मूल्य रुझान",
+        foreSub: "आधिकारिक एगमार्कनेट डेटा पर आधारित OLS रुझान",
         xaiTitle: "एआई स्पष्टीकरण (Explainable AI)",
         xaiSub: "समझें यह फसल क्यों सुझाई गई है",
         qualTitle: "फसल गुणवत्ता मूल्यांकन एआई",
@@ -3714,6 +5150,7 @@
         document.getElementById("inRain").value = w.rainfall;
         document.getElementById("telemetrySource").textContent = w.source;
         document.getElementById("telemetryUpdated").textContent = `Updated ${nowClock()}`;
+        renderSprayWindow(w);
         updateWeatherInsight();
         logStep("Auto-Fetched Satellite Weather", `${w.source} (${w.temperature}°C, ${w.humidity}%)`);
         addNotification("Satellite Telemetry Synced", `${w.source}: ${w.temperature}°C, ${w.humidity}% humidity.`);
@@ -3742,6 +5179,7 @@
       document.getElementById("inRain").value = w.rainfall;
       document.getElementById("telemetrySource").textContent = w.source;
       document.getElementById("telemetryUpdated").textContent = `Updated ${nowClock()}`;
+      renderSprayWindow(w);
       updateWeatherInsight();
       logStep("Clicked Lock Prayagraj", `${w.temperature}°C, ${w.humidity}% Hum`);
       addNotification("Location Locked", `Prayagraj weather synced (${w.temperature}°C, ${w.humidity}% Hum).`);
@@ -3766,6 +5204,7 @@
         document.getElementById("telemetrySource").textContent = w.source;
         document.getElementById("telemetryUpdated").textContent = `Updated ${nowClock()}`;
         updateHeaderLoc(city);
+        renderSprayWindow(w);
         updateWeatherInsight();
         logStep("Searched City Weather", `${city} -> ${w.source}`);
         addNotification(`City Weather: ${city}`, `${w.temperature}°C, ${w.humidity}% humidity, ${w.rainfall} mm rainfall.`);
@@ -3937,7 +5376,7 @@
           (row) => `
           <tr>
             <td>${escapeHtml(row.date)}</td>
-            <td>${fmtINR(row.price)}</td>
+            <td>₹${Number(row.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
             <td>${Number(row.arrival).toLocaleString("en-IN")}</td>
           </tr>`
         )
@@ -4272,7 +5711,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(clean);
       utter.lang = isHindi ? "hi-IN" : "en-IN";
-      utter.rate = 0.94;
+      utter.rate = (voiceState.ttsRate === "-16%" ? 0.84 : voiceState.ttsRate === "+10%" ? 1.08 : 0.95);
       const voices = window.speechSynthesis.getVoices();
       const match =
         voices.find((v) => v.lang === utter.lang && /google|natural|madhur|swara|prabhat|neerja/i.test(v.name)) ||
@@ -4306,7 +5745,7 @@
         const res = await fetch("/api/tts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: raw, voice, rate: "-3%" }),
+          body: JSON.stringify({ text: raw, voice, rate: (voiceState.ttsRate || "-2%") }),
           signal: voiceState.abortCtrl.signal,
         });
         if (voiceState.playbackId !== myId) return;
@@ -5018,7 +6457,7 @@
       menuPrint: "Print / Save Farm Report",
       menuReset: "Reset Soil & Weather Inputs",
       menuTheme: "Switch Light / Dark Mode",
-      heroStat1Val: "22 Crops",
+      heroStat1Val: "36 Crops",
       heroStat1Lbl: "250-Tree AI Ensemble",
       heroStat2Val: "14-Day",
       heroStat2Lbl: "APMC Price Forecast",
@@ -5028,7 +6467,7 @@
       kpiRateSub: "APMC Modal Rate / Quintal",
       thDate: "Date",
       thAvgPrice: "Avg Price (₹/Q)",
-      thArrival: "Arrival (Q)",
+      thArrival: "Arrival (MT)",
       rng7: "7D",
       rng14: "14D",
       thStatus: "Status",
@@ -5070,7 +6509,7 @@
       kpiRateSub: "APMC मॉडल भाव / क्विंटल",
       thDate: "दिनांक",
       thAvgPrice: "औसत भाव (₹/क्विं.)",
-      thArrival: "आवक (क्विं.)",
+      thArrival: "आवक (मी. टन)",
       rng7: "7 दिन",
       rng14: "14 दिन",
       thStatus: "स्थिति",
@@ -5141,6 +6580,7 @@
       ["Northern", "उत्तरी"], ["Southern", "दक्षिणी"], ["Central", "मध्य"],
       // Seasons & Filters
       ["Auto-Detect / Year-Round (All Seasons)", "स्वतः चयन / पूरे वर्ष (सभी ऋतुएँ)"],
+      ["Multi-Season", "बहु-मौसमी"], [" & ", " व "],
       ["Auto-Detect", "स्वतः चयन"], ["Year-Round", "पूरे वर्ष"], ["All Seasons", "सभी ऋतुएँ"],
       ["Kharif", "खरीफ"], ["Rabi", "रबी"], ["Zaid", "जायद"], ["Perennial", "बारहमासी"],
       ["Monsoon", "मानसून"], ["Winter", "सर्दी"], ["Summer", "गर्मी"],
@@ -5444,12 +6884,25 @@
         }
       }
 
-      if (highRows.length) {
-        const names = highRows.map((r) => trFactor(r.factor)).join(", ");
+      const highNutrients = highRows.filter((r) => ["n", "p", "k"].includes(r.factor.toLowerCase()));
+      const highEnv = highRows.filter((r) => !["n", "p", "k"].includes(r.factor.toLowerCase()));
+
+      if (highNutrients.length) {
+        const names = highNutrients.map((r) => trFactor(r.factor)).join(", ");
         recs.push(
           isHi
-            ? `खाद का खर्च बचाएँ: ${names} पहले से पर्याप्त (${trAssessment(highRows[0].assessment)}) है — अतिरिक्त खाद न डालें।`
-            : `Save input costs: ${names} ${highRows.length > 1 ? "are" : "is"} already above ideal (${highRows[0].assessment}) — avoid extra application.`
+            ? `खाद का खर्च बचाएँ: ${names} पहले से पर्याप्त स्तर पर है — अतिरिक्त खाद न डालें।`
+            : `Save fertilizer costs: ${names} ${highNutrients.length > 1 ? "are" : "is"} already above ideal — skip extra application.`
+        );
+      }
+
+      if (highEnv.length) {
+        const envNames = highEnv.map((r) => trFactor(r.factor)).join(", ");
+        const hasRain = highEnv.some((r) => r.factor.toLowerCase() === "rainfall");
+        recs.push(
+          isHi
+            ? `जलवायु व मिट्टी निगरानी: ${envNames} औसत से अधिक है — ${hasRain ? "खेत में जल निकासी (ड्रेनेज) की उचित व्यवस्था रखें।" : "फसल वृद्धि के दौरान नियमित निगरानी रखें।"}`
+            : `Climate & Soil Watch: ${envNames} ${highEnv.length > 1 ? "are" : "is"} above ideal — ${hasRain ? "ensure proper field drainage to prevent waterlogging." : "monitor crop stress closely during growth."}`
         );
       }
 
@@ -5497,7 +6950,7 @@
           (row) => `
           <tr>
             <td>${escapeHtml(trDate(row.date))}</td>
-            <td>${fmtINR(row.price)}</td>
+            <td>₹${Number(row.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
             <td>${Number(row.arrival).toLocaleString("en-IN")}</td>
           </tr>`
         )
@@ -5834,9 +7287,9 @@
       kpiRange: "बाज़ार मूल्य सीमा",
       kpiRevenue: "अनुमानित कुल आय",
       kpiRateSub: "APMC मॉडल भाव / क्विंटल",
-      histTitle: "पिछले 7 दिनों के भाव",
+      histTitle: "आधिकारिक एगमार्कनेट मूल्य इतिहास",
       foreTitle: "14-दिन मूल्य पूर्वानुमान",
-      foreSub: "अनुमानित मंडी मूल्य रुझान",
+      foreSub: "आधिकारिक एगमार्कनेट डेटा पर आधारित OLS रुझान",
       xaiTitle: "स्पष्टीकरण AI मैट्रिक्स",
       xaiSub: "समझें यह फसल क्यों चुनी गई है",
       qualTitle: "फसल गुणवत्ता मूल्यांकन AI",
@@ -5976,6 +7429,2454 @@
       await _origInitFinal();
       applyEditorialHeroAccent();
     };
+
+
+    /* ---------------- STATE-LEVEL PHASE 1 ENGINE ---------------- */
+    const LAND_UNITS = {
+      up_bigha:     { ha: 0.2529, en: "Pucca Bigha (UP)", hi: "पक्का बीघा (UP)" },
+      acre:         { ha: 0.4047, en: "Acre",             hi: "एकड़" },
+      hectare:      { ha: 1.0000, en: "Hectare",          hi: "हेक्टेयर" },
+      kaccha_bigha: { ha: 0.0843, en: "Kaccha Bigha",     hi: "कच्चा बीघा" },
+      biswa:        { ha: 0.01265, en: "Biswa",           hi: "बिस्वा" },
+    };
+
+    const stateLevel = {
+      sprayData: null,
+      lastEcon: null,
+    };
+
+    Object.assign(I18N.EN, {
+      ocrTitle: "Scan Govt Soil Health Card (AI OCR)",
+      ocrSub: "Auto-fill N, P, K & pH directly from a card photo",
+      btnScanCard: "Scan Card",
+      sprayTitle: "3-Day Rain & Spray Window",
+      econTitle: "My Farm Profit & Exact Khad Slip",
+      econSub: "Real net profit (B:C Ratio) & 45 kg Urea / DAP / MOP bag calculator",
+      btnShareWa: "WhatsApp Slip",
+      emGross: "Plot Gross Income",
+      emCost: "Est. Input Cost",
+      emCostSub: "Seed + Khad + Labor",
+      emNet: "Est. Net Profit",
+      emBc: "B:C Ratio (Return)",
+      khadHeading: "Exact Khad Shopping List (Adjusted for Your Plot)",
+    });
+
+    Object.assign(I18N.HI, {
+      ocrTitle: "मृदा स्वास्थ्य कार्ड स्कैन करें (AI OCR)",
+      ocrSub: "कार्ड की फोटो से N, P, K और pH अपने आप भरें",
+      btnScanCard: "कार्ड स्कैन",
+      sprayTitle: "3-दिन बारिश और छिड़काव विंडो",
+      econTitle: "मेरे खेत का शुद्ध मुनाफा और खाद पर्ची",
+      econSub: "वास्तविक शुद्ध लाभ (B:C अनुपात) और 45 किग्रा यूरिया / DAP / MOP बोरी हिसाब",
+      btnShareWa: "WhatsApp पर्ची",
+      emGross: "खेत की कुल आय",
+      emCost: "अनुमानित लागत",
+      emCostSub: "बीज + खाद + मजदूरी",
+      emNet: "अनुमानित शुद्ध लाभ",
+      emBc: "B:C अनुपात (रिटर्न)",
+      khadHeading: "आपके खेत के लिए सटीक खाद खरीदारी पर्ची",
+    });
+
+    /* --- 3. 3-DAY RAIN & SPRAY WINDOW RENDERER --- */
+    function renderSprayWindow(weatherPayload) {
+      if (!weatherPayload || !weatherPayload.spray_advisory) return;
+      stateLevel.sprayData = weatherPayload;
+      const card = document.getElementById("sprayWindowCard");
+      const badge = document.getElementById("sprayBadge");
+      const txt = document.getElementById("sprayAdviceText");
+      const grid = document.getElementById("sprayDaysGrid");
+      if (!card) return;
+
+      const adv = weatherPayload.spray_advisory;
+      const isHi = state.lang === "HI";
+      card.style.display = "block";
+      badge.className = `badge ${adv.level === "danger" ? "low" : adv.level === "warn" ? "warn" : "ok"}`;
+      badge.textContent =
+        adv.level === "danger"
+          ? (isHi ? "बारिश अलर्ट" : "Rain Hold")
+          : adv.level === "warn"
+            ? (isHi ? "तेज़ हवा" : "Wind Watch")
+            : (isHi ? "सुरक्षित विंडो" : "Safe Window");
+      txt.textContent = isHi ? adv.hi : adv.en;
+
+      const days = weatherPayload.forecast_3d || [];
+      if (days.length) {
+        grid.style.display = "grid";
+        grid.innerHTML = days
+          .map(
+            (d) => `
+            <div class="spray-day">
+              <div class="sd-date">${escapeHtml(trDate(d.date))}</div>
+              <div class="sd-rain">${d.rain_chance}% ${isHi ? "बारिश" : "rain"}</div>
+              <div class="sd-temp">${d.max_c}°C • ${d.precip_mm}mm</div>
+            </div>`
+          )
+          .join("");
+      } else {
+        grid.style.display = "none";
+      }
+      refreshIcons();
+    }
+
+    /* --- 4. BIGHA / ACRE NET PROFIT, B:C RATIO & EXACT KHAD SHOPPING SLIP --- */
+    function renderFarmEconomics() {
+      if (!state.prediction) return;
+      const s = state.prediction.strategies[state.activeRankIdx];
+      const m = s.mandi;
+      const isHi = state.lang === "HI";
+
+      const areaVal = Math.max(0.1, parseFloat(document.getElementById("plotAreaInput").value) || 1);
+      const unitKey = document.getElementById("plotUnitSelect").value || "up_bigha";
+      const unitMeta = LAND_UNITS[unitKey] || LAND_UNITS.up_bigha;
+      const areaHa = areaVal * unitMeta.ha;
+
+      const costHa = s.cost_per_ha || { seed: 6000, fert: 9000, irrig: 6000, labor: 22000, total_per_ha: 43000 };
+      const grossPlot = Math.round(m.est_revenue * areaHa);
+
+      // Compute exact stoichiometric fertilizer requirement from XAI targets for this plot
+      const getDeficit = (facName) => {
+        const row = s.xai.find((r) => r.factor.toLowerCase() === facName);
+        if (!row) return 0;
+        const idealNum = parseFloat(String(row.ideal_target).split(" ")[0]) || row.field_value;
+        return Math.max(0, idealNum - Number(row.field_value));
+      };
+
+      const nDefHa = getDeficit("n");
+      const pDefHa = getDeficit("p");
+      const kDefHa = getDeficit("k");
+
+      // DAP (18-46-0) supplies P first and contributes 18% N
+      const dapKgPlot = (pDefHa / 0.46) * areaHa;
+      const nFromDapPlot = dapKgPlot * 0.18;
+      const remNPlot = Math.max(0, nDefHa * areaHa - nFromDapPlot);
+      const ureaKgPlot = remNPlot / 0.46;
+      const mopKgPlot = (kDefHa / 0.60) * areaHa;
+
+      // Official Indian Bag Standards: 45 kg Neem-Coated Urea (₹266.50), 50 kg DAP (₹1350), 50 kg MOP (₹1700)
+      const ureaBags = Math.round((ureaKgPlot / 45) * 10) / 10;
+      const dapBags  = Math.round((dapKgPlot / 50) * 10) / 10;
+      const mopBags  = Math.round((mopKgPlot / 50) * 10) / 10;
+
+      const ureaCost = Math.round(ureaBags * 266.5);
+      const dapCost  = Math.round(dapBags * 1350);
+      const mopCost  = Math.round(mopBags * 1700);
+      const extraKhadCost = ureaCost + dapCost + mopCost;
+
+      const seedPlot  = Math.round(costHa.seed * areaHa);
+      const fertPlot  = Math.max(Math.round(costHa.fert * areaHa * 0.6), extraKhadCost);
+      const irrigPlot = Math.round(costHa.irrig * areaHa);
+      const laborPlot = Math.round(costHa.labor * areaHa);
+      const totalCost = seedPlot + fertPlot + irrigPlot + laborPlot;
+
+      const netProfit = grossPlot - totalCost;
+      const marginPct = grossPlot > 0 ? Math.round((netProfit / grossPlot) * 100) : 0;
+      const bcRatio = totalCost > 0 ? (grossPlot / totalCost).toFixed(2) : "0.00";
+
+      document.getElementById("emGrossVal").textContent = fmtINR(grossPlot);
+      document.getElementById("emAreaEq").textContent = `${areaVal} ${isHi ? unitMeta.hi : unitMeta.en} (${areaHa.toFixed(2)} ha)`;
+      document.getElementById("emCostVal").textContent = fmtINR(totalCost);
+      document.getElementById("emNetVal").textContent = fmtINR(netProfit);
+      document.getElementById("emMarginSub").textContent = isHi ? `${marginPct}% शुद्ध मार्जिन` : `${marginPct}% Net Margin`;
+      document.getElementById("emBcVal").textContent = `${bcRatio} : 1`;
+      document.getElementById("emBcSub").textContent = isHi ? `प्रति ₹1 खर्च पर ₹${bcRatio}` : `₹${bcRatio} return per ₹1`;
+
+      const items = [
+        {
+          name: isHi ? "यूरिया (45 किग्रा बोरी)" : "Urea (45 kg Bag)",
+          bags: ureaBags,
+          kg: Math.round(ureaKgPlot),
+          cost: ureaCost,
+          okNote: isHi ? "N पर्याप्त — बचत करें" : "N sufficient — skip",
+        },
+        {
+          name: isHi ? "DAP (50 किग्रा बोरी)" : "DAP (50 kg Bag)",
+          bags: dapBags,
+          kg: Math.round(dapKgPlot),
+          cost: dapCost,
+          okNote: isHi ? "P पर्याप्त — बचत करें" : "P sufficient — skip",
+        },
+        {
+          name: isHi ? "पोटाश MOP (50 किग्रा)" : "MOP Potash (50 kg)",
+          bags: mopBags,
+          kg: Math.round(mopKgPlot),
+          cost: mopCost,
+          okNote: isHi ? "K पर्याप्त — बचत करें" : "K sufficient — skip",
+        },
+      ];
+
+      document.getElementById("khadListGrid").innerHTML = items
+        .map(
+          (it) => `
+          <div class="khad-item ${it.bags <= 0 ? "zero" : ""}">
+            <div class="khad-name">${escapeHtml(it.name)}</div>
+            <div class="khad-bags">${it.bags > 0 ? `${it.bags} ${isHi ? "बोरी" : "Bags"}` : (isHi ? "0 बोरी" : "0 Bags")}</div>
+            <div class="khad-cost">${it.bags > 0 ? `${it.kg} ${isHi ? "किग्रा" : "kg"} • ~${fmtINR(it.cost)}` : it.okNote}</div>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("costBreakdownBox").innerHTML = `
+        <div class="cb-row"><span>${isHi ? "बीज व बुवाई सामग्री" : "Seeds & Sowing Inputs"}</span><span>${fmtINR(seedPlot)}</span></div>
+        <div class="cb-row"><span>${isHi ? "खाद व पोषण" : "Fertilizers & Nutrition"}</span><span>${fmtINR(fertPlot)}</span></div>
+        <div class="cb-row"><span>${isHi ? "सिंचाई व बिजली/डीज़ल" : "Irrigation & Power"}</span><span>${fmtINR(irrigPlot)}</span></div>
+        <div class="cb-row"><span>${isHi ? "मजदूरी व कटाई मशीन" : "Labor & Machinery"}</span><span>${fmtINR(laborPlot)}</span></div>
+        <div class="cb-row"><span>${isHi ? "कुल अनुमानित लागत" : "Total Estimated Cost"}</span><span>${fmtINR(totalCost)}</span></div>`;
+
+      stateLevel.lastEcon = {
+        crop: s.crop,
+        area: `${areaVal} ${unitMeta.en}`,
+        area_ha: Number(areaHa.toFixed(2)),
+        gross_income_rs: grossPlot,
+        total_cost_rs: totalCost,
+        net_profit_rs: netProfit,
+        bc_ratio: `${bcRatio}:1`,
+        khad_bags: { urea_45kg: ureaBags, dap_50kg: dapBags, mop_50kg: mopBags },
+      };
+    }
+
+    function openWhatsAppShare(text) {
+      const clean = String(text || "").replace(/[#*`>]/g, "").replace(/\[!(TIP|WARN|PROFIT)\]/gi, "").trim();
+      const url = `https://wa.me/?text=${encodeURIComponent(clean)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function shareEconomicsOnWhatsApp() {
+      if (!stateLevel.lastEcon || !state.prediction) return;
+      const e = stateLevel.lastEcon;
+      const s = state.prediction.strategies[state.activeRankIdx];
+      const msg = state.lang === "HI"
+        ? `🌱 *Agri-Predictor Pro — खेत रिपोर्ट*\nफसल: ${trCrop(s.crop)} (${s.match_percent}%)\nखेत: ${e.area} (${e.area_ha} ha)\nमंडी भाव: ₹${Math.round(s.mandi.current_price)}/क्विंटल\nअनुमानित कुल आय: ₹${e.gross_income_rs.toLocaleString("en-IN")}\nकुल लागत: ₹${e.total_cost_rs.toLocaleString("en-IN")}\nशुद्ध लाभ: ₹${e.net_profit_rs.toLocaleString("en-IN")} (B:C ${e.bc_ratio})\nखाद पर्ची: यूरिया ${e.khad_bags.urea_45kg} बोरी, DAP ${e.khad_bags.dap_50kg} बोरी, MOP ${e.khad_bags.mop_50kg} बोरी।`
+        : `🌱 *Agri-Predictor Pro — Farm Profit & Khad Slip*\nCrop: ${s.crop} (${s.match_percent}% Match)\nPlot: ${e.area} (${e.area_ha} ha)\nLive Mandi Rate: ₹${Math.round(s.mandi.current_price)}/Q\nGross Income: ₹${e.gross_income_rs.toLocaleString("en-IN")}\nEst. Cost: ₹${e.total_cost_rs.toLocaleString("en-IN")}\nNet Profit: ₹${e.net_profit_rs.toLocaleString("en-IN")} (B:C ${e.bc_ratio})\nKhad List: Urea ${e.khad_bags.urea_45kg} bags (45kg), DAP ${e.khad_bags.dap_50kg} bags, MOP ${e.khad_bags.mop_50kg} bags.`;
+      openWhatsAppShare(msg);
+      logStep("Shared Profit Slip on WhatsApp", s.crop);
+    }
+
+    function shareChatMsgWhatsApp(idx) {
+      const msg = state.messages[idx];
+      if (!msg) return;
+      openWhatsAppShare(`🌱 Kisan Sahayak AI Advice:\n\n${msg.content}`);
+    }
+
+    /* --- Hook State-Level Upgrades Seamlessly Into Existing Functions --- */
+    const _origRenderActiveState = renderActiveStrategy;
+    renderActiveStrategy = function() {
+      _origRenderActiveState();
+      renderFarmEconomics();
+    };
+
+    const _origRenderFeedState = renderChatFeed;
+    renderChatFeed = function(showTyping = false) {
+      _origRenderFeedState(showTyping);
+      const feed = document.getElementById("chatFeed");
+      if (!feed) return;
+      const rows = feed.querySelectorAll(".c-row");
+      state.messages.forEach((m, idx) => {
+        const row = rows[idx];
+        if (!row) return;
+        // Render uploaded leaf photo thumbnail safely in user bubble
+        if (m.role === "user" && m.photoUrl) {
+          const bub = row.querySelector(".c-bub.user");
+          if (bub && !bub.querySelector(".chat-photo-thumb")) {
+            const img = document.createElement("img");
+            img.src = m.photoUrl;
+            img.alt = "Uploaded crop photo";
+            img.className = "chat-photo-thumb";
+            bub.prepend(img);
+          }
+        }
+        // Append WhatsApp Share button in every assistant bubble toolbar
+        if (m.role === "assistant") {
+          const tools = row.querySelector(".c-msg-tools");
+          if (tools && !tools.querySelector(".c-tool-btn.wa")) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "c-tool-btn wa";
+            btn.innerHTML = `<i data-lucide="share-2"></i> ${state.lang === "HI" ? "शेयर" : "Share"}`;
+            btn.addEventListener("click", () => shareChatMsgWhatsApp(idx));
+            tools.appendChild(btn);
+          }
+        }
+      });
+      refreshIcons();
+      feed.scrollTop = feed.scrollHeight;
+    };
+
+    const _origSnapState = buildLiveSnapshot;
+    buildLiveSnapshot = function() {
+      const snap = _origSnapState();
+      if (stateLevel.lastEcon) snap.farmer_plot_economics = stateLevel.lastEcon;
+      if (stateLevel.sprayData && stateLevel.sprayData.spray_advisory) {
+        snap.spray_weather_advisory = stateLevel.sprayData.spray_advisory.en;
+        snap.forecast_3d_rain = stateLevel.sprayData.forecast_3d || [];
+      }
+      return snap;
+    };
+
+    const _origSetLangState = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLangState(lang);
+      const unitSel = document.getElementById("plotUnitSelect");
+      if (unitSel) {
+        for (const opt of unitSel.options) {
+          const meta = LAND_UNITS[opt.value];
+          if (meta) opt.textContent = state.lang === "HI" ? meta.hi : meta.en;
+        }
+      }
+      if (stateLevel.sprayData) renderSprayWindow(stateLevel.sprayData);
+      if (state.prediction) renderFarmEconomics();
+    };
+
+
+    /* ---------------- REAL AGMARKNET MSP & UNIT DISPLAY HOOK ---------------- */
+    const _origRenderActiveMandi = renderActiveStrategy;
+    renderActiveStrategy = function() {
+      _origRenderActiveMandi();
+      if (!state.prediction) return;
+      const s = state.prediction.strategies[state.activeRankIdx];
+      const m = s.mandi;
+      const isHi = state.lang === "HI";
+
+      // 1. Show real 2026-27 MSP & Deviation (or verified date) instead of hardcoded "16 Mandis"
+      const mEl = document.getElementById("kpiMandis");
+      if (mEl) {
+        if (m.msp_price) {
+          const sign = Number(m.deviation_percent || 0) >= 0 ? "+" : "";
+          const devTxt = m.deviation_percent != null ? ` (${sign}${m.deviation_percent}%)` : "";
+          mEl.textContent = isHi
+            ? `MSP 2026-27: ₹${Number(m.msp_price).toLocaleString("en-IN")}${devTxt}`
+            : `MSP 2026-27: ₹${Number(m.msp_price).toLocaleString("en-IN")}${devTxt}`;
+        } else if (m.mandis_count > 0) {
+          mEl.textContent = isHi ? `${m.mandis_count} रिपोर्टिंग मंडियाँ` : `${m.mandis_count} Reporting Mandis`;
+        } else {
+          mEl.textContent = isHi
+            ? `डेटा तिथि: ${trDate(m.reported_date || "")}`
+            : `Verified as on ${m.reported_date || ""}`;
+        }
+      }
+
+      // 2. Render exact real arrival in Metric Tonnes (or "—" if not reported — never fake 0/120)
+      document.getElementById("historyTableBody").innerHTML = m.history
+        .map((row) => {
+          const arrCell =
+            row.arrival != null
+              ? Number(row.arrival).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+              : "—";
+          return `
+            <tr>
+              <td>${escapeHtml(trDate(row.date))}</td>
+              <td>₹${Number(row.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+              <td>${arrCell}</td>
+            </tr>`;
+        })
+        .join("");
+
+      // 3. Support Stable sentiment pill cleanly
+      const sb = document.getElementById("sentimentBadge");
+      if (sb && m.sentiment.toLowerCase().includes("stable")) {
+        sb.className = "sentiment-pill bullish";
+        sb.innerHTML = `<i data-lucide="minus"></i> <span>${isHi ? "स्थिर बाजार रुख" : m.sentiment}</span>`;
+        refreshIcons();
+      }
+    };
+
+
+    /* ---------------- LIVE MANDI SYNC BUTTON & VERIFIED BADGE ---------------- */
+    Object.assign(I18N.EN, { btnSyncMandi: "Sync Live" });
+    Object.assign(I18N.HI, { btnSyncMandi: "लाइव सिंक" });
+
+    async function syncLiveMandiNow() {
+      const btn = document.getElementById("btnSyncMandi");
+      if (!btn || btn.disabled) return;
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" style="width:13px;height:13px;"></i><span>' + (state.lang === "HI" ? "सिंक..." : "Syncing...") + '</span>';
+      refreshIcons();
+      try {
+        const res = await fetch("/api/mandi/refresh", { method: "POST" });
+        const data = await res.json();
+        if (data.ok) {
+          addNotification("Live Agmarknet Synced", `Official DMI prices updated at ${data.updated_at}.`);
+          if (state.prediction) {
+            await generateMasterStrategy();
+          }
+        }
+      } catch (e) {
+        alert("Could not reach /api/mandi/refresh.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+        refreshIcons();
+      }
+    }
+
+    const _origRenderMandiBadge = renderActiveStrategy;
+    renderActiveStrategy = function() {
+      _origRenderMandiBadge();
+      if (!state.prediction) return;
+      const m = state.prediction.strategies[state.activeRankIdx].mandi;
+      const b = document.getElementById("mandiVerifyBadge");
+      if (!b) return;
+      const isHi = state.lang === "HI";
+      if (m.data_verified) {
+        b.className = "badge ok";
+        b.textContent = isHi ? "लाइव सत्यापित" : "Live Verified";
+      } else {
+        b.className = "badge warn";
+        b.textContent = isHi ? "संदर्भ मानक" : "Ref. Baseline";
+      }
+    };
+
+
+    /* ---------------- ADVANCED VOICE COMMAND STUDIO ENGINE ---------------- */
+    Object.assign(I18N.EN, { vcTry: "Try Voice:", vcSend: "Send" });
+    Object.assign(I18N.HI, { vcTry: "बोलें:", vcSend: "भेजें" });
+
+    const VOICE_SPEEDS = [
+      { rate: "-2%",  label: "1x",    cls: "",     en: "Voice Speed: Normal (1x)",     hi: "आवाज़ गति: सामान्य (1x)" },
+      { rate: "-16%", label: "0.85x", cls: "slow", en: "Voice Speed: Slow & Clear",    hi: "आवाज़ गति: धीमी और साफ़ (0.85x)" },
+      { rate: "+10%", label: "1.15x", cls: "",     en: "Voice Speed: Brisk (1.15x)",   hi: "आवाज़ गति: तेज़ (1.15x)" },
+    ];
+    voiceState.ttsRate = localStorage.getItem("agri_tts_rate") || "-2%";
+
+    function syncVoiceSpeedUI() {
+      const btn = document.getElementById("voiceSpeedBtn");
+      if (!btn) return;
+      const cur = VOICE_SPEEDS.find((s) => s.rate === voiceState.ttsRate) || VOICE_SPEEDS[0];
+      btn.textContent = cur.label;
+      btn.className = `v-speed-btn ${cur.cls}`;
+    }
+
+    function cycleVoiceSpeed() {
+      const idx = VOICE_SPEEDS.findIndex((s) => s.rate === voiceState.ttsRate);
+      const next = VOICE_SPEEDS[(idx + 1) % VOICE_SPEEDS.length];
+      voiceState.ttsRate = next.rate;
+      localStorage.setItem("agri_tts_rate", next.rate);
+      syncVoiceSpeedUI();
+      flashVoiceNotice(state.lang === "HI" ? next.hi : next.en);
+    }
+
+    /* --- Hands-Free Dashboard Action Executor --- */
+    async function executeVoiceAction(action) {
+      if (!action || !action.type || action.type === "none") return false;
+      const p = action.params || {};
+      try {
+        switch (action.type) {
+          case "analyze_crop":
+            await generateMasterStrategy();
+            return true;
+
+          case "fetch_weather": {
+            const city = String(p.city || "").trim();
+            if (city) {
+              const inp = document.getElementById("citySearchInput");
+              if (inp) inp.value = city;
+              const btn = document.querySelector('[data-i18n="btnSearch"]')?.closest("button");
+              if (btn) btn.click();
+            } else {
+              const gpsBtn = document.querySelector('[data-i18n="btnGps"]')?.closest("button");
+              if (gpsBtn) gpsBtn.click();
+            }
+            return true;
+          }
+
+          case "set_plot_size": {
+            const areaInp = document.getElementById("plotAreaInput");
+            const unitSel = document.getElementById("plotUnitSelect");
+            if (areaInp && Number(p.area) > 0) areaInp.value = Number(p.area);
+            if (unitSel && p.unit && LAND_UNITS[p.unit]) unitSel.value = p.unit;
+            if (state.prediction) {
+              renderFarmEconomics();
+              document.getElementById("farmEconCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              await generateMasterStrategy();
+            }
+            return true;
+          }
+
+          case "set_soil_values": {
+            const cur = getCurrentSoilValues();
+            const N = p.N != null ? Number(p.N) : cur.N;
+            const P = p.P != null ? Number(p.P) : cur.P;
+            const K = p.K != null ? Number(p.K) : cur.K;
+            const pH = p.pH != null ? Number(p.pH) : cur.ph;
+            syncLabInputs(N, P, K, pH);
+            refreshSoilAlerts();
+            return true;
+          }
+
+          case "switch_language":
+            setLanguage(String(p.lang).toUpperCase() === "HI" ? "HI" : "EN");
+            return true;
+
+          case "switch_theme": {
+            const curTheme = document.documentElement.getAttribute("data-theme") || "light";
+            const want = String(p.theme || "").toLowerCase();
+            if ((want === "dark" && curTheme !== "dark") || (want === "light" && curTheme !== "light")) {
+              if (typeof toggleTheme === "function") toggleTheme();
+            }
+            return true;
+          }
+
+          case "select_rank": {
+            const idx = Math.max(0, Math.min(2, parseInt(p.rank_index ?? 0, 10) || 0));
+            if (state.prediction) selectStrategy(idx);
+            return true;
+          }
+
+          case "sync_mandi":
+            if (typeof syncLiveMandiNow === "function") await syncLiveMandiNow();
+            return true;
+
+          case "share_whatsapp":
+            if (typeof shareEconomicsOnWhatsApp === "function") shareEconomicsOnWhatsApp();
+            return true;
+
+          case "speak_summary":
+            if (state.prediction) speakCropSummary();
+            return true;
+
+          default:
+            return false;
+        }
+      } catch (e) {
+        return false;
+      }
+    }
+
+    /* --- Studio 16kHz High-Pass Filtered WAV Recorder + Live Waveform + Auto-Stop VAD --- */
+    const voiceStudio = {
+      active: false,
+      ctx: null,
+      stream: null,
+      analyser: null,
+      processor: null,
+      chunks: [],
+      sampleRate: 44100,
+      peakAmp: 0,
+      speechHeard: false,
+      lastSpeechTs: 0,
+      startTs: 0,
+      rafId: null,
+      tickId: null,
+
+      async start() {
+        if (this.active || state.chatBusy) return;
+        stopSpeech();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          alert("Microphone permission is not available in this browser.");
+          return;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              channelCount: 1,
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+        } catch (err) {
+          flashVoiceNotice(state.lang === "HI" ? "माइक अनुमति अस्वीकृत हुई" : "Microphone permission denied");
+          return;
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+        this.sampleRate = this.ctx.sampleRate || 44100;
+
+        const src = this.ctx.createMediaStreamSource(this.stream);
+        // 100 Hz high-pass filter removes wind, ceiling fan & handling rumble
+        const hpFilter = this.ctx.createBiquadFilter();
+        hpFilter.type = "highpass";
+        hpFilter.frequency.value = 100;
+
+        this.analyser = this.ctx.createAnalyser();
+        this.analyser.fftSize = 128;
+        this.analyser.smoothingTimeConstant = 0.78;
+
+        this.processor = this.ctx.createScriptProcessor(4096, 1, 1);
+        const silentGain = this.ctx.createGain();
+        silentGain.gain.value = 0;
+
+        this.chunks = [];
+        this.peakAmp = 0;
+        this.speechHeard = false;
+        this.startTs = Date.now();
+        this.lastSpeechTs = Date.now();
+        this.active = true;
+
+        this.processor.onaudioprocess = (ev) => {
+          if (!this.active) return;
+          const input = ev.inputBuffer.getChannelData(0);
+          const copy = new Float32Array(input.length);
+          let sumSq = 0;
+          for (let i = 0; i < input.length; i++) {
+            const v = input[i];
+            copy[i] = v;
+            sumSq += v * v;
+            const av = Math.abs(v);
+            if (av > this.peakAmp) this.peakAmp = av;
+          }
+          this.chunks.push(copy);
+
+          const rms = Math.sqrt(sumSq / input.length);
+          const now = Date.now();
+          if (rms > 0.015) {
+            this.speechHeard = true;
+            this.lastSpeechTs = now;
+            const st = document.getElementById("vsWaveStatus");
+            if (st) st.textContent = state.lang === "HI" ? "साफ़ सुनाई दे रहा है..." : "Hearing you clearly...";
+          } else if (this.speechHeard && now - this.lastSpeechTs > 2200) {
+            // Smart VAD auto-stop after 2.2s natural pause
+            this.finish(false);
+          }
+        };
+
+        src.connect(hpFilter);
+        hpFilter.connect(this.analyser);
+        this.analyser.connect(this.processor);
+        this.processor.connect(silentGain);
+        silentGain.connect(this.ctx.destination);
+
+        document.getElementById("voiceStudioBar")?.classList.add("active");
+        document.getElementById("micBtn")?.classList.add("is-listening");
+        const stEl = document.getElementById("vsWaveStatus");
+        if (stEl) stEl.textContent = state.lang === "HI" ? "सुन रहा हूँ... साफ़ बोलें" : "Listening... speak clearly";
+
+        this.tickId = setInterval(() => {
+          const secs = Math.floor((Date.now() - this.startTs) / 1000);
+          const tm = document.getElementById("vsWaveTimer");
+          if (tm) tm.textContent = `00:${String(secs).padStart(2, "0")}`;
+          if (secs >= 22) this.finish(false);
+        }, 250);
+
+        this._drawWave();
+      },
+
+      _drawWave() {
+        if (!this.active || !this.analyser) return;
+        const canvas = document.getElementById("vsWaveCanvas");
+        if (!canvas) return;
+        const g = canvas.getContext("2d");
+        const bins = new Uint8Array(this.analyser.frequencyBinCount);
+        this.analyser.getByteFrequencyData(bins);
+
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        const barCount = 22;
+        const gap = 3;
+        const barW = (canvas.width - gap * (barCount - 1)) / barCount;
+
+        for (let i = 0; i < barCount; i++) {
+          const val = bins[Math.floor((i * bins.length) / (barCount * 1.4))] || 0;
+          const h = Math.max(4, (val / 255) * (canvas.height - 2));
+          const x = i * (barW + gap);
+          const y = (canvas.height - h) / 2;
+          g.fillStyle = val > 140 ? "#FBBF24" : "#34D399";
+          g.beginPath();
+          if (g.roundRect) g.roundRect(x, y, barW, h, 3);
+          else g.rect(x, y, barW, h);
+          g.fill();
+        }
+        this.rafId = requestAnimationFrame(() => this._drawWave());
+      },
+
+      async finish(cancelled = false) {
+        if (!this.active) return;
+        this.active = false;
+        clearInterval(this.tickId);
+        cancelAnimationFrame(this.rafId);
+
+        document.getElementById("voiceStudioBar")?.classList.remove("active");
+        document.getElementById("micBtn")?.classList.remove("is-listening");
+
+        try { this.processor?.disconnect(); } catch (_) {}
+        try { this.stream?.getTracks().forEach((t) => t.stop()); } catch (_) {}
+        try { await this.ctx?.close(); } catch (_) {}
+
+        if (cancelled) return;
+
+        // Guard against silent / accidental micro-taps
+        if (this.peakAmp < 0.008 || this.chunks.length < 3) {
+          flashVoiceNotice(
+            state.lang === "HI"
+              ? "आवाज़ बहुत धीमी थी — थोड़ा पास से बोलें"
+              : "Audio too quiet — please speak closer to mic"
+          );
+          return;
+        }
+
+        const wavB64 = this._encodeNormalizedWav16k(this.chunks, this.sampleRate, this.peakAmp);
+        await this._sendVoiceCommand(wavB64);
+      },
+
+      _encodeNormalizedWav16k(chunks, srcRate, peakAmp) {
+        let totalLen = 0;
+        for (const c of chunks) totalLen += c.length;
+        const merged = new Float32Array(totalLen);
+        let offset = 0;
+        for (const c of chunks) {
+          merged.set(c, offset);
+          offset += c.length;
+        }
+
+        // Downsample cleanly to 16,000 Hz mono
+        const targetRate = 16000;
+        const ratio = srcRate / targetRate;
+        const newLen = Math.max(1, Math.floor(merged.length / ratio));
+        const resampled = new Float32Array(newLen);
+        for (let i = 0; i < newLen; i++) {
+          resampled[i] = merged[Math.min(merged.length - 1, Math.floor(i * ratio))];
+        }
+
+        // Gentle adaptive gain boost for soft speakers (max 3.5x to avoid noise amplification)
+        const gain = peakAmp > 0.01 ? Math.min(3.5, 0.85 / peakAmp) : 1.0;
+
+        const buf = new ArrayBuffer(44 + newLen * 2);
+        const view = new DataView(buf);
+        const writeStr = (off, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+        };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + newLen * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, targetRate, true);
+        view.setUint32(28, targetRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, newLen * 2, true);
+
+        let pos = 44;
+        for (let i = 0; i < newLen; i++) {
+          const s = Math.max(-1, Math.min(1, resampled[i] * gain));
+          view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          pos += 2;
+        }
+
+        // Chunked binary -> base64 (safe for all buffer lengths)
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        const CHUNK = 0x8000;
+        for (let i = 0; i < bytes.length; i += CHUNK) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+        }
+        return btoa(bin);
+      },
+
+      async _sendVoiceCommand(wavB64) {
+        state.chatBusy = true;
+        document.getElementById("chatSendBtn").disabled = true;
+        setVoiceIndicator(true, state.lang === "HI" ? "आपकी आवाज़ समझ रहा हूँ..." : "Understanding your voice command...");
+        renderChatFeed(true);
+
+        try {
+          const res = await fetch("/api/voice-command", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              audio_b64: wavB64,
+              mime_type: "audio/wav",
+              lang: state.lang,
+              snapshot: buildLiveSnapshot(),
+              history: state.messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
+            }),
+          });
+          const data = await res.json();
+          setVoiceIndicator(false);
+
+          if (!data.heard_clearly) {
+            state.messages.push({
+              role: "assistant",
+              time: nowClock(),
+              content: data.reply || "> [!WARN] आवाज़ साफ़ नहीं आई। कृपया दोबारा बोलें।",
+              spoken_text: data.spoken_text || data.reply,
+              voice_lang: data.voice_lang || "hi",
+            });
+            renderChatFeed(false);
+            if (voiceState.autoSpeak && data.spoken_text) speakText(data.spoken_text, data.voice_lang || "hi", "chat");
+            return;
+          }
+
+          // 1. Display exact verified transcript in user bubble
+          state.messages.push({
+            role: "user",
+            time: nowClock(),
+            fromVoiceCmd: true,
+            content: data.transcript,
+          });
+
+          // 2. Execute hands-free dashboard action if requested
+          let actionLabel = "";
+          if (data.action && data.action.type && data.action.type !== "none") {
+            const ran = await executeVoiceAction(data.action);
+            if (ran) {
+              actionLabel = state.lang === "HI"
+                ? (data.action.label_hi || data.action.label_en || data.action.type)
+                : (data.action.label_en || data.action.label_hi || data.action.type);
+              logStep("Executed Voice Command", `${data.action.type} — ${data.transcript}`);
+            }
+          }
+
+          // 3. Render AI answer + speak aloud with crystal clarity
+          const spoken = data.spoken_text || data.reply;
+          const vLang = data.voice_lang || (/[\u0900-\u097F]/.test(spoken) ? "hi" : "en");
+          state.messages.push({
+            role: "assistant",
+            time: nowClock(),
+            actionBadge: actionLabel,
+            content: data.reply,
+            spoken_text: spoken,
+            voice_lang: vLang,
+          });
+
+          renderChatFeed(false);
+          if (voiceState.autoSpeak && spoken) {
+            speakText(spoken, vLang, "chat");
+          }
+        } catch (err) {
+          setVoiceIndicator(false);
+          state.messages.push({
+            role: "assistant",
+            time: nowClock(),
+            voice_lang: "hi",
+            spoken_text: "आवाज़ कमांड सर्वर तक नहीं पहुँच पाई। कृपया सर्वर चेक करें।",
+            content: "> [!WARN] Voice command error. Kripya check karein ki FastAPI server chal raha hai.",
+          });
+          renderChatFeed(false);
+        } finally {
+          state.chatBusy = false;
+          document.getElementById("chatSendBtn").disabled = false;
+        }
+      },
+    };
+
+    function toggleVoiceStudio() {
+      if (voiceStudio.active) voiceStudio.finish(false);
+      else voiceStudio.start();
+    }
+
+    // Render Voice Command badges & mic tags cleanly inside chat bubbles
+    const _origRenderFeedVC = renderChatFeed;
+    renderChatFeed = function(showTyping = false) {
+      _origRenderFeedVC(showTyping);
+      const feed = document.getElementById("chatFeed");
+      if (!feed) return;
+      const rows = feed.querySelectorAll(".c-row");
+      state.messages.forEach((m, idx) => {
+        const row = rows[idx];
+        if (!row) return;
+        if (m.role === "user" && m.fromVoiceCmd) {
+          const bub = row.querySelector(".c-bub.user");
+          if (bub && !bub.querySelector(".vc-user-mic-tag")) {
+            const tag = document.createElement("div");
+            tag.className = "vc-user-mic-tag";
+            tag.innerHTML = `<i data-lucide="mic"></i> ${state.lang === "HI" ? "वॉइस कमांड" : "Voice Command"}`;
+            bub.prepend(tag);
+          }
+        }
+        if (m.role === "assistant" && m.actionBadge) {
+          const bub = row.querySelector(".c-bub.assistant");
+          if (bub && !bub.querySelector(".vc-action-pill")) {
+            const pill = document.createElement("div");
+            pill.className = "vc-action-pill";
+            pill.innerHTML = `<i data-lucide="zap"></i><span>${escapeHtml(m.actionBadge)}</span>`;
+            bub.prepend(pill);
+          }
+        }
+      });
+      refreshIcons();
+      feed.scrollTop = feed.scrollHeight;
+    };
+
+    // Update Voice Command hint pills smoothly when toggling EN <-> HI
+    function refreshVoiceHints() {
+      const bar = document.getElementById("vcHintsBar");
+      if (!bar) return;
+      const isHi = state.lang === "HI";
+      const pills = isHi
+        ? [
+            { lbl: '"4 बीघा मुनाफा"', q: "मेरा खेत 4 बीघा है, मुनाफा और खाद पर्ची बताओ" },
+            { lbl: '"लखनऊ मौसम"', q: "लखनऊ का लाइव मौसम और छिड़काव विंडो बताओ" },
+            { lbl: '"मंडी भाव व MSP"', q: "मेरी फसल का लाइव मंडी भाव और MSP अंतर बताओ" },
+          ]
+        : [
+            { lbl: '"Set 4 Bigha"', q: "Set my farm size to 4 Pucca Bigha and show net profit & khad bags." },
+            { lbl: '"Lucknow Weather"', q: "Check live weather and 3-day spray window for Lucknow." },
+            { lbl: '"Live MSP Gap"', q: "Explain my crop's live Agmarknet price vs 2026-27 MSP." },
+          ];
+      bar.innerHTML =
+        `<span class="vc-hint-tag"><i data-lucide="mic"></i><span>${isHi ? "बोलें:" : "Try Voice:"}</span></span>` +
+        pills
+          .map((p, i) => `<button type="button" class="vc-hint-pill" data-vh="${i}">${escapeHtml(p.lbl)}</button>`)
+          .join("");
+      bar.querySelectorAll(".vc-hint-pill").forEach((b, i) => {
+        b.addEventListener("click", () => sendQuickPrompt(pills[i].q));
+      });
+      refreshIcons();
+    }
+
+    const _origSetLangVC = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLangVC(lang);
+      refreshVoiceHints();
+    };
+
+    const _origInitVC = initApp;
+    initApp = async function() {
+      await _origInitVC();
+      syncVoiceSpeedUI();
+      refreshVoiceHints();
+    };
+
+
+    /* ---------------- REAL GPS VIRTUAL IOT ENGINE ---------------- */
+    stateLevel.iotTelemetry = null;
+
+    function renderIotTelemetryStrip(w) {
+      if (!w) return;
+      stateLevel.iotTelemetry = w;
+      const strip = document.getElementById("iotSensorStrip");
+      const placeEl = document.getElementById("iotGpsPlace");
+      const coordsEl = document.getElementById("iotGpsCoords");
+      const grid = document.getElementById("iotMiniGrid");
+      if (!strip || !grid) return;
+
+      const isHi = state.lang === "HI";
+      strip.classList.add("show");
+      const locLabel = w.place_name
+        ? `${trHi(w.place_name)}${w.region_name ? ", " + trHi(w.region_name) : ""}`
+        : (isHi ? "लाइव सेंसर" : "Live Sensor");
+      placeEl.innerHTML = `<i data-lucide="${w.gps_locked ? "crosshair" : "satellite"}" style="width:13px;height:13px;vertical-align:-2px;"></i> ${
+        w.gps_locked ? (isHi ? "सटीक GPS लॉक: " : "Exact GPS Lock: ") : (isHi ? "सैटेलाइट स्थान: " : "Satellite Lock: ")
+      }${escapeHtml(locLabel)}`;
+
+      coordsEl.textContent =
+        w.lat != null && w.lon != null
+          ? `${Math.abs(w.lat).toFixed(4)}°${w.lat >= 0 ? "N" : "S"}, ${Math.abs(w.lon).toFixed(4)}°${w.lon >= 0 ? "E" : "W"}`
+          : "IMD Baseline";
+
+      const boxes = [
+        {
+          lbl: isHi ? "मिट्टी तापमान" : "Soil Temp",
+          val: w.soil_temp_c != null ? `${w.soil_temp_c}°C` : "—",
+        },
+        {
+          lbl: isHi ? "मिट्टी नमी" : "Soil Moisture",
+          val: w.soil_moisture_pct != null ? `${w.soil_moisture_pct}%` : "—",
+        },
+        {
+          lbl: isHi ? "हवा गति" : "Wind Speed",
+          val: w.wind_kph != null ? `${w.wind_kph} km/h` : "—",
+        },
+        {
+          lbl: isHi ? "30-दिन बारिश" : "30d Real Rain",
+          val: w.rain_30d_real != null ? `${w.rain_30d_real} mm` : `${w.rainfall} mm`,
+        },
+      ];
+
+      grid.innerHTML = boxes
+        .map(
+          (b) => `
+          <div class="iot-mini-box">
+            <div class="iot-mini-lbl">${escapeHtml(b.lbl)}</div>
+            <div class="iot-mini-val">${escapeHtml(b.val)}</div>
+          </div>`
+        )
+        .join("");
+
+      if (w.place_name) {
+        updateHeaderLoc(w.place_name);
+      }
+      refreshIcons();
+    }
+
+    function autoMatchIcarZoneByState(regionName) {
+      if (!regionName || !state.bootstrap) return;
+      const sel = document.getElementById("zoneSelect");
+      if (!sel) return;
+      const target = String(regionName).toLowerCase().trim();
+      for (const opt of sel.options) {
+        const reg = state.bootstrap.regions[opt.value];
+        if (reg && String(reg.state || "").toLowerCase().includes(target)) {
+          if (sel.value !== opt.value) {
+            sel.value = opt.value;
+            updateRegionMeta(false);
+          }
+          break;
+        }
+      }
+    }
+
+    async function fetchExactGpsWeather() {
+      const btn = document.querySelector('[data-i18n="btnGps"]')?.closest("button");
+      const prevHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2"></i><span>${state.lang === "HI" ? "GPS खोज रहा है..." : "Locating GPS..."}</span>`;
+        refreshIcons();
+      }
+
+      const getCoords = () =>
+        new Promise((resolve) => {
+          if (!navigator.geolocation) return resolve(null);
+          navigator.geolocation.getCurrentPosition(
+            (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+            () => resolve(null),
+            { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+          );
+        });
+
+      try {
+        const coords = await getCoords();
+        const body = {
+          selected_zone: document.getElementById("zoneSelect").value,
+          search_text: coords ? "" : (document.getElementById("citySearchInput")?.value.trim() || ""),
+          lat: coords ? coords.lat : null,
+          lon: coords ? coords.lon : null,
+        };
+
+        const res = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const w = await res.json();
+
+        document.getElementById("inTemp").value = w.temperature;
+        document.getElementById("inHum").value = w.humidity;
+        document.getElementById("inRain").value = w.rainfall;
+        document.getElementById("telemetrySource").textContent = w.source;
+        document.getElementById("telemetryUpdated").textContent =
+          (state.lang === "HI" ? "अपडेट " : "Updated ") + nowClock();
+
+        if (w.region_name) autoMatchIcarZoneByState(w.region_name);
+        renderIotTelemetryStrip(w);
+        renderSprayWindow(w);
+        updateWeatherInsight();
+        updateSmartBubble("weather");
+
+        if (coords) {
+          addNotification("Exact GPS Synced", `${w.place_name || "Live Location"} (${w.lat}, ${w.lon}) — ${w.temperature}°C, ${w.humidity}% RH.`);
+          logStep("Synced Exact GPS IoT", `${w.place_name} (${w.lat}, ${w.lon})`);
+        } else {
+          addNotification("Location Permission Skipped", `Using satellite telemetry for ${w.place_name || "selected zone"}. Allow browser location for exact GPS.`);
+        }
+      } catch (e) {
+        alert("Could not fetch satellite weather. Ensure server is running.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+          refreshIcons();
+        }
+      }
+    }
+
+    // Rewire the Auto-Fetch Satellite Data button to use exact GPS
+    const _origInitGps = initApp;
+    initApp = async function() {
+      await _origInitGps();
+      const gpsBtn = document.querySelector('[data-i18n="btnGps"]')?.closest("button");
+      if (gpsBtn) {
+        gpsBtn.setAttribute("onclick", "fetchExactGpsWeather()");
+      }
+    };
+
+    // Keep IoT strip synced when switching EN <-> HI and when searching any city
+    const _origRenderSprayIot = renderSprayWindow;
+    renderSprayWindow = function(w) {
+      _origRenderSprayIot(w);
+      renderIotTelemetryStrip(w);
+    };
+
+    const _origSnapIot = buildLiveSnapshot;
+    buildLiveSnapshot = function() {
+      const snap = _origSnapIot();
+      if (stateLevel.iotTelemetry) {
+        const w = stateLevel.iotTelemetry;
+        snap.virtual_iot_live = {
+          gps_locked: w.gps_locked,
+          place: w.place_name,
+          lat: w.lat,
+          lon: w.lon,
+          soil_temp_c: w.soil_temp_c,
+          soil_moisture_pct: w.soil_moisture_pct,
+          wind_kph: w.wind_kph,
+          real_30d_rain_mm: w.rain_30d_real,
+        };
+      }
+      return snap;
+    };
+
+
+    /* ---------------- LIVE LEAF CAMERA & HYBRID ML+AI ENGINE ---------------- */
+    Object.assign(I18N.EN, {
+      leafCamTitle: "Live Hybrid ML + AI Leaf Scanner",
+      leafCamSub: "Scan any field leaf to run our trained MobileNetV3-Large + Colorimetric CV model & Vision AI verifier.",
+      leafBtnOpen: "Open Live Camera",
+      leafBtnUpload: "Upload Photo",
+      leafCamModalTitle: "Hybrid ML + AI Leaf Scanner",
+      lcGallery: "Gallery",
+      lcAuto: "Auto-Scan",
+    });
+
+    Object.assign(I18N.HI, {
+      leafCamTitle: "लाइव हाइब्रिड ML + AI पत्ती स्कैनर",
+      leafCamSub: "फसल की पत्ती पर कैमरा रखें — प्रशिक्षित MobileNetV3-Large + CV मॉडल और Vision AI सटीक लक्षण पहचानकर विवरण भरेंगे।",
+      leafBtnOpen: "लाइव कैमरा खोलें",
+      leafBtnUpload: "फोटो चुनें",
+      leafCamModalTitle: "हाइब्रिड ML + AI पत्ती स्कैनर",
+      lcGallery: "गैलरी",
+      lcAuto: "ऑटो-स्कैन",
+    });
+
+    const ML_CLASS_LABELS = {
+      Healthy_Foliage:       { en: "Healthy Foliage",        hi: "स्वस्थ पत्ती" },
+      Spot_Blight_Necrosis:  { en: "Spot / Blight / Scorch", hi: "धब्बा / झुलसा" },
+      Rust_Yellowing_Stress: { en: "Rust / Yellowing",       hi: "रतुआ / पीलापन" },
+      Viral_Mosaic_Mildew:   { en: "Mosaic / Mildew",        hi: "मोज़ेक / मिल्ड्यू" },
+    };
+
+    stateLevel.leafScanResult = null;
+    stateLevel.leafScanPhoto = null;
+    stateLevel.leafScanSoil = null;
+
+    function computeLeafCvMetrics(canvas) {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const w = canvas.width, h = canvas.height;
+      const x0 = Math.floor(w * 0.15), y0 = Math.floor(h * 0.15);
+      const rw = Math.max(10, Math.floor(w * 0.70)), rh = Math.max(10, Math.floor(h * 0.70));
+      const imgData = ctx.getImageData(x0, y0, rw, rh).data;
+
+      let totalPx = 0, plantPx = 0, healthyGreenPx = 0, chlorosisPx = 0, anthoPx = 0, necrosisPx = 0;
+      let sumGli = 0, sumVari = 0, sumExg = 0, sumLum = 0, gradSum = 0;
+
+      for (let y = 0; y < rh; y += 2) {
+        for (let x = 0; x < rw; x += 2) {
+          const idx = (y * rw + x) * 4;
+          const R = imgData[idx], G = imgData[idx + 1], B = imgData[idx + 2];
+          totalPx++;
+
+          const lum = 0.299 * R + 0.587 * G + 0.114 * B;
+          sumLum += lum;
+          if (x + 2 < rw) {
+            const idxR = (y * rw + (x + 2)) * 4;
+            const lumR = 0.299 * imgData[idxR] + 0.587 * imgData[idxR + 1] + 0.114 * imgData[idxR + 2];
+            gradSum += Math.abs(lum - lumR);
+          }
+
+          const sumRgb = R + G + B + 1e-5;
+          const rn = R / sumRgb, gn = G / sumRgb, bn = B / sumRgb;
+          const r1 = R / 255, g1 = G / 255, b1 = B / 255;
+          const cMax = Math.max(r1, g1, b1), cMin = Math.min(r1, g1, b1);
+          const delta = cMax - cMin;
+          let hue = 0;
+          if (delta > 1e-4) {
+            if (cMax === r1) hue = 60 * (((g1 - b1) / delta) % 6);
+            else if (cMax === g1) hue = 60 * ((b1 - r1) / delta + 2);
+            else hue = 60 * ((r1 - g1) / delta + 4);
+            if (hue < 0) hue += 360;
+          }
+          const sat = cMax > 0 ? delta / cMax : 0;
+          const val = cMax;
+
+          const isGreen = hue >= 65 && hue <= 165 && sat >= 0.16 && val >= 0.12;
+          const isYellow = hue >= 38 && hue < 65 && sat >= 0.22 && val >= 0.22;
+          const isPurple = (hue >= 285 || hue <= 12) && sat >= 0.18 && val >= 0.10 && val <= 0.65 && (R + B) > G * 1.45;
+          const isBrown = hue > 12 && hue < 38 && sat >= 0.22 && val >= 0.12 && val <= 0.62;
+
+          if (isGreen || isYellow || isPurple || isBrown) {
+            plantPx++;
+            sumGli += (2 * G - R - B) / (2 * G + R + B + 1e-5);
+            sumVari += Math.max(-1, Math.min(1, (G - R) / (G + R - B + 1e-5)));
+            sumExg += 2 * gn - rn - bn;
+            if (isGreen) healthyGreenPx++;
+            else if (isYellow) chlorosisPx++;
+            else if (isPurple) anthoPx++;
+            else if (isBrown) necrosisPx++;
+          }
+        }
+      }
+
+      const denom = Math.max(1, plantPx);
+      return {
+        foliage_pct: Math.round((plantPx / Math.max(1, totalPx)) * 100),
+        gli: Number((sumGli / denom).toFixed(3)),
+        vari: Number((sumVari / denom).toFixed(3)),
+        exg: Number((sumExg / denom).toFixed(3)),
+        green_vigor_pct: plantPx ? Math.round((healthyGreenPx / denom) * 100) : 0,
+        chlorosis_pct: plantPx ? Math.round((chlorosisPx / denom) * 100) : 0,
+        anthocyanin_pct: plantPx ? Math.round((anthoPx / denom) * 100) : 0,
+        necrosis_pct: plantPx ? Math.round((necrosisPx / denom) * 100) : 0,
+        brightness_score: Math.round(sumLum / Math.max(1, totalPx)),
+        sharpness_score: Math.round(Math.min(100, (gradSum / Math.max(1, totalPx)) * 5.2)),
+      };
+    }
+
+    const leafCam = {
+      stream: null,
+      facing: "environment",
+      torchOn: false,
+      autoScan: false,
+      busy: false,
+      timerId: null,
+      steadyFrames: 0,
+
+      async start() {
+        this.stopStream();
+        this.steadyFrames = 0;
+        const vid = document.getElementById("leafCamVideo");
+        const prev = document.getElementById("leafCamPreview");
+        if (prev) prev.style.display = "none";
+        if (vid) vid.style.display = "block";
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          this.setHud(state.lang === "HI" ? "कैमरा उपलब्ध नहीं — नीचे 'गैलरी' से पत्ती की फोटो चुनें" : "Camera unavailable — tap Gallery below to upload a leaf photo", false);
+          return;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: this.facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false,
+          });
+          vid.srcObject = this.stream;
+          await vid.play();
+
+          const track = this.stream.getVideoTracks()[0];
+          const caps = track && track.getCapabilities ? track.getCapabilities() : {};
+          const torchBtn = document.getElementById("lcTorchBtn");
+          if (torchBtn) {
+            torchBtn.style.display = caps.torch ? "inline-flex" : "none";
+            torchBtn.classList.remove("on");
+            this.torchOn = false;
+          }
+          this.timerId = setInterval(() => this._liveHudTick(), 360);
+        } catch (err) {
+          this.setHud(
+            state.lang === "HI"
+              ? "कैमरा अनुमति नहीं मिली — नीचे 'गैलरी' से पत्ती की फोटो चुनें"
+              : "Camera permission skipped — tap Gallery below to scan a leaf photo",
+            false
+          );
+        }
+      },
+
+      stopStream() {
+        clearInterval(this.timerId);
+        this.timerId = null;
+        if (this.stream) {
+          this.stream.getTracks().forEach((t) => t.stop());
+          this.stream = null;
+        }
+      },
+
+      setHud(text, ready = false) {
+        const pill = document.getElementById("lcHudPill");
+        const ret = document.getElementById("lcReticle");
+        if (pill) { pill.textContent = text; pill.classList.toggle("ready", ready); }
+        if (ret) ret.classList.toggle("locked", ready);
+      },
+
+      async toggleTorch() {
+        if (!this.stream) return;
+        const track = this.stream.getVideoTracks()[0];
+        if (!track || !track.applyConstraints) return;
+        try {
+          this.torchOn = !this.torchOn;
+          await track.applyConstraints({ advanced: [{ torch: this.torchOn }] });
+          document.getElementById("lcTorchBtn")?.classList.toggle("on", this.torchOn);
+        } catch (_) {}
+      },
+
+      flipCamera() {
+        this.facing = this.facing === "environment" ? "user" : "environment";
+        this.start();
+      },
+
+      toggleAutoScan() {
+        this.autoScan = !this.autoScan;
+        this.steadyFrames = 0;
+        document.getElementById("lcAutoBtn")?.classList.toggle("on", this.autoScan);
+      },
+
+      _liveHudTick() {
+        if (this.busy || !this.stream) return;
+        const vid = document.getElementById("leafCamVideo");
+        const cv = document.getElementById("leafCvCanvas");
+        if (!vid || !cv || vid.readyState < 2) return;
+        cv.getContext("2d", { willReadFrequently: true }).drawImage(vid, 0, 0, cv.width, cv.height);
+        const m = computeLeafCvMetrics(cv);
+
+        document.getElementById("lcTelFol").textContent = `${m.foliage_pct}%`;
+        document.getElementById("lcTelVari").textContent = m.vari.toFixed(2);
+        document.getElementById("lcTelChl").textContent = `${m.chlorosis_pct}%`;
+        document.getElementById("lcTelFocus").textContent = `${m.sharpness_score}%`;
+
+        const isHi = state.lang === "HI";
+        if (m.brightness_score < 38) {
+          this.steadyFrames = 0;
+          this.setHud(isHi ? "रोशनी कम है — फ्लैश चालू करें या दिन की रोशनी में जाएँ" : "Low light — turn on Flash or move into daylight", false);
+        } else if (m.foliage_pct >= 18 && m.sharpness_score >= 12) {
+          this.steadyFrames++;
+          this.setHud(
+            this.autoScan
+              ? (isHi ? "पत्ती लॉक हुई — ऑटो स्कैन हो रहा है..." : "Leaf locked — auto-scanning...")
+              : (isHi ? "पत्ती साफ़ दिखी — स्कैन करने के लिए कैमरा बटन दबाएँ" : "Leaf framed clearly — tap Shutter to scan"),
+            true
+          );
+          if (this.autoScan && this.steadyFrames >= 4) {
+            this.steadyFrames = 0;
+            this.captureAndScan();
+          }
+        } else {
+          this.steadyFrames = 0;
+          this.setHud(isHi ? "पत्ती या पौधे को हरे फ्रेम के बीच लाएँ" : "Hold a leaf or plant close inside the frame", false);
+        }
+      },
+
+      async captureAndScan() {
+        if (this.busy) return;
+        const vid = document.getElementById("leafCamVideo");
+        if (!vid || !this.stream || vid.readyState < 2) {
+          document.getElementById("leafFileUpload")?.click();
+          return;
+        }
+        const outCanvas = document.createElement("canvas");
+        const vw = vid.videoWidth || 1280, vh = vid.videoHeight || 720;
+        const scale = Math.min(1, 1100 / Math.max(vw, vh));
+        outCanvas.width = Math.round(vw * scale);
+        outCanvas.height = Math.round(vh * scale);
+        outCanvas.getContext("2d").drawImage(vid, 0, 0, outCanvas.width, outCanvas.height);
+
+        const cvCanvas = document.getElementById("leafCvCanvas");
+        cvCanvas.getContext("2d", { willReadFrequently: true }).drawImage(outCanvas, 0, 0, cvCanvas.width, cvCanvas.height);
+        const cvMetrics = computeLeafCvMetrics(cvCanvas);
+        const dataUrl = outCanvas.toDataURL("image/jpeg", 0.86);
+
+        await this._analyzeLeafImage(dataUrl, cvMetrics);
+      },
+
+      async _analyzeLeafImage(dataUrl, cvMetrics) {
+        this.busy = true;
+        const prev = document.getElementById("leafCamPreview");
+        const vid = document.getElementById("leafCamVideo");
+        const ov = document.getElementById("lcAnalyzing");
+        if (prev) { prev.src = dataUrl; prev.style.display = "block"; }
+        if (vid) vid.style.display = "none";
+        if (ov) ov.classList.add("show");
+
+        const isHi = state.lang === "HI";
+        const tEl = document.getElementById("lcAnalyzeTitle");
+        const sEl = document.getElementById("lcAnalyzeSub");
+        if (tEl) tEl.textContent = isHi ? "प्रशिक्षित लोकल ML + Vision AI जांच जारी..." : "Running Local ML + Vision AI...";
+        if (sEl) sEl.textContent = isHi ? "MobileNetV3-Large + 42-d CV फीचर और ICAR लक्षण मिलान" : "Extracting MobileNetV3-Large + 42-d CV features & verifying";
+
+        try {
+          const symKeys = state.bootstrap && state.bootstrap.visual_symptoms
+            ? Object.keys(state.bootstrap.visual_symptoms)
+            : [];
+          const res = await fetch("/api/leaf-scan", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              image_b64: dataUrl.split(",")[1],
+              mime_type: "image/jpeg",
+              cv_metrics: cvMetrics,
+              symptom_keys: symKeys,
+              lang: state.lang,
+              selected_zone: document.getElementById("zoneSelect")?.value || "",
+              weather: {
+                temp: document.getElementById("inTemp")?.value,
+                humidity: document.getElementById("inHum")?.value,
+                rainfall: document.getElementById("inRain")?.value,
+              },
+            }),
+          });
+          const data = await res.json();
+
+          closeLeafCameraModal();
+          if (!data.ok) {
+            renderLeafScanReject(data.error || "Analysis failed. Please try again.");
+            return;
+          }
+          if (!data.is_plant) {
+            renderLeafScanReject(isHi ? data.reject_reason_hi : data.reject_reason_en);
+            return;
+          }
+          applyLeafScanResult(data, dataUrl);
+        } catch (err) {
+          closeLeafCameraModal();
+          renderLeafScanReject(isHi ? "सर्वर से संपर्क नहीं हो पाया। कृपया सर्वर चेक करें।" : "Could not reach /api/leaf-scan. Check if FastAPI is running.");
+        } finally {
+          this.busy = false;
+          if (ov) ov.classList.remove("show");
+        }
+      },
+    };
+
+    function openLeafCameraModal() {
+      const modal = document.getElementById("leafCamModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      refreshIcons();
+      leafCam.start();
+    }
+
+    function closeLeafCameraModal() {
+      leafCam.stopStream();
+      document.getElementById("leafCamModal")?.classList.remove("open");
+      document.getElementById("lcAnalyzing")?.classList.remove("show");
+    }
+
+    function handleLeafFileSelect(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (!file) return;
+
+      const modal = document.getElementById("leafCamModal");
+      if (modal && !modal.classList.contains("open")) {
+        modal.classList.add("open");
+        refreshIcons();
+      }
+      leafCam.stopStream();
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 1100 / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+
+          const cv = document.getElementById("leafCvCanvas");
+          cv.getContext("2d", { willReadFrequently: true }).drawImage(c, 0, 0, cv.width, cv.height);
+          const cvMetrics = computeLeafCvMetrics(cv);
+          const dataUrl = c.toDataURL("image/jpeg", 0.86);
+          leafCam._analyzeLeafImage(dataUrl, cvMetrics);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderLeafScanReject(message) {
+      const box = document.getElementById("leafReportCard");
+      if (!box) return;
+      box.className = "leaf-report-card show warn-only";
+      box.innerHTML = `<div style="display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:var(--text-primary);"><i data-lucide="alert-triangle" style="width:18px;height:18px;color:#D97706;flex-shrink:0;margin-top:1px;"></i><div><strong>${state.lang === "HI" ? "पत्ती की पहचान नहीं हो सकी (Anti-Hallucination Gate)" : "No Plant / Leaf Detected (Anti-Hallucination Gate)"}</strong><div style="margin-top:3px; color:var(--text-secondary);">${escapeHtml(message)}</div></div></div>`;
+      refreshIcons();
+    }
+
+    function renderLeafScanReport() {
+      const data = stateLevel.leafScanResult;
+      const box = document.getElementById("leafReportCard");
+      if (!data || !box) return;
+
+      const isHi = state.lang === "HI";
+      const cv = data.cv_metrics || {};
+      const ml = data.local_ml || null;
+      const est = data.estimated_soil || {};
+      const sevMap = {
+        healthy:  { cls: "ok",   en: "Healthy",  hi: "स्वस्थ" },
+        early:    { cls: "warn", en: "Early",    hi: "प्रारंभिक" },
+        moderate: { cls: "warn", en: "Moderate", hi: "मध्यम" },
+        severe:   { cls: "low",  en: "Severe",   hi: "गंभीर" },
+      };
+      const sev = sevMap[data.severity] || sevMap.moderate;
+      const modeBadge = data.engine_mode === "offline_local_ml"
+        ? (isHi ? "ऑफलाइन लोकल ML" : "Offline Local ML")
+        : (isHi ? "हाइब्रिड ML + Vision AI" : "Hybrid ML + Vision AI");
+
+      const mlBarsHtml = ml && Array.isArray(ml.probabilities)
+        ? `<div class="lr-ml-box">
+            <div class="lr-ml-head">
+              <span>${isHi ? "प्रशिक्षित लोकल ML मॉडल (MobileNetV3-Large + CV)" : "Trained Local ML Model (MobileNetV3-Large + CV)"}</span>
+              <span class="mini-chip">${ml.cv_accuracy_pct}% 5-Fold CV &bull; ${ml.trained_images} imgs</span>
+            </div>
+            ${ml.probabilities.map((row, idx) => {
+              const lblObj = ML_CLASS_LABELS[row.label];
+              const lbl = lblObj ? (isHi ? lblObj.hi : lblObj.en) : row.label;
+              return `<div class="lr-ml-row">
+                <div class="lr-ml-name" title="${escapeHtml(lbl)}">${escapeHtml(lbl)}</div>
+                <div class="lr-ml-track"><div class="lr-ml-fill ${idx === 0 ? "top" : ""}" style="width:${Math.max(2, Math.min(100, row.prob_pct))}%"></div></div>
+                <div class="lr-ml-pct">${row.prob_pct}%</div>
+              </div>`;
+            }).join("")}
+          </div>`
+        : "";
+
+      const diffText = isHi ? data.differential_check_hi : data.differential_check_en;
+      const diffHtml = diffText
+        ? `<div class="lr-diff"><strong>${isHi ? "वैकल्पिक खेत जांच (Differential Check):" : "Differential Field Check:"}</strong> ${escapeHtml(diffText)}</div>`
+        : "";
+
+      const steps = isHi ? (data.action_steps_hi || []) : (data.action_steps_en || []);
+      const stepsHtml = steps.length
+        ? `<div style="display:flex;flex-direction:column;gap:3px;">${steps.map((st, i) => `<div><strong>${i + 1}.</strong> ${escapeHtml(st)}</div>`).join("")}</div>`
+        : "";
+
+      box.className = "leaf-report-card show";
+      box.innerHTML = `
+        <div class="lr-top">
+          <img class="lr-thumb" src="${stateLevel.leafScanPhoto || ""}" alt="Scanned leaf" />
+          <div class="lr-head">
+            <div class="lr-pills">
+              <span class="badge ${sev.cls}">${isHi ? sev.hi : sev.en}</span>
+              <span class="badge ok">${data.confidence_pct}% ${isHi ? "सटीकता" : "Confidence"}</span>
+              <span class="mini-chip">${escapeHtml(modeBadge)}</span>
+            </div>
+            <div class="lr-title">${escapeHtml(isHi ? data.primary_issue_hi : data.primary_issue_en)}</div>
+            <div class="lr-crop">${isHi ? "पहचाना गया पौधा:" : "Detected Plant:"} ${escapeHtml(isHi ? data.plant_name_hi : data.plant_name_en)} &bull; ${escapeHtml(data.category)}</div>
+          </div>
+        </div>
+
+        <div class="lr-proxy-strip">
+          <span>${isHi ? "दृश्य अनुमान (~70% Proxy • लैब रिपोर्ट सुरक्षित)" : "Visual Proxy Estimate (~70% • Lab Sliders Protected)"}</span>
+          <span class="lr-proxy-vals">N:${est.N ?? "--"} &bull; P:${est.P ?? "--"} &bull; K:${est.K ?? "--"} &bull; pH:${est.pH ?? "--"}</span>
+        </div>
+
+        ${mlBarsHtml}
+
+        <div class="lr-cv-grid">
+          <div class="lr-cv-box"><div class="lr-cv-lbl">${isHi ? "हरापन (Vigor)" : "Green Vigor"}</div><div class="lr-cv-val">${cv.green_vigor_pct ?? "--"}%</div></div>
+          <div class="lr-cv-box"><div class="lr-cv-lbl">${isHi ? "पीलापन (N/Fe)" : "Chlorosis"}</div><div class="lr-cv-val">${cv.chlorosis_pct ?? "--"}%</div></div>
+          <div class="lr-cv-box"><div class="lr-cv-lbl">${isHi ? "रतुआ/बैंगनी" : "Rust/Purple"}</div><div class="lr-cv-val">${Math.max(cv.rust_pct ?? 0, cv.anthocyanin_pct ?? 0)}%</div></div>
+          <div class="lr-cv-box"><div class="lr-cv-lbl">${isHi ? "झुलसा (Necrosis)" : "Necrosis"}</div><div class="lr-cv-val">${cv.necrosis_pct ?? "--"}%</div></div>
+        </div>
+
+        <div class="lr-body">
+          <div><strong>${isHi ? "दृश्य प्रमाण:" : "Visual Evidence:"}</strong> ${escapeHtml(isHi ? data.visual_evidence_hi : data.visual_evidence_en)}</div>
+          ${diffHtml}
+          <div class="lr-remedy"><strong>${isHi ? "जैविक प्राथमिक उपचार (IPM):" : "Organic / IPM First-Aid:"}</strong> ${escapeHtml(isHi ? data.organic_remedy_hi : data.organic_remedy_en)}</div>
+          ${stepsHtml}
+          <div class="lr-safety"><i data-lucide="shield-check" style="width:13px;height:13px;color:var(--forest-800);flex-shrink:0;"></i><span>${escapeHtml(isHi ? data.safety_note_hi : data.safety_note_en)}</span></div>
+        </div>`;
+      refreshIcons();
+    }
+
+    function applyLeafScanResult(data, photoUrl) {
+      stateLevel.leafScanResult = data;
+      stateLevel.leafScanPhoto = photoUrl;
+      stateLevel.leafScanSoil = data.estimated_soil || null;
+
+      const sel = document.getElementById("symptomSelect");
+      if (sel && data.matched_symptom_key) {
+        const hasOpt = Array.from(sel.options).some((o) => o.value === data.matched_symptom_key);
+        if (hasOpt) sel.value = data.matched_symptom_key;
+      }
+
+      if (typeof updateSymptomInfo === "function") updateSymptomInfo();
+      if (typeof updatePhBanner === "function") updatePhBanner();
+      if (typeof refreshSoilAlerts === "function") refreshSoilAlerts();
+      renderLeafScanReport();
+
+      const issueLabel = state.lang === "HI" ? data.primary_issue_hi : data.primary_issue_en;
+      addNotification("Hybrid Leaf Scan Complete", `${issueLabel} (${data.confidence_pct}%) — Symptom & proxy auto-filled.`);
+      logStep("Scanned Leaf with Hybrid ML+AI", `${data.primary_issue_en} (${data.confidence_pct}%)`);
+
+      if (typeof showSmartBubble === "function") {
+        showSmartBubble({
+          key: `leaf-scan-${data.primary_issue_en}`,
+          level: data.severity === "severe" ? "danger" : data.severity === "healthy" ? "" : "warn",
+          icon: "scan-eye",
+          title: state.lang === "HI" ? `पत्ती स्कैन: ${data.primary_issue_hi}` : `Leaf Scan: ${data.primary_issue_en}`,
+          text: state.lang === "HI"
+            ? `${data.confidence_pct}% सटीकता • लोकल ML + AI विश्लेषण तैयार। पूरा इलाज पूछने के लिए टैप करें!`
+            : `${data.confidence_pct}% confidence • Local ML + AI complete. Tap for recovery plan!`,
+          badge: state.lang === "HI" ? "स्कैन पूरा" : "Scan Done",
+          prompt: state.lang === "HI"
+            ? `अभी पत्ती स्कैन में "${data.primary_issue_hi}" (${data.plant_name_hi}, ${data.confidence_pct}% सटीकता) निकला है। इसका सस्ता जैविक और सही इलाज बताइए।`
+            : `My hybrid leaf scan detected "${data.primary_issue_en}" on ${data.plant_name_en} (${data.confidence_pct}% confidence). Explain the best organic & field recovery plan.`,
+          forceShow: true,
+        });
+      }
+    }
+
+    const _origGetSoilForScan = getCurrentSoilValues;
+    getCurrentSoilValues = function() {
+      const base = _origGetSoilForScan();
+      if (state.soilMode === "symptoms" && stateLevel.leafScanSoil && stateLevel.leafScanResult) {
+        const curSel = document.getElementById("symptomSelect")?.value;
+        if (curSel === stateLevel.leafScanResult.matched_symptom_key) {
+          return {
+            N: Number(stateLevel.leafScanSoil.N),
+            P: Number(stateLevel.leafScanSoil.P),
+            K: Number(stateLevel.leafScanSoil.K),
+            ph: Number(stateLevel.leafScanSoil.pH),
+          };
+        }
+      }
+      return base;
+    };
+
+    const _origSnapLeaf = buildLiveSnapshot;
+    buildLiveSnapshot = function() {
+      const snap = _origSnapLeaf();
+      if (stateLevel.leafScanResult) {
+        const r = stateLevel.leafScanResult;
+        snap.leaf_camera_diagnosis = {
+          plant: r.plant_name_en,
+          diagnosis: r.primary_issue_en,
+          category: r.category,
+          severity: r.severity,
+          confidence_pct: r.confidence_pct,
+          engine_mode: r.engine_mode,
+          local_ml_top: r.local_ml ? `${r.local_ml.top_class} (${r.local_ml.top_prob_pct}%)` : "N/A",
+          differential_check: r.differential_check_en,
+          organic_first_aid: r.organic_remedy_en,
+          cv_metrics: r.cv_metrics,
+        };
+      }
+      return snap;
+    };
+
+    const _origInitLeaf = initApp;
+    initApp = async function() {
+      await _origInitLeaf();
+      try {
+        const info = await fetch("/api/leaf-model-info").then((r) => r.json());
+        const row = document.getElementById("leafMlBadgeRow");
+        if (info && info.ready && row) {
+          row.innerHTML = `<span class="leaf-ml-chip">MobileNetV3-Large + 42-d CV</span><span class="leaf-ml-chip">${info.trained_images} Real Field Photos &bull; ${info.cv_accuracy_pct}% 5-Fold CV</span>`;
+        }
+      } catch (_) {}
+    };
+
+    const _origSetLangLeaf = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLangLeaf(lang);
+      if (stateLevel.leafScanResult) renderLeafScanReport();
+    };
+
+
+    /* ---------------- CALIBRATED SOIL NPK PANEL & DROPDOWN REMOVAL ---------------- */
+    function hideLegacySymptomDropdown() {
+      const sel = document.getElementById("symptomSelect");
+      if (sel) {
+        const fg = sel.closest(".field-group");
+        if (fg && !fg.querySelector("#leafScanHero")) {
+          fg.style.display = "none";
+        } else {
+          sel.style.display = "none";
+          if (sel.previousElementSibling && sel.previousElementSibling.tagName === "LABEL") {
+            sel.previousElementSibling.style.display = "none";
+          }
+        }
+      }
+      const info = document.getElementById("symptomInfo");
+      if (info) info.style.display = "none";
+    }
+
+    function renderLeafNpkPanel() {
+      const panel = document.getElementById("leafNpkPanel");
+      if (!panel) return;
+      const isHi = state.lang === "HI";
+      const data = stateLevel.leafScanResult;
+
+      if (!data || !data.estimated_soil) {
+        panel.innerHTML = `
+          <div class="leaf-npk-head">
+            <div class="leaf-npk-title">
+              <i data-lucide="flask-conical"></i>
+              <span>${isHi ? "अनुमानित मिट्टी N-P-K और pH मान" : "Calibrated Soil N-P-K & pH Values"}</span>
+            </div>
+            <span class="mini-chip">${isHi ? "स्कैन की प्रतीक्षा" : "Ready to Scan"}</span>
+          </div>
+          <div class="leaf-npk-grid">
+            <div class="leaf-npk-card"><div class="leaf-npk-lbl">${isHi ? "नाइट्रोजन (N)" : "Nitrogen (N)"}</div><div class="leaf-npk-num">--</div><div class="leaf-npk-unit">mg/kg</div></div>
+            <div class="leaf-npk-card"><div class="leaf-npk-lbl">${isHi ? "फॉस्फोरस (P)" : "Phosphorus (P)"}</div><div class="leaf-npk-num">--</div><div class="leaf-npk-unit">mg/kg</div></div>
+            <div class="leaf-npk-card"><div class="leaf-npk-lbl">${isHi ? "पोटाश (K)" : "Potassium (K)"}</div><div class="leaf-npk-num">--</div><div class="leaf-npk-unit">mg/kg</div></div>
+            <div class="leaf-npk-card"><div class="leaf-npk-lbl">${isHi ? "मिट्टी pH" : "Soil pH"}</div><div class="leaf-npk-num">--</div><div class="leaf-npk-unit">Scale 3.5–9.9</div></div>
+          </div>
+          <div class="leaf-npk-foot">
+            <span>${isHi ? "ऊपर कैमरे से पत्ती स्कैन करें — क्षेत्रीय मिट्टी मानक + AI विश्लेषण से सटीक N, P, K और pH अपने आप भर जाएंगे।" : "Scan any leaf above to compute region-anchored Soil N, P, K & pH values automatically."}</span>
+          </div>`;
+        refreshIcons();
+        return;
+      }
+
+      const est = data.estimated_soil;
+      const det = data.soil_npk_detail || {};
+      const mkStatus = (key, val, lo, hi, isPh = false) => {
+        if (det[key] && det[key].status) return det[key].status;
+        if (isPh) {
+          if (val < 6.0) return { code: "low", en: "Acidic", hi: "अम्लीय" };
+          if (val > 7.6) return { code: "high", en: "Alkaline", hi: "क्षारीय" };
+          return { code: "optimal", en: "Optimal", hi: "उत्तम" };
+        }
+        if (val < lo) return { code: "low", en: "Low", hi: "कम" };
+        if (val > hi) return { code: "high", en: "High", hi: "अधिक" };
+        return { code: "optimal", en: "Optimal", hi: "उत्तम" };
+      };
+
+      const cards = [
+        { lbl: isHi ? "नाइट्रोजन (N)" : "Nitrogen (N)",   val: est.N,  unit: "mg/kg", st: mkStatus("N", est.N, 55, 115) },
+        { lbl: isHi ? "फॉस्फोरस (P)" : "Phosphorus (P)", val: est.P,  unit: "mg/kg", st: mkStatus("P", est.P, 30, 70) },
+        { lbl: isHi ? "पोटाश (K)" : "Potassium (K)",     val: est.K,  unit: "mg/kg", st: mkStatus("K", est.K, 32, 85) },
+        { lbl: isHi ? "मिट्टी pH" : "Soil pH",            val: Number(est.pH).toFixed(1), unit: "pH Scale", st: mkStatus("pH", est.pH, 6.0, 7.6, true) },
+      ];
+
+      const anchorSoil = det.anchor_soil || "ICAR Regional Soil";
+      const rationale = isHi ? (data.soil_rationale_hi || "") : (data.soil_rationale_en || "");
+
+      panel.innerHTML = `
+        <div class="leaf-npk-head">
+          <div class="leaf-npk-title">
+            <i data-lucide="flask-conical"></i>
+            <span>${isHi ? "स्कैन से प्राप्त मिट्टी N-P-K और pH" : "Calibrated Soil N-P-K & pH (Active)"}</span>
+          </div>
+          <span class="badge ok">${escapeHtml(anchorSoil)}</span>
+        </div>
+        <div class="leaf-npk-grid">
+          ${cards.map((c) => `
+            <div class="leaf-npk-card ${c.st.code}">
+              <div class="leaf-npk-lbl">${escapeHtml(c.lbl)}</div>
+              <div class="leaf-npk-num">${c.val}</div>
+              <div class="leaf-npk-unit">${escapeHtml(c.unit)}</div>
+              <span class="leaf-npk-pill ${c.st.code}">${escapeHtml(isHi ? c.st.hi : c.st.en)}</span>
+            </div>`).join("")}
+        </div>
+        <div class="leaf-npk-foot">
+          <span style="flex:1; min-width:180px;">${escapeHtml(rationale)}</span>
+          <button type="button" class="btn-sync-lab" onclick="syncScannedSoilToLab()">
+            <i data-lucide="sliders-horizontal"></i>
+            <span>${isHi ? "लैब स्लाइडर में भरें" : "Sync to Lab Sliders"}</span>
+          </button>
+        </div>`;
+      refreshIcons();
+    }
+
+    function syncScannedSoilToLab() {
+      if (!stateLevel.leafScanSoil) return;
+      const { N, P, K, pH } = stateLevel.leafScanSoil;
+      if (typeof syncLabInputs === "function") syncLabInputs(N, P, K, pH);
+      if (typeof updatePhBanner === "function") updatePhBanner();
+      if (typeof refreshSoilAlerts === "function") refreshSoilAlerts();
+      addNotification(
+        state.lang === "HI" ? "मिट्टी मान सिंक हुए" : "Soil Values Synced to Lab",
+        `N: ${N}, P: ${P}, K: ${K} mg/kg | pH: ${pH}`
+      );
+    }
+
+    // Override getCurrentSoilValues so Leaf Symptoms mode ALWAYS uses the scanned calibrated N, P, K, pH
+    const _origGetSoilDirect = getCurrentSoilValues;
+    getCurrentSoilValues = function() {
+      if (state.soilMode === "symptoms" && stateLevel.leafScanSoil) {
+        return {
+          N: Number(stateLevel.leafScanSoil.N),
+          P: Number(stateLevel.leafScanSoil.P),
+          K: Number(stateLevel.leafScanSoil.K),
+          ph: Number(stateLevel.leafScanSoil.pH),
+        };
+      }
+      return _origGetSoilDirect();
+    };
+
+    // Refresh NPK panel whenever a scan completes
+    const _origApplyLeafNpk = applyLeafScanResult;
+    applyLeafScanResult = function(data, photoUrl) {
+      _origApplyLeafNpk(data, photoUrl);
+      renderLeafNpkPanel();
+      if (typeof updatePhBanner === "function") updatePhBanner();
+      if (typeof refreshSoilAlerts === "function") refreshSoilAlerts();
+    };
+
+    // Hide duplicate proxy strip inside leafReportCard since dedicated 4-card NPK panel is right above it
+    const _origRenderLeafRpt = renderLeafScanReport;
+    renderLeafScanReport = function() {
+      _origRenderLeafRpt();
+      const dup = document.querySelector("#leafReportCard .lr-proxy-strip");
+      if (dup) dup.style.display = "none";
+    };
+
+    // Keep NPK panel synced on language switch & startup, and remove legacy dropdown cleanly
+    const _origSetLangNpk = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLangNpk(lang);
+      renderLeafNpkPanel();
+    };
+
+    const _origInitNpk = initApp;
+    initApp = async function() {
+      await _origInitNpk();
+      hideLegacySymptomDropdown();
+      renderLeafNpkPanel();
+    };
+
+    // Include calibrated soil NPK & pH breakdown in Kisan Sahayak AI live snapshot
+    const _origSnapNpk = buildLiveSnapshot;
+    buildLiveSnapshot = function() {
+      const snap = _origSnapNpk();
+      if (stateLevel.leafScanSoil && snap.leaf_camera_diagnosis) {
+        snap.leaf_camera_diagnosis.calibrated_soil_npk_ph = stateLevel.leafScanSoil;
+      }
+      return snap;
+    };
+
+
+    /* ---------------- ZONE-SYNC VIRTUAL IOT GUARD ---------------- */
+    async function syncIotToSelectedZone() {
+      const sel = document.getElementById("zoneSelect");
+      if (!sel) return;
+      const zone = sel.value;
+
+      // Immediately clear stale GPS lock from a different state while fetching the new zone's live satellite data
+      const placeEl = document.getElementById("iotGpsPlace");
+      if (placeEl) {
+        placeEl.innerHTML = `<i data-lucide="loader-2" style="width:13px;height:13px;vertical-align:-2px;"></i> ${
+          state.lang === "HI" ? "चयनित ज़ोन का सैटेलाइट डेटा लोड हो रहा है..." : "Syncing satellite sensors to selected zone..."
+        }`;
+        refreshIcons();
+      }
+
+      try {
+        const res = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ selected_zone: zone, search_text: "", lat: null, lon: null }),
+        });
+        const w = await res.json();
+        document.getElementById("inTemp").value = w.temperature;
+        document.getElementById("inHum").value = w.humidity;
+        document.getElementById("inRain").value = w.rainfall;
+        document.getElementById("telemetrySource").textContent = w.source;
+        document.getElementById("telemetryUpdated").textContent =
+          (state.lang === "HI" ? "अपडेट " : "Updated ") + nowClock();
+        renderSprayWindow(w);
+        updateWeatherInsight();
+      } catch (_) {}
+    }
+
+    const _origInitZoneGuard = initApp;
+    initApp = async function() {
+      await _origInitZoneGuard();
+      const sel = document.getElementById("zoneSelect");
+      if (sel && !sel.dataset.iotZoneWired) {
+        sel.dataset.iotZoneWired = "1";
+        sel.addEventListener("change", () => syncIotToSelectedZone());
+      }
+    };
+
+
+    /* ---------------- PAN-INDIA ZERO-CLICK AUTO-FETCH ENGINE ---------------- */
+    stateLevel.gpsDistrict = "";
+    stateLevel.gpsState = "";
+    stateLevel.gpsIcarZone = "";
+    stateLevel.gpsSoilMeta = null;
+
+    function applyPanIndiaGeoToUI(w) {
+      if (!w) return;
+      const isHi = state.lang === "HI";
+
+      // 1. Dynamically select or add farmer's exact State / District / ICAR Zone in #zoneSelect
+      const zoneSel = document.getElementById("zoneSelect");
+      if (zoneSel && w.matched_zone_key) {
+        let opt = Array.from(zoneSel.options).find((o) => o.value === w.matched_zone_key);
+        if (!opt) {
+          opt = document.createElement("option");
+          opt.value = w.matched_zone_key;
+          opt.textContent = `${w.region_name || "India"} (${w.district_name || w.place_name || w.icar_zone})`;
+          zoneSel.prepend(opt);
+        }
+        zoneSel.value = w.matched_zone_key;
+        if (typeof updateRegionMeta === "function") updateRegionMeta(false);
+      }
+
+      // Update visible ICAR zone / Regional Soil banner even for dynamic GPS states
+      const metaBox = document.getElementById("regionMetaBox") || document.querySelector(".region-meta, .zone-meta");
+      if (metaBox && w.icar_zone && w.auto_soil && w.auto_soil.soil_type) {
+        const zSpan = metaBox.querySelector("[data-icar-auto]");
+        const line = `<div data-icar-auto="1" style="margin-top:4px; font-size:11.5px; color:var(--forest-800); font-weight:700;">🛰️ ${
+          isHi ? "सटीक ICAR ज़ोन:" : "Auto-Detected ICAR Zone:"
+        } ${escapeHtml(w.icar_zone)} &bull; ${escapeHtml(w.auto_soil.soil_type)}</div>`;
+        if (zSpan) zSpan.outerHTML = line;
+        else metaBox.insertAdjacentHTML("beforeend", line);
+      }
+
+      // 2. Auto-select active Indian Cropping Season (Rabi / Kharif / Zaid)
+      const seaSel = document.getElementById("seasonSelect");
+      if (seaSel && w.auto_season) {
+        const target = String(w.auto_season).toLowerCase();
+        const matchOpt = Array.from(seaSel.options).find((o) => o.value.toLowerCase().includes(target));
+        if (matchOpt) {
+          seaSel.value = matchOpt.value;
+          seaSel.dispatchEvent(new Event("change"));
+        }
+      }
+
+      // 3. Auto-fill Satellite SoilGrids 250m / ICAR Pedology Baseline on exact GPS sync
+      if (w.gps_locked && w.auto_soil) {
+        const s = w.auto_soil;
+        stateLevel.gpsSoilMeta = s;
+        if (typeof syncLabInputs === "function") {
+          syncLabInputs(s.N, s.P, s.K, s.pH);
+        }
+        if (typeof updatePhBanner === "function") updatePhBanner();
+        if (typeof refreshSoilAlerts === "function") refreshSoilAlerts();
+      }
+
+      // 4. Lock exact GPS District & State for live Agmarknet Mandi pricing
+      if (w.gps_locked) {
+        stateLevel.gpsDistrict = w.district_name || w.place_name || "";
+        stateLevel.gpsState = w.region_name || "";
+        stateLevel.gpsIcarZone = w.icar_zone || "";
+      }
+    }
+
+    // Upgrade fetchExactGpsWeather for true Zero-Selection Pan-India Auto-Fetch
+    fetchExactGpsWeather = async function() {
+      const btn = document.querySelector('[data-i18n="btnGps"]')?.closest("button");
+      const prevHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2"></i><span>${
+          state.lang === "HI" ? "पूरे भारत का GPS व सैटेलाइट सिंक..." : "Syncing Pan-India GPS, Soil & Weather..."
+        }</span>`;
+        refreshIcons();
+      }
+
+      const getCoords = () =>
+        new Promise((resolve) => {
+          if (!navigator.geolocation) return resolve(null);
+          navigator.geolocation.getCurrentPosition(
+            (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+            () => resolve(null),
+            { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
+          );
+        });
+
+      try {
+        const coords = await getCoords();
+        const body = {
+          selected_zone: document.getElementById("zoneSelect")?.value || "",
+          search_text: coords ? "" : (document.getElementById("citySearchInput")?.value.trim() || ""),
+          lat: coords ? coords.lat : null,
+          lon: coords ? coords.lon : null,
+        };
+
+        const res = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const w = await res.json();
+
+        document.getElementById("inTemp").value = w.temperature;
+        document.getElementById("inHum").value = w.humidity;
+        document.getElementById("inRain").value = w.rainfall;
+        document.getElementById("telemetrySource").textContent = w.source;
+        document.getElementById("telemetryUpdated").textContent =
+          (state.lang === "HI" ? "अपडेट " : "Updated ") + nowClock();
+
+        applyPanIndiaGeoToUI(w);
+        renderSprayWindow(w);
+        updateWeatherInsight();
+        if (typeof updateSmartBubble === "function") updateSmartBubble("weather");
+
+        if (coords) {
+          const soilSrc = w.auto_soil ? w.auto_soil.source : "ICAR Baseline";
+          addNotification(
+            state.lang === "HI" ? "अखिल भारतीय GPS सिंक पूर्ण" : "Pan-India Zero-Click Sync Complete",
+            `${w.district_name || w.place_name}, ${w.region_name} • ${w.icar_zone} • ${w.auto_season} • Soil: ${soilSrc}`
+          );
+          logStep("Pan-India Auto-Fetch", `${w.district_name}, ${w.region_name} (${w.lat}, ${w.lon}) | ${w.icar_zone}`);
+        } else {
+          addNotification(
+            "Location Permission Needed for Exact GPS",
+            `Using ${w.place_name || "selected zone"} satellite stream. Allow browser location for automatic village-to-district lock.`
+          );
+        }
+      } catch (e) {
+        alert("Could not fetch Pan-India satellite data. Ensure FastAPI server is running.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+          refreshIcons();
+        }
+      }
+    };
+
+    // Clear GPS district lock if user manually picks a different zone or searches a different city
+    const _origSyncZonePan = typeof syncIotToSelectedZone === "function" ? syncIotToSelectedZone : null;
+    if (_origSyncZonePan) {
+      syncIotToSelectedZone = async function() {
+        stateLevel.gpsDistrict = "";
+        stateLevel.gpsState = "";
+        return _origSyncZonePan();
+      };
+    }
+
+    // Automatically attach GPS-detected District & State to /api/predict so Agmarknet pulls local mandi prices anywhere in India
+    if (!window.__panIndiaFetchPatched) {
+      window.__panIndiaFetchPatched = true;
+      const _rawFetch = window.fetch.bind(window);
+      window.fetch = function(input, init) {
+        try {
+          const url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+          if (url.includes("/api/predict") && init && typeof init.body === "string" && (stateLevel.gpsDistrict || stateLevel.gpsState)) {
+            const parsed = JSON.parse(init.body);
+            parsed.gps_district = stateLevel.gpsDistrict;
+            parsed.gps_state = stateLevel.gpsState;
+            init = { ...init, body: JSON.stringify(parsed) };
+          }
+        } catch (_) {}
+        return _rawFetch(input, init);
+      };
+    }
+
+    // Share Pan-India GPS District, State, ICAR Zone & SoilGrids source with Kisan Sahayak AI
+    const _origSnapPanIndia = buildLiveSnapshot;
+    buildLiveSnapshot = function() {
+      const snap = _origSnapPanIndia();
+      if (stateLevel.gpsDistrict || stateLevel.gpsState) {
+        snap.pan_india_gps_lock = {
+          district: stateLevel.gpsDistrict,
+          state: stateLevel.gpsState,
+          icar_zone: stateLevel.gpsIcarZone,
+          soil_baseline_source: stateLevel.gpsSoilMeta ? stateLevel.gpsSoilMeta.source : "ICAR State Atlas",
+        };
+      }
+      return snap;
+    };
+
+
+    /* ---------------- ZERO-DROPDOWN PAN-INDIA UI & INDIAN CALENDAR SEASON ---------------- */
+    function getIndianCalendarSeason() {
+      const now = new Date();
+      let month = now.getMonth() + 1;
+      let monthName = now.toLocaleString("en-IN", { month: "short", year: "numeric" });
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Kolkata",
+          month: "numeric",
+          year: "numeric",
+        }).formatToParts(now);
+        const mPart = parts.find((p) => p.type === "month");
+        if (mPart) month = parseInt(mPart.value, 10) || month;
+        monthName = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          month: "short",
+          year: "numeric",
+        }).format(now);
+      } catch (_) {}
+
+      if (month >= 6 && month <= 9) {
+        return { key: "kharif", en: "Kharif", hi: "खरीफ", label: `${monthName} • Kharif`, labelHi: `${monthName} • खरीफ` };
+      }
+      if (month >= 3 && month <= 5) {
+        return { key: "zaid", en: "Zaid", hi: "जायद", label: `${monthName} • Zaid`, labelHi: `${monthName} • जायद` };
+      }
+      return { key: "rabi", en: "Rabi", hi: "रबी", label: `${monthName} • Rabi`, labelHi: `${monthName} • रबी` };
+    }
+
+    function applyIndianCalendarDefaultSeason() {
+      const seaSel = document.getElementById("seasonSelect");
+      if (!seaSel) return;
+      const cal = getIndianCalendarSeason();
+      const matchOpt = Array.from(seaSel.options).find((o) => o.value.toLowerCase().includes(cal.key));
+      if (matchOpt) {
+        seaSel.value = matchOpt.value;
+        seaSel.dispatchEvent(new Event("change"));
+      }
+
+      // Attach live Indian Calendar Season pill right next to the Season label
+      const lbl =
+        seaSel.previousElementSibling && seaSel.previousElementSibling.tagName === "LABEL"
+          ? seaSel.previousElementSibling
+          : seaSel.closest(".field-group")?.querySelector("label");
+      if (lbl) {
+        let pill = lbl.querySelector("#seasonCalPill");
+        if (!pill) {
+          pill = document.createElement("span");
+          pill.id = "seasonCalPill";
+          pill.className = "season-cal-pill";
+          lbl.appendChild(pill);
+        }
+        pill.textContent = state.lang === "HI" ? `भारतीय कैलेंडर: ${cal.labelHi}` : `Indian Calendar: ${cal.label}`;
+      }
+    }
+
+    function hideManualStateDropdownAndLegacyButtons() {
+      // 1. Hide State & Agro-Climatic Zone dropdown cleanly (kept in DOM for full JS compatibility)
+      const zSel = document.getElementById("zoneSelect");
+      if (zSel) {
+        const fg = zSel.closest(".field-group");
+        if (fg && !fg.querySelector("#panIndiaGeoHero")) {
+          fg.style.display = "none";
+        } else {
+          zSel.style.display = "none";
+          if (zSel.previousElementSibling && zSel.previousElementSibling.tagName === "LABEL") {
+            zSel.previousElementSibling.style.display = "none";
+          }
+        }
+      }
+
+      // 2. Hide duplicate bottom Auto-Fetch & hardcoded "Lock Prayagraj" buttons (replaced by Hero GPS button)
+      const oldGpsBtn = document.querySelector('[data-i18n="btnGps"]')?.closest("button");
+      if (oldGpsBtn) {
+        const row = oldGpsBtn.parentElement;
+        if (row) row.style.display = "none";
+      }
+      document.querySelectorAll("button").forEach((b) => {
+        const txt = (b.textContent || "").toLowerCase();
+        if (txt.includes("lock prayagraj") || txt.includes("प्रयागराज लॉक")) {
+          b.style.display = "none";
+        }
+      });
+    }
+
+    function renderPanIndiaHero(w = null, errMsg = "") {
+      const isHi = state.lang === "HI";
+      const placeEl = document.getElementById("panGeoPlace");
+      const subEl = document.getElementById("panGeoSub");
+      const statusEl = document.getElementById("panGeoStatus");
+      const chipsEl = document.getElementById("panGeoChips");
+      const btnLbl = document.getElementById("btnPanIndiaGpsLabel");
+      const errEl = document.getElementById("panGeoErr");
+      if (!placeEl) return;
+
+      if (errEl) {
+        errEl.textContent = errMsg || "";
+        errEl.classList.toggle("show", Boolean(errMsg));
+      }
+
+      if (btnLbl) {
+        btnLbl.textContent = w
+          ? (isHi ? "लोकेशन दोबारा सिंक करें (लाइव GPS)" : "Refresh My Live GPS Location")
+          : (isHi ? "मेरे खेत की सटीक लोकेशन लाएँ (GPS)" : "Fetch My Exact Farm Location (GPS)");
+      }
+
+      if (!w) {
+        const cal = getIndianCalendarSeason();
+        placeEl.textContent = isHi
+          ? "अपनी सटीक खेत लोकेशन लाने के लिए नीचे क्लिक करें"
+          : "Tap below to lock your exact farm location";
+        subEl.textContent = isHi
+          ? "भारत के सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों में काम करता है — ज़िला, ICAR ज़ोन, मिट्टी व मौसम अपने आप भरेगा।"
+          : "Works in every corner of India (28 States & 8 UTs) — auto-detects District, ICAR Zone, Soil & Live Weather.";
+        statusEl.textContent = isHi ? cal.labelHi : cal.label;
+        statusEl.classList.remove("locked");
+        if (chipsEl) chipsEl.innerHTML = "";
+        return;
+      }
+
+      const dist = w.district_name || w.place_name || "";
+      const st = w.region_name || "India";
+      const pin = w.postcode ? ` • ${w.postcode}` : "";
+      const villageNote = w.place_name && w.place_name.toLowerCase() !== dist.toLowerCase() ? `${w.place_name}, ` : "";
+      placeEl.textContent = `${villageNote}${dist}${st ? ", " + st : ""}${pin}`;
+
+      const soilType = (w.auto_soil && w.auto_soil.soil_type) ? w.auto_soil.soil_type : "ICAR Regional Soil";
+      const soilSrc = (w.auto_soil && w.auto_soil.source) ? w.auto_soil.source : "ICAR Atlas";
+      subEl.textContent = `${isHi ? "ICAR ज़ोन:" : "ICAR Zone:"} ${w.icar_zone || "India"} • ${soilType}`;
+
+      if (w.gps_locked && w.lat != null && w.lon != null) {
+        statusEl.textContent = `${Math.abs(w.lat).toFixed(3)}°${w.lat >= 0 ? "N" : "S"}, ${Math.abs(w.lon).toFixed(3)}°${w.lon >= 0 ? "E" : "W"}`;
+        statusEl.classList.add("locked");
+      } else {
+        statusEl.textContent = isHi ? "सैटेलाइट सिंक" : "Satellite Sync";
+        statusEl.classList.add("locked");
+      }
+
+      const cal = getIndianCalendarSeason();
+      const chips = [
+        { icon: "calendar", txt: isHi ? `मौसम: ${cal.hi}` : `Season: ${w.auto_season || cal.en}` },
+        { icon: "layers", txt: soilSrc.includes("SoilGrids") ? "SoilGrids 250m + ICAR" : "ICAR Pedology" },
+        { icon: "store", txt: isHi ? `मंडी: ${dist || st}` : `Mandi: ${dist || st}` },
+      ];
+      if (chipsEl) {
+        chipsEl.innerHTML = chips
+          .map((c) => `<span class="pan-geo-chip"><i data-lucide="${c.icon}"></i><span>${escapeHtml(c.txt)}</span></span>`)
+          .join("");
+      }
+      refreshIcons();
+    }
+
+    // Upgrade fetchExactGpsWeather to drive the prominent Pan-India Hero button with crisp error handling
+    fetchExactGpsWeather = async function() {
+      const btn = document.getElementById("btnPanIndiaGps");
+      const lbl = document.getElementById("btnPanIndiaGpsLabel");
+      const errEl = document.getElementById("panGeoErr");
+      const isHi = state.lang === "HI";
+
+      if (errEl) errEl.classList.remove("show");
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = isHi ? "सटीक GPS लोकेशन व सैटेलाइट डेटा ला रहे हैं..." : "Locking Exact GPS, Soil & Live Weather...";
+
+      const getCoords = () =>
+        new Promise((resolve) => {
+          if (!navigator.geolocation) {
+            return resolve({ coords: null, reason: "unsupported" });
+          }
+          navigator.geolocation.getCurrentPosition(
+            (pos) => resolve({ coords: { lat: pos.coords.latitude, lon: pos.coords.longitude }, reason: "" }),
+            (err) => resolve({ coords: null, reason: err && err.code === 1 ? "denied" : "unavailable" }),
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+          );
+        });
+
+      try {
+        const geo = await getCoords();
+        if (!geo.coords) {
+          const msg =
+            geo.reason === "denied"
+              ? (isHi
+                  ? "लोकेशन अनुमति बंद है — कृपया ब्राउज़र के एड्रेस बार में Location 'Allow' करें, या नीचे अपने गाँव/ज़िले/पिनकोड से खोजें।"
+                  : "Location permission was blocked — allow Location in your browser address bar, or search your village/district/PIN below.")
+              : (isHi
+                  ? "डिवाइस से GPS सिग्नल नहीं मिला — खुले आसमान में दोबारा प्रयास करें या नीचे अपना गाँव/ज़िला/पिनकोड लिखें।"
+                  : "Could not get a GPS fix on this device — retry outdoors or enter your village/district/PIN in the search bar below.");
+          renderPanIndiaHero(stateLevel.iotTelemetry, msg);
+          return;
+        }
+
+        const res = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            selected_zone: "",
+            search_text: "",
+            lat: geo.coords.lat,
+            lon: geo.coords.lon,
+          }),
+        });
+        const w = await res.json();
+
+        document.getElementById("inTemp").value = w.temperature;
+        document.getElementById("inHum").value = w.humidity;
+        document.getElementById("inRain").value = w.rainfall;
+        document.getElementById("telemetrySource").textContent = w.source;
+        document.getElementById("telemetryUpdated").textContent =
+          (isHi ? "अपडेट " : "Updated ") + nowClock();
+
+        applyPanIndiaGeoToUI(w);
+        renderPanIndiaHero(w, "");
+        renderSprayWindow(w);
+        updateWeatherInsight();
+        if (typeof updateSmartBubble === "function") updateSmartBubble("weather");
+
+        addNotification(
+          isHi ? "सटीक भारतीय GPS लॉक पूर्ण" : "Pan-India GPS Locked",
+          `${w.district_name || w.place_name}, ${w.region_name} • ${w.icar_zone} • ${w.temperature}°C, ${w.humidity}% RH`
+        );
+        logStep("Pan-India GPS Fetch", `${w.district_name}, ${w.region_name} (${w.lat}, ${w.lon})`);
+      } catch (e) {
+        renderPanIndiaHero(
+          stateLevel.iotTelemetry,
+          isHi ? "सैटेलाइट सर्वर से संपर्क नहीं हो पाया। कृपया सर्वर जांचें।" : "Could not reach satellite weather server. Check if FastAPI is running."
+        );
+      } finally {
+        if (btn) btn.disabled = false;
+        if (lbl && !stateLevel.iotTelemetry) {
+          lbl.textContent = isHi ? "मेरे खेत की सटीक लोकेशन लाएँ (GPS)" : "Fetch My Exact Farm Location (GPS)";
+        }
+      }
+    };
+
+    // Also update the Pan-India Hero Card & Agmarknet District whenever user searches any village/city/PIN
+    const _origRenderSprayPan = renderSprayWindow;
+    renderSprayWindow = function(w) {
+      _origRenderSprayPan(w);
+      if (w && (w.district_name || w.place_name)) {
+        applyPanIndiaGeoToUI(w);
+        if (!w.gps_locked && (w.district_name || w.region_name)) {
+          stateLevel.gpsDistrict = w.district_name || w.place_name || "";
+          stateLevel.gpsState = w.region_name || "";
+          stateLevel.gpsIcarZone = w.icar_zone || "";
+        }
+        renderPanIndiaHero(w, "");
+      }
+    };
+
+    const _origSetLangZeroDD = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLangZeroDD(lang);
+      applyIndianCalendarDefaultSeason();
+      renderPanIndiaHero(stateLevel.iotTelemetry, "");
+    };
+
+    const _origInitZeroDD = initApp;
+    initApp = async function() {
+      await _origInitZeroDD();
+      hideManualStateDropdownAndLegacyButtons();
+      applyIndianCalendarDefaultSeason();
+      renderPanIndiaHero(null, "");
+    };
+
+
+    /* ---------------- OPTION A: OPEN-METEO 9KM & HIGH-PRECISION ±M GPS ---------------- */
+    stateLevel.gpsAccuracyM = null;
+
+    function getBestPlotGpsFix(maxWaitMs = 3500) {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve({ coords: null, reason: "unsupported" });
+
+        let best = null;
+        let done = false;
+        let watchId = null;
+        let timerId = null;
+
+        const finish = (reason = "") => {
+          if (done) return;
+          done = true;
+          if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+          clearTimeout(timerId);
+          resolve({ coords: best, reason: best ? "" : reason });
+        };
+
+        // Allow up to 3.5s for smartphone GPS/NavIC chip to refine from cell-tower (~1km) down to plot lock (<=25m)
+        timerId = setTimeout(() => finish("timeout"), maxWaitMs);
+
+        watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const acc = Number(pos.coords.accuracy || 9999);
+            const cur = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: acc };
+            if (!best || cur.accuracy < best.accuracy) best = cur;
+            if (cur.accuracy <= 25) finish("");
+          },
+          (err) => {
+            if (!best) finish(err && err.code === 1 ? "denied" : "unavailable");
+          },
+          { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 }
+        );
+      });
+    }
+
+    fetchExactGpsWeather = async function() {
+      const btn = document.getElementById("btnPanIndiaGps");
+      const lbl = document.getElementById("btnPanIndiaGpsLabel");
+      const errEl = document.getElementById("panGeoErr");
+      const isHi = state.lang === "HI";
+
+      if (errEl) errEl.classList.remove("show");
+      if (btn) btn.disabled = true;
+      if (lbl) lbl.textContent = isHi ? "सटीक खेत GPS लॉक कर रहे हैं (Open-Meteo 9km)..." : "Locking Exact Plot GPS (Open-Meteo 9km)...";
+
+      try {
+        const geo = await getBestPlotGpsFix(3500);
+        if (!geo.coords) {
+          const msg =
+            geo.reason === "denied"
+              ? (isHi
+                  ? "लोकेशन अनुमति बंद है — ब्राउज़र एड्रेस बार में Location 'Allow' करें, या नीचे अपना गाँव/ज़िला/पिनकोड खोजें।"
+                  : "Location permission was blocked — allow Location in your browser address bar, or search your village/district/PIN below.")
+              : (isHi
+                  ? "डिवाइस से GPS सिग्नल नहीं मिला — खुले आसमान में दोबारा प्रयास करें या नीचे अपना गाँव/ज़िला/पिनकोड लिखें।"
+                  : "Could not get a GPS fix — retry outdoors or type your village/district/PIN in the search bar below.");
+          renderPanIndiaHero(stateLevel.iotTelemetry, msg);
+          return;
+        }
+
+        stateLevel.gpsAccuracyM = Math.round(geo.coords.accuracy);
+        const res = await fetch("/api/weather", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            selected_zone: "",
+            search_text: "",
+            lat: geo.coords.lat,
+            lon: geo.coords.lon,
+            gps_accuracy_m: geo.coords.accuracy,
+          }),
+        });
+        const w = await res.json();
+        w.gps_accuracy_m = stateLevel.gpsAccuracyM;
+
+        document.getElementById("inTemp").value = w.temperature;
+        document.getElementById("inHum").value = w.humidity;
+        document.getElementById("inRain").value = w.rainfall;
+        document.getElementById("telemetrySource").textContent = w.source;
+        document.getElementById("telemetryUpdated").textContent =
+          (isHi ? "अपडेट " : "Updated ") + nowClock();
+
+        applyPanIndiaGeoToUI(w);
+        renderPanIndiaHero(w, "");
+        renderSprayWindow(w);
+        updateWeatherInsight();
+        if (typeof updateSmartBubble === "function") updateSmartBubble("weather");
+
+        const accLabel = stateLevel.gpsAccuracyM >= 1000
+          ? `±${(stateLevel.gpsAccuracyM / 1000).toFixed(1)} km`
+          : `±${stateLevel.gpsAccuracyM} m`;
+        addNotification(
+          isHi ? `सटीक GPS लॉक (${accLabel})` : `Plot GPS Locked (${accLabel})`,
+          `${w.place_name}, ${w.district_name}, ${w.region_name} • Open-Meteo 9km Grid • ${w.temperature}°C`
+        );
+        logStep("Exact Plot GPS Sync", `${w.place_name}, ${w.district_name} (${w.lat}, ${w.lon}, ${accLabel})`);
+      } catch (e) {
+        renderPanIndiaHero(
+          stateLevel.iotTelemetry,
+          isHi ? "मौसम सर्वर से संपर्क नहीं हो पाया। कृपया FastAPI सर्वर जांचें।" : "Could not reach weather server. Check if FastAPI is running."
+        );
+      } finally {
+        if (btn) btn.disabled = false;
+        if (lbl && !stateLevel.iotTelemetry) {
+          lbl.textContent = isHi ? "मेरे खेत की सटीक लोकेशन लाएँ (GPS)" : "Fetch My Exact Farm Location (GPS)";
+        }
+      }
+    };
+
+    // Enhance Pan-India Hero Chips with Live ±m GPS Accuracy, Elevation & Open-Meteo 9km Grid badge
+    const _origRenderPanHeroOptA = renderPanIndiaHero;
+    renderPanIndiaHero = function(w = null, errMsg = "") {
+      _origRenderPanHeroOptA(w, errMsg);
+      if (!w) return;
+      const chipsEl = document.getElementById("panGeoChips");
+      const errEl = document.getElementById("panGeoErr");
+      const isHi = state.lang === "HI";
+
+      if (chipsEl) {
+        const extra = [];
+        const acc = w.gps_accuracy_m != null ? Number(w.gps_accuracy_m) : (w.gps_locked ? stateLevel.gpsAccuracyM : null);
+        if (acc != null && !Number.isNaN(acc)) {
+          if (acc <= 35) {
+            extra.push({ icon: "crosshair", txt: isHi ? `खेत लॉक ±${Math.round(acc)}m` : `Plot Lock ±${Math.round(acc)}m` });
+          } else if (acc <= 250) {
+            extra.push({ icon: "crosshair", txt: isHi ? `GPS ±${Math.round(acc)}m` : `Field GPS ±${Math.round(acc)}m` });
+          } else {
+            const km = acc >= 1000 ? `${(acc / 1000).toFixed(1)}km` : `${Math.round(acc)}m`;
+            extra.push({ icon: "wifi", txt: isHi ? `वाई-फाई/टावर ±${km}` : `Wi-Fi/Tower ±${km}` });
+            if (errEl && !errMsg) {
+              errEl.textContent = isHi
+                ? `नोट: यह डिवाइस ±${km} नेटवर्क लोकेशन दे रहा है। एकदम सटीक खेत लॉक (±5–15m) के लिए फोन का GPS खुले खेत में उपयोग करें।`
+                : `Note: Coarse network fix (±${km}). For exact bigha-level lock (±5–15m), open on a smartphone outdoors with GPS enabled.`;
+              errEl.classList.add("show");
+            }
+          }
+        }
+        if (w.elevation_m != null) {
+          extra.push({ icon: "mountain", txt: `${w.elevation_m}m ASL` });
+        }
+        if (w.weather_engine) {
+          extra.push({ icon: "satellite", txt: w.weather_engine.includes("Open-Meteo") ? "Open-Meteo 9km Grid" : w.weather_engine });
+        }
+        if (extra.length) {
+          chipsEl.insertAdjacentHTML(
+            "beforeend",
+            extra.map((c) => `<span class="pan-geo-chip"><i data-lucide="${c.icon}"></i><span>${escapeHtml(c.txt)}</span></span>`).join("")
+          );
+          refreshIcons();
+        }
+      }
+    };
+
+
+    /* ---------------- PAN-INDIA 36-CROP HINDI DISPLAY MAP ---------------- */
+    const PAN_INDIA_CROP_HI = {
+      wheat: "गेहूँ", mustard: "सरसों", potato: "आलू", barley: "जौ",
+      bajra: "बाजरा (श्री अन्न)", jowar: "ज्वार (श्री अन्न)", ragi: "रागी (श्री अन्न)",
+      soybean: "सोयाबीन", groundnut: "मूँगफली", sugarcane: "गन्ना",
+      tea: "चाय", onion: "प्याज़", tomato: "टमाटर", turmeric: "हल्दी",
+    };
+    if (typeof CROP_HI === "object" && CROP_HI) Object.assign(CROP_HI, PAN_INDIA_CROP_HI);
+    if (typeof CROP_NAMES_HI === "object" && CROP_NAMES_HI) Object.assign(CROP_NAMES_HI, PAN_INDIA_CROP_HI);
 
     window.addEventListener("DOMContentLoaded", initApp);
   </script>
