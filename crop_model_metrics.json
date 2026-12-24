@@ -1,7 +1,7 @@
 {
   "model_file": "random_forest_model.pkl",
   "algorithm": "RandomForestClassifier (300 trees, max_depth=22, min_samples_leaf=2)",
-  "sklearn_version": "1.9.1",
+  "sklearn_version": "1.8.0",
   "total_rows": 3600,
   "total_crops": 36,
   "added_pan_india_crops": [
@@ -23,5 +23,5 @@
   "cv_folds": 5,
   "cv_accuracy_pct": 98.94,
   "macro_f1_pct": 98.94,
-  "trained_at": "05 Dec 2026 15:22 IST"
+  "trained_at": "24 Dec 2026 19:12 IST"
 }

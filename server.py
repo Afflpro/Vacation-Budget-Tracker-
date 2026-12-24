@@ -129,6 +129,12 @@ except FileNotFoundError:
     RAG_TEXT = "Agri-Predictor Pro Knowledge Base not found."
 
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    pass
+
 def get_gemini_key() -> Optional[str]:
     if os.path.exists(".streamlit/secrets.toml"):
         try:
@@ -862,7 +868,7 @@ async def api_tts(req: TTSReq):
             return Response(content=b"Empty audio", status_code=503)
 
         TTS_CACHE[cache_key] = audio_bytes
-        if len(TTS_CACHE) > 36:
+        if len(TTS_CACHE) > 120:
             TTS_CACHE.popitem(last=False)
         return Response(content=audio_bytes, media_type="audio/mpeg")
     except Exception as e:
@@ -985,6 +991,21 @@ PART 2 (After `===VOICE===` — Natural Spoken Script for Neural Voice):
     contents.append(types.Content(role="user", parts=[types.Part.from_text(text=user_msg)]))
 
     try:
+        # [STRICT-LANG-LOCK-START]
+        _reply_lang = _detect_reply_lang(getattr(req, 'message', ''))
+        if _reply_lang == 'hi':
+            system_instruction += (
+                '\n\nSTRICT LANGUAGE OVERRIDE: The farmer wrote in Hindi or Hinglish. '
+                'Write BOTH the main answer and the ===VOICE=== section ONLY in clean, natural Devanagari Hindi. '
+                'Do NOT reply in English or Romanized Hinglish.'
+            )
+        else:
+            system_instruction += (
+                '\n\nSTRICT LANGUAGE OVERRIDE: The farmer wrote purely in English. '
+                'Write BOTH the main answer and the ===VOICE=== section ONLY in clear, warm Indian English.'
+            )
+        # [STRICT-LANG-LOCK-END]
+
         res = _safe_generate(
             model=GEMINI_MODEL,
             contents=contents,
@@ -1093,7 +1114,7 @@ def api_voice_command(req: VoiceCommandReq):
 
     live_snap = json.dumps(req.snapshot, indent=2, ensure_ascii=False)
     recent_hist = json.dumps(req.history[-4:], ensure_ascii=False)
-    ui_pref = "Hindi (Devanagari)" if req.lang == "HI" else "Match farmer's spoken language (Hindi/Hinglish/English)"
+    ui_pref = "STRICT: If farmer speaks Hindi or Hinglish, reply ONLY in pure Devanagari Hindi (both reply_markdown and spoken_text). Reply in English ONLY if farmer speaks pure English."
 
     voice_prompt = f"""
 You are "Kisan Sahayak AI" — an advanced, hyper-accurate Indian agricultural voice command & advisory assistant inside Agri-Predictor Pro.
@@ -1209,7 +1230,7 @@ LIVE FARM SNAPSHOT: {live_snap}
 def _safe_generate(*args, **kwargs):
     primary = kwargs.pop("model", GEMINI_MODEL)
     candidates = []
-    for m in (primary, "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"):
+    for m in (primary, "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"):
         if m and m not in candidates:
             candidates.append(m)
 
@@ -2595,6 +2616,270 @@ CROP_TEMP_ENVELOPE.update({
 })
 
 ORCHARD_PERENNIALS.update({"tea", "sugarcane"})
+
+
+
+
+# --- FAST STREAMING VOICE TEXT COMMAND ENGINE (OPTION B) ---
+from fastapi.responses import StreamingResponse
+
+
+class VoiceTextCommandReq(BaseModel):
+    transcript: str
+    lang: str = "HI"
+    history: list = []
+    snapshot: dict = {}
+
+
+_HINGLISH_STRONG = {
+    "kya", "hai", "hain", "hoon", "hun", "kaise", "kaisa", "kaisi", "kaun", "kaunsi",
+    "kaunsa", "kaunse", "kab", "kahan", "kaha", "kahaan", "kyun", "kyu", "kyon",
+    "mera", "meri", "mere", "mujhe", "mujhko", "hum", "hume", "humein", "hamara",
+    "hamari", "hamare", "aap", "aapka", "aapki", "aapke", "aapko", "tum", "tumhara",
+    "yeh", "ye", "woh", "wo", "isme", "usme", "mein", "aur", "nahi", "nhi", "nahin",
+    "abhi", "aaj", "kal", "parso", "yahan", "yahaan", "wahan", "batao", "bataiye",
+    "bataye", "batana", "karo", "karein", "kare", "karna", "krna", "chahiye", "hoga",
+    "hogi", "honge", "rahega", "rahegi", "sakta", "sakti", "sakte", "achha", "accha",
+    "badiya", "badhiya", "sahi", "galat", "khet", "kheti", "fasal", "fasalein",
+    "gehun", "gehu", "dhan", "chawal", "sarson", "makka", "chana", "arhar", "moong",
+    "urad", "masoor", "ganna", "aalu", "aloo", "pyaz", "pyaaz", "tamatar", "bajra",
+    "jowar", "ragi", "haldi", "mitti", "khad", "khaad", "chhidkaav", "chhidkav",
+    "pani", "paani", "sinchai", "barish", "baarish", "mausam", "mandi", "bhav",
+    "bigha", "biswa", "kisan", "patti", "bimari", "keeda", "dawai", "bona", "buwai",
+    "bowai", "katai", "munafa", "fayda", "nuksan", "kitna", "kitni", "kitne",
+    "daalna", "dalna", "daalein", "lagana", "chalu", "kholo", "dikhao", "bhejo",
+    "dekho", "suno", "samjho", "thoda", "bahot", "bahut", "zyada", "jyada", "sabse",
+    "pehle", "pahle", "baad", "sath", "saath", "bina", "sirf", "bas", "toh", "bhi",
+    "namaste", "bhai", "krishi", "upaj", "paidawar", "kisme", "jisme", "jisse",
+    "kyunki", "lekin", "magar", "agar", "phir", "fir", "jab", "tab", "yahi", "wahi",
+    "sab", "kuch", "koi", "kisi", "wala", "wali", "wale", "taaza", "taza", "garmi",
+    "sardi", "thand", "dhoop", "hawa", "chahiye", "lagta", "lagti", "milega", "milegi",
+}
+_HINGLISH_PARTICLES = {"ka", "ki", "ke", "ko", "se", "pe", "me", "par", "ho", "na", "ya"}
+
+
+def _detect_reply_lang(text: str) -> str:
+    """Returns 'hi' for Devanagari Hindi or Romanized Hinglish; 'en' ONLY for pure English."""
+    s = (text or "").strip()
+    if not s:
+        return "hi"
+    if re.search(r"[\u0900-\u097F]", s):
+        return "hi"
+    tokens = re.findall(r"[a-z]+", s.lower())
+    if not tokens:
+        return "hi"
+    if any(t in _HINGLISH_STRONG for t in tokens):
+        return "hi"
+    particle_hits = sum(1 for t in tokens if t in _HINGLISH_PARTICLES)
+    if particle_hits >= 2:
+        return "hi"
+    return "en"
+
+
+def _compact_farm_context(snap: dict) -> str:
+    if not isinstance(snap, dict) or not snap:
+        return "Location: India"
+    keep = {}
+    for k, v in snap.items():
+        if v is None or v == "" or v == [] or v == {}:
+            continue
+        if isinstance(v, (str, int, float, bool)):
+            keep[k] = v
+        elif isinstance(v, dict):
+            sub = {sk: sv for sk, sv in v.items() if isinstance(sv, (str, int, float, bool)) and sv not in ("", None)}
+            if sub:
+                keep[k] = sub
+    return json.dumps(keep, ensure_ascii=False)[:650]
+
+
+def _safe_generate_stream(contents, config, model=None):
+    primary = model or GEMINI_MODEL
+    candidates = []
+    for m in (primary, "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"):
+        if m and m not in candidates:
+            candidates.append(m)
+
+    last_err = None
+    for m in candidates:
+        try:
+            return GEMINI_CLIENT.models.generate_content_stream(model=m, contents=contents, config=config)
+        except Exception as e:
+            last_err = e
+            if "thinking" in str(e).lower() and config is not None:
+                try:
+                    cfg2 = types.GenerateContentConfig(
+                        temperature=getattr(config, "temperature", 0.2),
+                        max_output_tokens=getattr(config, "max_output_tokens", 220),
+                    )
+                    return GEMINI_CLIENT.models.generate_content_stream(model=m, contents=contents, config=cfg2)
+                except Exception as e2:
+                    last_err = e2
+    raise last_err
+
+
+def _build_stream_voice_prompt(text: str, lang: str, history: list, snap: dict) -> tuple[str, str]:
+    target_lang = _detect_reply_lang(text)
+    ctx = _compact_farm_context(snap)
+    hist_lines = []
+    for h in (history or [])[-2:]:
+        if isinstance(h, dict) and h.get("content"):
+            hist_lines.append(f"{h.get('role','u')}: {str(h['content'])[:110]}")
+    hist_str = " | ".join(hist_lines)
+
+    if target_lang == "hi":
+        lang_rule = (
+            "STRICT LANGUAGE RULE: Reply ONLY in natural, spoken Devanagari Hindi (शुद्ध बोलचाल की हिंदी). "
+            "NEVER write English sentences or Romanized Hinglish."
+        )
+    else:
+        lang_rule = "STRICT LANGUAGE RULE: Reply ONLY in clear, warm, concise Indian English."
+
+    prompt = (
+        "You are Kisan Sahayak AI inside Agri-Predictor Pro.\n"
+        f"Farmer said: \"{text}\"\n"
+        f"Live Farm Data: {ctx}\n"
+        + (f"Recent: {hist_str}\n" if hist_str else "")
+        + "RULES:\n"
+        "1. Only if the farmer explicitly asks to control the app, put ONE first line starting with ACTION: followed by compact JSON "
+        "from [fetch_gps, fetch_weather(city), open_leaf_scanner, analyze_crop, set_plot_size(area,unit), "
+        "set_soil_values(N,P,K,pH), switch_language(lang), switch_theme(theme), select_rank(rank_index), "
+        "sync_mandi, share_whatsapp, speak_summary]. Example: ACTION:{\"type\":\"fetch_weather\",\"params\":{\"city\":\"Lucknow\"}}\n"
+        "2. If no app control is requested, DO NOT output any ACTION line. Start answering immediately.\n"
+        f"3. {lang_rule}\n"
+        "4. Give 2 to 3 crisp, factual sentences using Live Farm Data. No markdown stars, no bullets, no emojis. "
+        "Suggest organic remedies first; mention Kisan Call Centre 1800-180-1551 for chemical sprays."
+    )
+    return prompt, target_lang
+
+
+@app.post("/api/voice-stream")
+def api_voice_stream(req: VoiceTextCommandReq):
+    text = (req.transcript or "").strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="Empty transcript")
+
+    prompt, target_lang = _build_stream_voice_prompt(text, req.lang, req.history, req.snapshot)
+    cfg = types.GenerateContentConfig(
+        temperature=0.2,
+        max_output_tokens=220,
+        thinking_config=types.ThinkingConfig(thinking_budget=0),
+    )
+
+    def event_gen():
+        buf = ""
+        sent_buf = ""
+        header_checked = False
+        full_reply = ""
+        action_obj = {"type": "none", "params": {}}
+
+        try:
+            stream = _safe_generate_stream(prompt, cfg)
+            for chunk in stream:
+                piece = getattr(chunk, "text", None) or ""
+                if not piece:
+                    continue
+                buf += piece
+
+                if not header_checked:
+                    stripped = buf.lstrip()
+                    if stripped.startswith("ACTION:"):
+                        if "\n" not in stripped:
+                            continue
+                        first_line, rest = stripped.split("\n", 1)
+                        raw_act = first_line[len("ACTION:"):].strip()
+                        try:
+                            parsed = json.loads(raw_act)
+                            if isinstance(parsed, dict) and parsed.get("type"):
+                                action_obj = parsed
+                                yield f"data: {json.dumps({'type': 'action', 'action': action_obj}, ensure_ascii=False)}\n\n"
+                        except Exception:
+                            pass
+                        buf = rest.lstrip()
+                        header_checked = True
+                    elif len(stripped) >= 7 or "\n" in stripped:
+                        header_checked = True
+                    else:
+                        continue
+
+                if buf:
+                    delta = buf
+                    buf = ""
+                    full_reply += delta
+                    sent_buf += delta
+                    yield f"data: {json.dumps({'type': 'delta', 'text': delta}, ensure_ascii=False)}\n\n"
+
+                    while True:
+                        m = re.search(r"([।.!?]+)(\s+|$)", sent_buf)
+                        if not m:
+                            break
+                        end_idx = m.end()
+                        cand = sent_buf[:end_idx].strip()
+                        rem = sent_buf[end_idx:]
+                        if not rem and len(cand) < 28:
+                            break
+                        sent_buf = rem
+                        if len(cand) >= 6:
+                            yield f"data: {json.dumps({'type': 'sentence', 'text': cand, 'lang': target_lang}, ensure_ascii=False)}\n\n"
+
+            tail = (buf + sent_buf).strip()
+            if tail:
+                if buf:
+                    full_reply += buf
+                    yield f"data: {json.dumps({'type': 'delta', 'text': buf}, ensure_ascii=False)}\n\n"
+                yield f"data: {json.dumps({'type': 'sentence', 'text': tail, 'lang': target_lang}, ensure_ascii=False)}\n\n"
+
+            final_clean = full_reply.strip()
+            yield f"data: {json.dumps({'type': 'done', 'reply': final_clean, 'voice_lang': target_lang, 'action': action_obj}, ensure_ascii=False)}\n\n"
+        except Exception as e:
+            err_msg = (
+                "माफ़ कीजिए किसान भाई, अभी सर्वर व्यस्त है। कृपया दो सेकंड बाद फिर से बोलें।"
+                if target_lang == "hi"
+                else "Sorry, the server is busy right now. Please try again in two seconds."
+            )
+            yield f"data: {json.dumps({'type': 'error', 'reply': err_msg, 'voice_lang': target_lang, 'detail': type(e).__name__}, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(
+        event_gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.post("/api/voice-text-command")
+def api_voice_text_command(req: VoiceTextCommandReq):
+    text = (req.transcript or "").strip()
+    if not text:
+        return {"ok": False, "error": "Empty transcript."}
+    prompt, target_lang = _build_stream_voice_prompt(text, req.lang, req.history, req.snapshot)
+    try:
+        res = _safe_generate(
+            model=GEMINI_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=0.2,
+                max_output_tokens=220,
+                thinking_config=types.ThinkingConfig(thinking_budget=0),
+            ),
+        )
+        raw = (res.text or "").strip()
+        action = {"type": "none", "params": {}}
+        if raw.startswith("ACTION:") and "\n" in raw:
+            first, rest = raw.split("\n", 1)
+            try:
+                action = json.loads(first[len("ACTION:"):].strip())
+            except Exception:
+                pass
+            raw = rest.strip()
+        return {"ok": True, "transcript": text, "action": action, "reply": raw, "spoken_text": raw, "voice_lang": target_lang}
+    except Exception as e:
+        return {
+            "ok": False,
+            "transcript": text,
+            "action": {"type": "none", "params": {}},
+            "reply": "माफ़ कीजिए किसान भाई, अभी सर्वर व्यस्त है।" if target_lang == "hi" else "Server busy. Please try again.",
+            "spoken_text": "माफ़ कीजिए किसान भाई, अभी सर्वर व्यस्त है।" if target_lang == "hi" else "Server busy. Please try again.",
+            "voice_lang": target_lang,
+        }
 
 # --- Serve Custom Frontend ---
 if os.path.isdir("static"):

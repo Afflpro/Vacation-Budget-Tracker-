@@ -9878,6 +9878,739 @@
     if (typeof CROP_HI === "object" && CROP_HI) Object.assign(CROP_HI, PAN_INDIA_CROP_HI);
     if (typeof CROP_NAMES_HI === "object" && CROP_NAMES_HI) Object.assign(CROP_NAMES_HI, PAN_INDIA_CROP_HI);
 
+    /* ---------------- FAST VOICE ENGINE (OPTION B - FREE) ---------------- */
+    (function initFastVoiceEngine() {
+      const fastState = {
+        sr: null,
+        srActive: false,
+        srWantRunning: false,
+        silenceTimer: null,
+        wavSilenceStart: 0,
+        wavSpoke: false,
+        ttsAbortCtrls: [],
+        ttsAudioUrls: [],
+        accumulatedFinal: "",
+        sessionFinal: "",
+        lastInterim: "",
+        streamAbort: null,
+        queueItems: [],
+        queueRunning: false,
+        queueMyId: 0,
+        queueFinishedAdding: false,
+      };
+
+      // 1. Default Voice = Madhur Hindi (auto English only for pure English replies; zero manual dropdown)
+      voiceState.autoSpeak = true;
+      voiceState.ttsRate = "+4%";
+      window.pickBestVoice = function (lang) {
+        return lang === "en" ? "en-IN-PrabhatNeural" : "hi-IN-MadhurNeural";
+      };
+
+      // 2. Clean Minimalist Chat UI (Hides cluttered manual voice bar, Try Voice row & Loop button)
+      function declutterKisanSahayakUI() {
+        if (!document.getElementById("cleanSahayakStyle")) {
+          const st = document.createElement("style");
+          st.id = "cleanSahayakStyle";
+          st.textContent = `
+            .ks-hidden-clutter { display: none !important; }
+            #liveLoopBtn { display: none !important; }
+            #chatInput { flex: 1 1 auto !important; min-width: 0 !important; font-size: 13.5px !important; }
+            #ksHeaderVoiceToggle {
+              width: 30px; height: 30px; border-radius: 999px;
+              border: 1px solid rgba(255,255,255,0.22);
+              background: rgba(255,255,255,0.12); color: #fff;
+              display: inline-flex; align-items: center; justify-content: center;
+              font-size: 14px; cursor: pointer; transition: all 0.15s ease;
+            }
+            #ksHeaderVoiceToggle.muted { opacity: 0.48; background: rgba(0,0,0,0.22); }
+          `;
+          document.head.appendChild(st);
+        }
+
+        // Hide manual voice toolbar row (contains #chatVoiceSelect: सुनिए / Auto / 1x / Madhur dropdown)
+        const voiceSel = document.getElementById("chatVoiceSelect");
+        if (voiceSel) {
+          voiceSel.value = "hi-IN-MadhurNeural";
+          const bar = voiceSel.closest(".voice-studio-bar, .chat-voice-bar, .voice-controls, .chat-audio-bar") || voiceSel.parentElement?.parentElement;
+          if (bar && !bar.querySelector("#chatInput")) bar.classList.add("ks-hidden-clutter");
+        }
+
+        // Hide "Try Voice:" hint row cleanly
+        const chatBox = document.getElementById("chatInput")?.closest("#chatDrawer, #chatPanel, .chat-drawer, .chat-panel, .chat-window") || document.body;
+        chatBox.querySelectorAll("div").forEach((el) => {
+          if (el.children.length > 0 && el.children.length <= 6) {
+            const txt = (el.textContent || "").trim();
+            if (/^try voice:/i.test(txt) && !el.querySelector("#chatInput")) {
+              el.classList.add("ks-hidden-clutter");
+            }
+          }
+        });
+
+        // Clean spacious input placeholder
+        const inp = document.getElementById("chatInput");
+        if (inp) inp.placeholder = "Bolein ya likhein (Hindi / English)...";
+
+        // Add ONE clean minimal Auto-Voice icon button in chat header beside Trash/Close
+        const clearBtn = chatBox.querySelector("button[onclick*='clearChat']");
+        if (clearBtn && !document.getElementById("ksHeaderVoiceToggle")) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.id = "ksHeaderVoiceToggle";
+          btn.title = "Madhur Voice Reply ON/OFF";
+          const syncBtn = () => {
+            btn.textContent = voiceState.autoSpeak ? "🔊" : "🔇";
+            btn.classList.toggle("muted", !voiceState.autoSpeak);
+          };
+          btn.onclick = () => {
+            voiceState.autoSpeak = !voiceState.autoSpeak;
+            if (!voiceState.autoSpeak) window.stopSpeech();
+            syncBtn();
+          };
+          syncBtn();
+          clearBtn.parentNode.insertBefore(btn, clearBtn);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        declutterKisanSahayakUI();
+        setTimeout(declutterKisanSahayakUI, 350);
+      });
+
+      // 3. Clean Barge-In Stop
+      const _origStopSpeech = typeof stopSpeech === "function" ? stopSpeech : () => {};
+      window.stopSpeech = function () {
+        if (fastState.streamAbort) {
+          try { fastState.streamAbort.abort(); } catch (_) {}
+          fastState.streamAbort = null;
+        }
+        fastState.queueItems = [];
+        fastState.queueRunning = false;
+        fastState.queueFinishedAdding = true;
+        fastState.ttsAbortCtrls.forEach((c) => { try { c.abort(); } catch (_) {} });
+        fastState.ttsAbortCtrls = [];
+        fastState.ttsAudioUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch (_) {} });
+        fastState.ttsAudioUrls = [];
+        return _origStopSpeech();
+      };
+
+      // 4. Sentence-Pipelined Parallel Free edge-tts
+      async function fetchTtsChunk(sentence, voice, rate, signal) {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: sentence, voice, rate }),
+          signal,
+        });
+        if (!res.ok) throw new Error("TTS HTTP " + res.status);
+        const blob = await res.blob();
+        if (!blob || blob.size < 200) throw new Error("Empty TTS chunk");
+        return blob;
+      }
+
+      function startStreamingTtsSession(myId) {
+        fastState.queueItems = [];
+        fastState.queueRunning = false;
+        fastState.queueMyId = myId;
+        fastState.queueFinishedAdding = false;
+        voiceState.status = "loading";
+        voiceState.source = "chat";
+        syncVoiceUI();
+      }
+
+      function enqueueStreamingSentence(sentence, langHint) {
+        if (!voiceState.autoSpeak || !sentence || !sentence.trim()) return;
+        const myId = fastState.queueMyId;
+        if (voiceState.playbackId !== myId) return;
+
+        const isHindi = langHint === "hi" || /[\u0900-\u097F]/.test(sentence);
+        const voice = window.pickBestVoice(isHindi ? "hi" : "en");
+        const rate = voiceState.ttsRate || "+4%";
+        const ctrl = new AbortController();
+        fastState.ttsAbortCtrls.push(ctrl);
+
+        const promise = fetchTtsChunk(sentence, voice, rate, ctrl.signal).catch((e) => ({ __err: e }));
+        fastState.queueItems.push({ sentence, isHindi, promise });
+        if (!fastState.queueRunning) drainStreamingTtsQueue(myId);
+      }
+
+      function markStreamingTtsDone() {
+        fastState.queueFinishedAdding = true;
+        if (!fastState.queueRunning && fastState.queueItems.length === 0) {
+          if (voiceState.playbackId === fastState.queueMyId) _origStopSpeech();
+        }
+      }
+
+      async function drainStreamingTtsQueue(myId) {
+        fastState.queueRunning = true;
+        while (voiceState.playbackId === myId) {
+          if (fastState.queueItems.length === 0) {
+            if (fastState.queueFinishedAdding) {
+              fastState.queueRunning = false;
+              _origStopSpeech();
+              return;
+            }
+            await new Promise((r) => setTimeout(r, 40));
+            continue;
+          }
+
+          const item = fastState.queueItems.shift();
+          const blobOrErr = await item.promise;
+          if (voiceState.playbackId !== myId) return;
+
+          if (!blobOrErr || blobOrErr.__err) {
+            if (blobOrErr?.__err?.name === "AbortError") return;
+            fallbackBrowserSpeak(item.sentence, item.isHindi, myId);
+            continue;
+          }
+
+          const url = URL.createObjectURL(blobOrErr);
+          fastState.ttsAudioUrls.push(url);
+          const audio = new Audio(url);
+          voiceState.audio = audio;
+          voiceState.audioUrl = url;
+
+          await new Promise((resolve) => {
+            audio.onplay = () => {
+              if (voiceState.playbackId !== myId) return;
+              voiceState.status = "playing";
+              setVoiceIndicator(true, item.isHindi ? "Kisan Sahayak bol raha hai..." : "Kisan Sahayak is speaking...");
+              syncVoiceUI();
+            };
+            audio.onended = resolve;
+            audio.onerror = resolve;
+            audio.play().catch(resolve);
+          });
+        }
+        fastState.queueRunning = false;
+      }
+
+      function splitVoiceSentences(raw) {
+        const clean = String(raw || "").replace(/[#*_`>~]/g, " ").replace(/\s+/g, " ").trim();
+        if (!clean) return [];
+        const parts = clean.split(/(?<=[।.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+        const merged = [];
+        for (const p of parts) {
+          if (merged.length && (merged[merged.length - 1].length < 24 || p.length < 16)) {
+            merged[merged.length - 1] += " " + p;
+          } else {
+            merged.push(p);
+          }
+        }
+        return merged.slice(0, 6);
+      }
+
+      window.speakText = async function (raw, langHint = "hi", source = "chat") {
+        if (!raw || !raw.trim()) return;
+        window.stopSpeech();
+        const myId = voiceState.playbackId;
+        const isHindi = langHint === "hi" || langHint === "hi-IN" || /[\u0900-\u097F]/.test(raw);
+        startStreamingTtsSession(myId);
+        voiceState.source = source;
+        for (const s of splitVoiceSentences(raw)) {
+          enqueueStreamingSentence(s, isHindi ? "hi" : "en");
+        }
+        markStreamingTtsDone();
+      };
+
+      // 5. Extend executeVoiceAction with open_leaf_scanner & fetch_gps
+      const _origExecAction = typeof executeVoiceAction === "function" ? executeVoiceAction : async () => false;
+      window.executeVoiceAction = async function (action) {
+        if (!action || !action.type || action.type === "none") return false;
+        if (action.type === "fetch_gps") {
+          const gpsBtn = document.querySelector('[data-i18n="btnGps"]')?.closest("button")
+            || Array.from(document.querySelectorAll("button")).find((b) => /gps|farm location/i.test(b.textContent || ""));
+          if (gpsBtn) {
+            gpsBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+            gpsBtn.click();
+            return true;
+          }
+          return false;
+        }
+        if (action.type === "open_leaf_scanner") {
+          const leafTab = Array.from(document.querySelectorAll("button, [role='tab']")).find(
+            (el) => /leaf\s*symptom|patti|पत्ती/i.test(el.textContent || "")
+          );
+          if (leafTab) {
+            leafTab.click();
+            leafTab.scrollIntoView({ behavior: "smooth", block: "center" });
+            return true;
+          }
+          return false;
+        }
+        return await _origExecAction(action);
+      };
+
+      // 6. <50ms Instant Local Command Router (Hindi/Hinglish -> Hindi, Pure English -> English)
+      function isClientHindiOrHinglish(txt) {
+        const s = String(txt || "").trim();
+        if (/[\u0900-\u097F]/.test(s)) return true;
+        return /\b(kya|hai|hain|kaise|kaun|kaunsi|mera|meri|mere|karo|karein|batao|kholo|dikhao|bhejo|khet|fasal|mitti|khad|mandi|bhav|bigha|patti|hindi|chalu|dusri|teesri)\b/i.test(s);
+      }
+
+      function matchInstantCommand(rawText) {
+        const low = String(rawText || "").trim().toLowerCase();
+        const wordCount = low.split(/\s+/).filter(Boolean).length;
+        if (wordCount > 11) return null;
+        const hi = isClientHindiOrHinglish(rawText);
+
+        if (/(gps|exact.*location|mera.*location|meri.*location|मेरा लोकेशन|लोकेशन निकालो|जीपीएस)/i.test(low)) {
+          return {
+            action: { type: "fetch_gps", params: {} },
+            reply: hi ? "📍 आपके खेत की सटीक जीपीएस लोकेशन और ताज़ा मौसम निकाला जा रहा है।" : "📍 Fetching your exact farm GPS location and live weather now.",
+            spoken_text: hi ? "जी किसान भाई, आपके खेत की सटीक जीपीएस लोकेशन और ताज़ा मौसम अभी निकाला जा रहा है।" : "Fetching your exact farm GPS location and live weather right now.",
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        if (/(leaf\s*scan|patti\s*scan|patti\s*check|पत्ती स्कैन|पत्ती की जांच|लीफ स्कैनर|bimari\s*scan)/i.test(low)) {
+          return {
+            action: { type: "open_leaf_scanner", params: {} },
+            reply: hi ? "🌿 लीफ स्कैनर खुल गया है। अब आप पत्ती की फोटो स्कैन कर सकते हैं।" : "🌿 Leaf Scanner is now open. You can scan a crop leaf photo.",
+            spoken_text: hi ? "लीफ स्कैनर खुल गया है किसान भाई। अब आप पत्ती की फोटो स्कैन कर सकते हैं।" : "The Leaf Scanner is open. You can scan a crop leaf photo now.",
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        if (/^(?:please\s+)?(?:analyze|predict|run\s+analysis|fasal\s+batao|fasal\s+analysis|report\s+banao|strategy\s+banao|फसल बताओ|विश्लेषण करो|रिपोर्ट बनाओ)/i.test(low)) {
+          return {
+            action: { type: "analyze_crop", params: {} },
+            reply: hi ? "🌾 आपकी मिट्टी और मौसम के हिसाब से सबसे फायदेमंद फसल और मंडी रिपोर्ट तैयार की जा रही है।" : "🌾 Running your 36-crop AI analysis and live mandi forecast now.",
+            spoken_text: hi ? "जी, आपकी मिट्टी और मौसम के हिसाब से सबसे फायदेमंद फसल और मंडी रिपोर्ट तैयार की जा रही है।" : "Running your 36-crop AI strategy and live mandi forecast now.",
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        if (/(mandi\s*sync|sync\s*mandi|mandi\s*refresh|मंडी भाव अपडेट|ताज़ा भाव)/i.test(low)) {
+          return {
+            action: { type: "sync_mandi", params: {} },
+            reply: hi ? "📊 एगमार्कनेट से ताज़ा मंडी भाव रिफ्रेश किए जा रहे हैं।" : "📊 Refreshing live Agmarknet mandi rates now.",
+            spoken_text: hi ? "एगमार्कनेट से ताज़ा मंडी भाव अभी रिफ्रेश किए जा रहे हैं।" : "Refreshing live Agmarknet mandi prices right now.",
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        const areaMatch = low.match(/(\d+(?:\.\d+)?)\s*(pucca\s*bigha|kaccha\s*bigha|bigha|बीघा|acre|एकड़|hectare|हेक्टेयर|biswa|बिस्वा)/i);
+        if (areaMatch && /(set|kar|hai|calculate|khet|slip|khad|करो|है|खेत|खाद|स्लिप)/i.test(low)) {
+          const area = parseFloat(areaMatch[1]);
+          const uRaw = areaMatch[2].toLowerCase();
+          let unit = "up_bigha";
+          if (uRaw.includes("kaccha")) unit = "kaccha_bigha";
+          else if (uRaw.includes("acre") || uRaw.includes("एकड़")) unit = "acre";
+          else if (uRaw.includes("hectare") || uRaw.includes("हेक्टेयर")) unit = "hectare";
+          else if (uRaw.includes("biswa") || uRaw.includes("बिस्वा")) unit = "biswa";
+          return {
+            action: { type: "set_plot_size", params: { area, unit } },
+            reply: hi ? `📐 आपका खेत ${area} ${areaMatch[2]} सेट कर दिया गया है और खाद की पर्ची अपडेट हो गई है।` : `📐 Plot area set to ${area} ${areaMatch[2]} and fertilizer slip updated.`,
+            spoken_text: hi ? `आपका खेत ${area} ${areaMatch[2]} सेट कर दिया गया है और खाद की पर्ची अपडेट हो गई है।` : `Your farm plot is set to ${area} ${areaMatch[2]} and the fertilizer slip is updated.`,
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        if (/(whatsapp|व्हाट्सएप).*(share|bhejo|slip|भेजो|शेयर)/i.test(low)) {
+          return {
+            action: { type: "share_whatsapp", params: {} },
+            reply: hi ? "📲 आपकी खाद और मुनाफे की पर्ची व्हाट्सएप शेयर के लिए खोल दी गई है।" : "📲 Opening your fertilizer and profit slip for WhatsApp sharing.",
+            spoken_text: hi ? "आपकी खाद और मुनाफे की पर्ची व्हाट्सएप पर शेयर करने के लिए खोल दी गई है।" : "Opening your fertilizer and profit slip to share on WhatsApp.",
+            voice_lang: hi ? "hi" : "en",
+          };
+        }
+        return null;
+      }
+
+      // 7. Route BOTH Spoken AND Typed Messages through the SAME Fast Streaming Engine!
+      async function dispatchFastVoiceTranscript(rawTranscript) {
+        const clean = String(rawTranscript || "").trim();
+        if (!clean || state.chatBusy) return;
+
+        window.stopSpeech();
+        state.chatBusy = true;
+        const sendBtn = document.getElementById("chatSendBtn");
+        if (sendBtn) sendBtn.disabled = true;
+
+        state.messages.push({ role: "user", time: nowClock(), content: clean });
+        renderChatFeed(true);
+
+        try {
+          const localHit = matchInstantCommand(clean);
+          if (localHit) {
+            state.messages.push({
+              role: "assistant",
+              time: nowClock(),
+              content: localHit.reply,
+              spoken_text: localHit.spoken_text,
+              voice_lang: localHit.voice_lang,
+            });
+            renderChatFeed(false);
+            window.executeVoiceAction(localHit.action);
+            if (voiceState.autoSpeak) window.speakText(localHit.spoken_text, localHit.voice_lang, "chat");
+            return;
+          }
+
+          const firstUserIdx = state.messages.findIndex((m) => m.role === "user");
+          const historyPayload = firstUserIdx >= 0
+            ? state.messages.slice(firstUserIdx).slice(-4).map((m) => ({ role: m.role, content: m.content }))
+            : [];
+
+          const streamMsg = {
+            role: "assistant",
+            time: nowClock(),
+            content: "",
+            spoken_text: "",
+            voice_lang: isClientHindiOrHinglish(clean) ? "hi" : "en",
+          };
+          state.messages.push(streamMsg);
+
+          const myId = voiceState.playbackId;
+          if (voiceState.autoSpeak) startStreamingTtsSession(myId);
+
+          const abortCtrl = new AbortController();
+          fastState.streamAbort = abortCtrl;
+
+          const res = await fetch("/api/voice-stream", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              transcript: clean,
+              lang: state.lang || "HI",
+              history: historyPayload,
+              snapshot: typeof buildLiveSnapshot === "function" ? buildLiveSnapshot() : {},
+            }),
+            signal: abortCtrl.signal,
+          });
+
+          if (!res.ok || !res.body) throw new Error("SSE stream unavailable");
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let sseBuf = "";
+          let lastRenderTs = 0;
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            sseBuf += decoder.decode(value, { stream: true });
+            const frames = sseBuf.split("\n\n");
+            sseBuf = frames.pop() || "";
+
+            for (const frame of frames) {
+              const line = frame.trim();
+              if (!line.startsWith("data:")) continue;
+              let ev;
+              try { ev = JSON.parse(line.slice(5).trim()); } catch (_) { continue; }
+
+              if (ev.type === "action" && ev.action && ev.action.type !== "none") {
+                window.executeVoiceAction(ev.action);
+              } else if (ev.type === "delta" && ev.text) {
+                streamMsg.content += ev.text;
+                streamMsg.spoken_text = streamMsg.content;
+                const now = performance.now();
+                if (now - lastRenderTs > 65) {
+                  renderChatFeed(false);
+                  lastRenderTs = now;
+                }
+              } else if (ev.type === "sentence" && ev.text) {
+                enqueueStreamingSentence(ev.text, ev.lang || streamMsg.voice_lang);
+              } else if (ev.type === "done") {
+                if (ev.reply) {
+                  streamMsg.content = ev.reply;
+                  streamMsg.spoken_text = ev.reply;
+                }
+                streamMsg.voice_lang = ev.voice_lang || streamMsg.voice_lang;
+                renderChatFeed(false);
+                if (voiceState.autoSpeak) markStreamingTtsDone();
+              } else if (ev.type === "error") {
+                streamMsg.content = ev.reply || "माफ़ कीजिए, कृपया फिर से प्रयास करें।";
+                streamMsg.spoken_text = streamMsg.content;
+                renderChatFeed(false);
+                if (voiceState.autoSpeak) {
+                  enqueueStreamingSentence(streamMsg.spoken_text, ev.voice_lang || "hi");
+                  markStreamingTtsDone();
+                }
+              }
+            }
+          }
+          fastState.streamAbort = null;
+          renderChatFeed(false);
+          if (voiceState.autoSpeak && !fastState.queueFinishedAdding) markStreamingTtsDone();
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          state.messages.push({
+            role: "assistant",
+            time: nowClock(),
+            voice_lang: "hi",
+            spoken_text: "सर्वर से संपर्क नहीं हो पाया। कृपया फिर से बोलें।",
+            content: "सर्वर से संपर्क नहीं हो पाया। कृपया फिर से प्रयास करें।",
+          });
+          renderChatFeed(false);
+        } finally {
+          state.chatBusy = false;
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      }
+
+      // Use the same fast streaming engine when user types and hits Send!
+      window.sendChatMessage = async function (text) {
+        await dispatchFastVoiceTranscript(text);
+      };
+
+      // 8. Patient WAV Fallback
+      async function startWavAutoSilenceCapture() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          alert("Browser microphone permission is unavailable.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const src = ctx.createMediaStreamSource(stream);
+          const proc = ctx.createScriptProcessor(4096, 1, 1);
+
+          voiceState.mediaStream = stream;
+          voiceState.audioCtx = ctx;
+          voiceState.sourceNode = src;
+          voiceState.processor = proc;
+          voiceState.pcmChunks = [];
+          voiceState.peakAmp = 0;
+          voiceState.sampleRate = ctx.sampleRate || 48000;
+          voiceState.recording = true;
+          voiceState.recSeconds = 0;
+          fastState.wavSpoke = false;
+          fastState.wavSilenceStart = 0;
+
+          proc.onaudioprocess = (e) => {
+            if (!voiceState.recording) return;
+            const data = e.inputBuffer.getChannelData(0);
+            voiceState.pcmChunks.push(new Float32Array(data));
+            let localPeak = 0;
+            for (let i = 0; i < data.length; i++) {
+              const a = Math.abs(data[i]);
+              if (a > localPeak) localPeak = a;
+            }
+            if (localPeak > voiceState.peakAmp) voiceState.peakAmp = localPeak;
+            const meter = document.getElementById("micMeterFill");
+            if (meter) meter.style.width = `${Math.min(100, Math.max(8, Math.round(localPeak * 280)))}%`;
+
+            const now = Date.now();
+            if (localPeak > 0.025) {
+              fastState.wavSpoke = true;
+              fastState.wavSilenceStart = 0;
+            } else if (fastState.wavSpoke) {
+              if (!fastState.wavSilenceStart) fastState.wavSilenceStart = now;
+              else if (now - fastState.wavSilenceStart > 2200) window.stopVoiceRecording();
+            }
+          };
+
+          src.connect(proc);
+          proc.connect(ctx.destination);
+          document.getElementById("micBtn")?.classList.add("recording");
+          document.getElementById("micLiveBar")?.classList.add("show");
+          const timerEl = document.getElementById("micTimer");
+          if (timerEl) timerEl.textContent = "0s";
+
+          voiceState.timerId = setInterval(() => {
+            voiceState.recSeconds += 1;
+            if (timerEl) timerEl.textContent = `${voiceState.recSeconds}s`;
+            if (voiceState.recSeconds >= 22) window.stopVoiceRecording();
+          }, 1000);
+        } catch (_) {
+          alert("Microphone access denied. Please allow mic permission in your browser bar.");
+        }
+      }
+
+      async function stopWavAutoSilenceCapture() {
+        if (!voiceState.recording) return;
+        voiceState.recording = false;
+        clearInterval(voiceState.timerId);
+        try {
+          voiceState.processor.disconnect();
+          voiceState.sourceNode.disconnect();
+          voiceState.mediaStream.getTracks().forEach((t) => t.stop());
+          await voiceState.audioCtx.close();
+        } catch (_) {}
+
+        document.getElementById("micBtn")?.classList.remove("recording");
+        document.getElementById("micLiveBar")?.classList.remove("show");
+        if (voiceState.peakAmp < 0.012 || voiceState.pcmChunks.length === 0) return;
+
+        const wavBuf = encodeMonoWav(voiceState.pcmChunks, voiceState.sampleRate, 16000);
+        const b64 = arrayBufferToBase64(wavBuf);
+
+        state.chatBusy = true;
+        setVoiceIndicator(true, "Sun raha hoon...");
+        try {
+          const res = await fetch("/api/voice-command", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              audio_b64: b64,
+              mime_type: "audio/wav",
+              lang: "HI",
+              history: [],
+              snapshot: typeof buildLiveSnapshot === "function" ? buildLiveSnapshot() : {},
+            }),
+          });
+          const data = await res.json();
+          setVoiceIndicator(false);
+          if (data.transcript) state.messages.push({ role: "user", time: nowClock(), content: data.transcript });
+          const reply = data.reply || "माफ़ कीजिए, आवाज़ साफ़ नहीं आई।";
+          const spoken = data.spoken_text || reply;
+          const vLang = data.voice_lang || "hi";
+          state.messages.push({ role: "assistant", time: nowClock(), content: reply, spoken_text: spoken, voice_lang: vLang });
+          renderChatFeed(false);
+          if (data.action && data.action.type && data.action.type !== "none") window.executeVoiceAction(data.action);
+          if (voiceState.autoSpeak) window.speakText(spoken, vLang, "chat");
+        } catch (_) {
+          setVoiceIndicator(false);
+        } finally {
+          state.chatBusy = false;
+        }
+      }
+
+      // 9. Patient Live SpeechRecognition (Always hi-IN so Hindi, Hinglish & Indian English all work!)
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function getFullSpokenText() {
+        return [fastState.accumulatedFinal, fastState.sessionFinal, fastState.lastInterim]
+          .filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      }
+
+      function cleanupLiveSR() {
+        clearTimeout(fastState.silenceTimer);
+        fastState.srWantRunning = false;
+        fastState.srActive = false;
+        document.getElementById("micBtn")?.classList.remove("recording");
+        document.getElementById("micLiveBar")?.classList.remove("show");
+        setVoiceIndicator(false);
+      }
+
+      function scheduleSmartAutoSend() {
+        clearTimeout(fastState.silenceTimer);
+        const combined = getFullSpokenText();
+        const words = combined.split(/\s+/).filter(Boolean).length;
+        if (combined.length < 2) return;
+        const waitMs = words < 4 ? 2600 : 2000;
+        fastState.silenceTimer = setTimeout(() => {
+          if (fastState.srWantRunning) window.stopVoiceRecording();
+        }, waitMs);
+      }
+
+      function spawnRecognitionSession() {
+        const sr = new SpeechRec();
+        sr.lang = "hi-IN";
+        sr.interimResults = true;
+        sr.continuous = true;
+        sr.maxAlternatives = 1;
+
+        fastState.sr = sr;
+        fastState.srActive = true;
+        fastState.sessionFinal = "";
+        fastState.lastInterim = "";
+
+        sr.onresult = (ev) => {
+          if (!fastState.srWantRunning) return;
+          let sFinal = "";
+          let sInterim = "";
+          for (let i = 0; i < ev.results.length; i++) {
+            const seg = ev.results[i][0]?.transcript || "";
+            if (ev.results[i].isFinal) sFinal += seg + " ";
+            else sInterim += seg;
+          }
+          fastState.sessionFinal = sFinal.trim();
+          fastState.lastInterim = sInterim.trim();
+
+          const combined = getFullSpokenText();
+          const inp = document.getElementById("chatInput");
+          if (inp && combined) inp.value = combined;
+          const meter = document.getElementById("micMeterFill");
+          if (meter) meter.style.width = combined ? "82%" : "20%";
+          scheduleSmartAutoSend();
+        };
+
+        sr.onerror = async (ev) => {
+          const err = ev?.error || "";
+          if (err === "no-speech" && fastState.srWantRunning) return;
+          cleanupLiveSR();
+          if (err === "network" || err === "service-not-allowed" || err === "audio-capture") {
+            await startWavAutoSilenceCapture();
+          }
+        };
+
+        sr.onend = () => {
+          fastState.srActive = false;
+          const merged = [fastState.accumulatedFinal, fastState.sessionFinal, fastState.lastInterim]
+            .filter(Boolean).join(" ").trim();
+          fastState.accumulatedFinal = merged;
+          fastState.sessionFinal = "";
+          fastState.lastInterim = "";
+
+          if (fastState.srWantRunning) {
+            setTimeout(() => {
+              if (!fastState.srWantRunning) return;
+              try { spawnRecognitionSession(); } catch (_) { window.stopVoiceRecording(); }
+            }, 90);
+          }
+        };
+
+        sr.start();
+      }
+
+      window.stopVoiceRecording = async function () {
+        if (fastState.srWantRunning || fastState.srActive) {
+          const toSend = getFullSpokenText();
+          fastState.accumulatedFinal = "";
+          fastState.sessionFinal = "";
+          fastState.lastInterim = "";
+          cleanupLiveSR();
+          try { fastState.sr && fastState.sr.stop(); } catch (_) {}
+          if (toSend && toSend.length >= 2) {
+            const inp = document.getElementById("chatInput");
+            if (inp) inp.value = "";
+            await dispatchFastVoiceTranscript(toSend);
+          }
+          return;
+        }
+        await stopWavAutoSilenceCapture();
+      };
+
+      window.toggleVoiceRecording = async function () {
+        if (voiceState.status === "playing" || voiceState.status === "loading") {
+          window.stopSpeech();
+        }
+        if (fastState.srWantRunning || fastState.srActive || voiceState.recording) {
+          await window.stopVoiceRecording();
+          return;
+        }
+        if (state.chatBusy) return;
+
+        if (!SpeechRec) {
+          await startWavAutoSilenceCapture();
+          return;
+        }
+        try {
+          fastState.srWantRunning = true;
+          fastState.accumulatedFinal = "";
+          fastState.sessionFinal = "";
+          fastState.lastInterim = "";
+          document.getElementById("micBtn")?.classList.add("recording");
+          document.getElementById("micLiveBar")?.classList.add("show");
+          const timerEl = document.getElementById("micTimer");
+          if (timerEl) timerEl.textContent = "LIVE";
+          setVoiceIndicator(true, "Boliye, sun raha hoon...");
+          spawnRecognitionSession();
+        } catch (_) {
+          cleanupLiveSR();
+          await startWavAutoSilenceCapture();
+        }
+      };
+
+      window.addEventListener("keydown", (e) => {
+        if (e.altKey && (e.key === "v" || e.key === "V")) {
+          e.preventDefault();
+          const chatPanel = document.getElementById("chatDrawer") || document.getElementById("chatPanel");
+          if (chatPanel && !chatPanel.classList.contains("open") && typeof toggleChat === "function") {
+            toggleChat();
+          }
+          window.toggleVoiceRecording();
+        }
+      });
+    })();
+
     window.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
