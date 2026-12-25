@@ -1,31 +1,26 @@
 {
-  "updated_at": "24 Dec 2026 20:01 IST",
+  "updated_at": "25 Dec 2026 13:29 IST",
   "source": "Official Agmarknet DMI Gateway (api.agmarknet.gov.in)",
   "commodities": {
     "rice": {
       "commodity_name": "Paddy",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 2441.0,
-      "deviation_from_msp": 419.58,
-      "deviation_percent": 17.2,
+      "deviation_from_msp": 649.03,
+      "deviation_percent": 26.6,
       "official_trend": "up",
-      "current_price": 2860.58,
+      "current_price": 3090.03,
       "min_price": 2580.01,
-      "max_price": 3138.56,
-      "arrival_mt": 130114.8,
+      "max_price": 3250.82,
+      "arrival_mt": 3960.18,
       "arrival_unit": "MT",
-      "last_five_day": 2777.03,
-      "one_week_ago": 2816.16,
-      "one_month_ago": 3128.99,
-      "one_yr_ago": 2506.92,
+      "last_five_day": 2786.41,
+      "one_week_ago": 3138.56,
+      "one_month_ago": 3250.82,
+      "one_yr_ago": 2404.26,
       "yield_kg_ha": 3600,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 3138.56,
-          "arrival": 101616.68
-        },
         {
           "date": "19 Dec 2026",
           "price": 3035.6,
@@ -48,40 +43,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 2756.47,
-          "arrival": 143973.47
+          "price": 2756.89,
+          "arrival": 145822.0
         },
         {
           "date": "24 Dec 2026",
-          "price": 2860.58,
-          "arrival": 130114.8
+          "price": 2804.43,
+          "arrival": 183722.98
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 3090.03,
+          "arrival": 3960.18
         }
       ]
     },
     "wheat": {
       "commodity_name": "Wheat",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 2585.0,
-      "deviation_from_msp": 215.89,
-      "deviation_percent": 8.4,
+      "deviation_from_msp": 678.53,
+      "deviation_percent": 26.2,
       "official_trend": "up",
-      "current_price": 2800.89,
+      "current_price": 3263.53,
       "min_price": 2698.16,
-      "max_price": 2837.06,
-      "arrival_mt": 14426.29,
+      "max_price": 3263.53,
+      "arrival_mt": 1229.61,
       "arrival_unit": "MT",
-      "last_five_day": 2772.95,
-      "one_week_ago": 2837.06,
-      "one_month_ago": 2733.06,
-      "one_yr_ago": 2534.68,
+      "last_five_day": 2769.06,
+      "one_week_ago": 2791.37,
+      "one_month_ago": 2770.5,
+      "one_yr_ago": 2530.39,
       "yield_kg_ha": 4200,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 2791.37,
-          "arrival": 27136.03
-        },
         {
           "date": "19 Dec 2026",
           "price": 2768.47,
@@ -104,40 +99,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 2780.79,
-          "arrival": 20288.12
+          "price": 2779.41,
+          "arrival": 21317.85
         },
         {
           "date": "24 Dec 2026",
-          "price": 2800.89,
-          "arrival": 14426.29
+          "price": 2742.62,
+          "arrival": 24069.88
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 3263.53,
+          "arrival": 1229.61
         }
       ]
     },
     "maize": {
       "commodity_name": "Maize",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 2410.0,
-      "deviation_from_msp": 222.09,
-      "deviation_percent": 9.2,
+      "deviation_from_msp": 192.0,
+      "deviation_percent": 8.0,
       "official_trend": "up",
-      "current_price": 2632.09,
-      "min_price": 2619.86,
-      "max_price": 2840.2,
-      "arrival_mt": 37024.55,
+      "current_price": 2602.0,
+      "min_price": 2602.0,
+      "max_price": 2707.15,
+      "arrival_mt": 3069.55,
       "arrival_unit": "MT",
-      "last_five_day": 2643.35,
-      "one_week_ago": 2650.18,
-      "one_month_ago": 2840.2,
-      "one_yr_ago": 1753.88,
+      "last_five_day": 2639.12,
+      "one_week_ago": 2650.44,
+      "one_month_ago": 2707.15,
+      "one_yr_ago": 1853.52,
       "yield_kg_ha": 3200,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 2650.44,
-          "arrival": 77306.27
-        },
         {
           "date": "19 Dec 2026",
           "price": 2649.47,
@@ -160,40 +155,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 2660.42,
-          "arrival": 53454.8
+          "price": 2652.73,
+          "arrival": 69477.0
         },
         {
           "date": "24 Dec 2026",
-          "price": 2632.09,
-          "arrival": 37024.55
+          "price": 2633.53,
+          "arrival": 51224.37
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 2602.0,
+          "arrival": 3069.55
         }
       ]
     },
     "cotton": {
       "commodity_name": "Cotton",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 8267.0,
-      "deviation_from_msp": 1178.46,
-      "deviation_percent": 14.3,
+      "deviation_from_msp": 1138.03,
+      "deviation_percent": 13.8,
       "official_trend": "up",
-      "current_price": 9445.46,
-      "min_price": 9163.57,
-      "max_price": 9445.46,
-      "arrival_mt": 18301.8,
+      "current_price": 9405.03,
+      "min_price": 9125.41,
+      "max_price": 9439.91,
+      "arrival_mt": 1731.59,
       "arrival_unit": "MT",
-      "last_five_day": 9384.1,
-      "one_week_ago": 9267.65,
-      "one_month_ago": 9163.57,
-      "one_yr_ago": 7458.2,
+      "last_five_day": 9410.72,
+      "one_week_ago": 9285.77,
+      "one_month_ago": 9125.41,
+      "one_yr_ago": 7698.2,
       "yield_kg_ha": 1800,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 9285.77,
-          "arrival": 33575.62
-        },
         {
           "date": "19 Dec 2026",
           "price": 9374.42,
@@ -211,18 +206,23 @@
         },
         {
           "date": "22 Dec 2026",
-          "price": 9399.81,
-          "arrival": 30737.04
+          "price": 9400.47,
+          "arrival": 30877.04
         },
         {
           "date": "23 Dec 2026",
-          "price": 9405.81,
-          "arrival": 30542.06
+          "price": 9412.84,
+          "arrival": 30950.55
         },
         {
           "date": "24 Dec 2026",
-          "price": 9445.46,
-          "arrival": 18301.8
+          "price": 9439.91,
+          "arrival": 22390.52
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 9405.03,
+          "arrival": 1731.59
         }
       ]
     },
@@ -231,81 +231,71 @@
       "reported_date": "24 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 5650.0,
-      "deviation_from_msp": 5603.95,
-      "deviation_percent": 99.2,
+      "deviation_from_msp": 6778.71,
+      "deviation_percent": 120.0,
       "official_trend": "up",
-      "current_price": 11253.95,
-      "min_price": 11200.0,
-      "max_price": 14841.45,
-      "arrival_mt": 15.2,
+      "current_price": 12428.71,
+      "min_price": 12428.71,
+      "max_price": 14932.32,
+      "arrival_mt": 20.2,
       "arrival_unit": "MT",
-      "last_five_day": 14304.74,
-      "one_week_ago": 14291.94,
+      "last_five_day": 14504.52,
+      "one_week_ago": 14318.01,
       "one_month_ago": 14408.41,
       "one_yr_ago": 8748.73,
       "yield_kg_ha": 2800,
       "history": [
         {
-          "date": "18 Dec 2026",
-          "price": 14425.29,
-          "arrival": 87.0
-        },
-        {
           "date": "19 Dec 2026",
-          "price": 14678.36,
-          "arrival": 78.1
+          "price": 14685.68,
+          "arrival": 83.1
         },
         {
           "date": "20 Dec 2026",
-          "price": 11200.0,
-          "arrival": 8.0
+          "price": 13200.0,
+          "arrival": 18.0
         },
         {
           "date": "21 Dec 2026",
-          "price": 14811.88,
-          "arrival": 84.2
+          "price": 14900.81,
+          "arrival": 99.2
         },
         {
           "date": "22 Dec 2026",
-          "price": 14841.45,
-          "arrival": 77.2
+          "price": 14932.32,
+          "arrival": 92.2
         },
         {
           "date": "23 Dec 2026",
-          "price": 14151.48,
-          "arrival": 84.34
+          "price": 14370.2,
+          "arrival": 99.34
         },
         {
           "date": "24 Dec 2026",
-          "price": 11253.95,
-          "arrival": 15.2
+          "price": 12428.71,
+          "arrival": 20.2
         }
       ]
     },
     "chickpea": {
       "commodity_name": "Gram",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 5875.0,
-      "deviation_from_msp": 1372.01,
-      "deviation_percent": 23.4,
+      "deviation_from_msp": 2266.56,
+      "deviation_percent": 38.6,
       "official_trend": "up",
-      "current_price": 7247.01,
+      "current_price": 8141.56,
       "min_price": 6771.6,
-      "max_price": 7664.75,
-      "arrival_mt": 1732.18,
+      "max_price": 8141.56,
+      "arrival_mt": 194.52,
       "arrival_unit": "MT",
-      "last_five_day": 7217.91,
-      "one_week_ago": 7116.04,
-      "one_month_ago": 7664.75,
-      "one_yr_ago": 5298.41,
+      "last_five_day": 7159.67,
+      "one_week_ago": 7144.08,
+      "one_month_ago": 7262.85,
+      "one_yr_ago": 5915.27,
       "yield_kg_ha": 1200,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 7144.08,
-          "arrival": 2317.52
-        },
         {
           "date": "19 Dec 2026",
           "price": 7199.66,
@@ -328,40 +318,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 7170.25,
-          "arrival": 1845.3
+          "price": 7150.23,
+          "arrival": 2020.84
         },
         {
           "date": "24 Dec 2026",
-          "price": 7247.01,
-          "arrival": 1732.18
+          "price": 6924.08,
+          "arrival": 2164.62
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 8141.56,
+          "arrival": 194.52
         }
       ]
     },
     "pigeonpeas": {
       "commodity_name": "Tur",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 8450.0,
-      "deviation_from_msp": 1018.15,
-      "deviation_percent": 12.0,
+      "deviation_from_msp": 343.29,
+      "deviation_percent": 4.1,
       "official_trend": "up",
-      "current_price": 9468.15,
-      "min_price": 9253.18,
-      "max_price": 9685.84,
-      "arrival_mt": 3019.62,
+      "current_price": 8793.29,
+      "min_price": 8793.29,
+      "max_price": 9586.0,
+      "arrival_mt": 128.0,
       "arrival_unit": "MT",
-      "last_five_day": 9473.54,
-      "one_week_ago": 9373.88,
-      "one_month_ago": 9685.84,
-      "one_yr_ago": 6791.13,
+      "last_five_day": 9451.37,
+      "one_week_ago": 9586.0,
+      "one_month_ago": 9561.59,
+      "one_yr_ago": 6492.11,
       "yield_kg_ha": 1100,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 9586.0,
-          "arrival": 4653.74
-        },
         {
           "date": "19 Dec 2026",
           "price": 9253.18,
@@ -384,40 +374,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 9401.33,
-          "arrival": 3483.26
+          "price": 9438.01,
+          "arrival": 3998.12
         },
         {
           "date": "24 Dec 2026",
-          "price": 9468.15,
-          "arrival": 3019.62
+          "price": 9312.16,
+          "arrival": 3473.34
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 8793.29,
+          "arrival": 128.0
         }
       ]
     },
     "blackgram": {
       "commodity_name": "Urad",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 8200.0,
-      "deviation_from_msp": -605.58,
-      "deviation_percent": -7.4,
-      "official_trend": "down",
-      "current_price": 7594.42,
-      "min_price": 7453.3,
+      "deviation_from_msp": 443.95,
+      "deviation_percent": 5.4,
+      "official_trend": "up",
+      "current_price": 8643.95,
+      "min_price": 7433.27,
       "max_price": 8740.9,
-      "arrival_mt": 1082.71,
+      "arrival_mt": 72.13,
       "arrival_unit": "MT",
-      "last_five_day": 7595.19,
-      "one_week_ago": 7471.83,
-      "one_month_ago": 8415.24,
-      "one_yr_ago": 5966.64,
+      "last_five_day": 7541.41,
+      "one_week_ago": 7542.91,
+      "one_month_ago": 7731.97,
+      "one_yr_ago": 6362.9,
       "yield_kg_ha": 900,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 7542.91,
-          "arrival": 2135.0
-        },
         {
           "date": "19 Dec 2026",
           "price": 7689.46,
@@ -440,40 +430,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 7453.3,
-          "arrival": 1153.63
+          "price": 7440.82,
+          "arrival": 1328.47
         },
         {
           "date": "24 Dec 2026",
-          "price": 7594.42,
-          "arrival": 1082.71
+          "price": 7433.27,
+          "arrival": 1407.81
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 8643.95,
+          "arrival": 72.13
         }
       ]
     },
     "mungbean": {
       "commodity_name": "Moong",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 8780.0,
-      "deviation_from_msp": -577.57,
-      "deviation_percent": -6.6,
-      "official_trend": "down",
-      "current_price": 8202.43,
+      "deviation_from_msp": 1777.62,
+      "deviation_percent": 20.2,
+      "official_trend": "up",
+      "current_price": 10557.62,
       "min_price": 7629.19,
-      "max_price": 8406.03,
-      "arrival_mt": 576.76,
+      "max_price": 10557.62,
+      "arrival_mt": 73.34,
       "arrival_unit": "MT",
-      "last_five_day": 7991.7,
-      "one_week_ago": 8314.88,
-      "one_month_ago": 8406.03,
-      "one_yr_ago": 6637.07,
+      "last_five_day": 8013.51,
+      "one_week_ago": 8122.68,
+      "one_month_ago": 8099.41,
+      "one_yr_ago": 6621.54,
       "yield_kg_ha": 850,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 8122.68,
-          "arrival": 1101.65
-        },
         {
           "date": "19 Dec 2026",
           "price": 8129.98,
@@ -496,40 +486,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 7924.01,
-          "arrival": 3430.56
+          "price": 7922.99,
+          "arrival": 3437.53
         },
         {
           "date": "24 Dec 2026",
-          "price": 8202.43,
-          "arrival": 576.76
+          "price": 8157.08,
+          "arrival": 706.91
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 10557.62,
+          "arrival": 73.34
         }
       ]
     },
     "lentil": {
       "commodity_name": "Masoor",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 7000.0,
-      "deviation_from_msp": 1369.09,
-      "deviation_percent": 19.6,
+      "deviation_from_msp": 3488.51,
+      "deviation_percent": 49.8,
       "official_trend": "up",
-      "current_price": 8369.09,
+      "current_price": 10488.51,
       "min_price": 4882.37,
-      "max_price": 9481.46,
-      "arrival_mt": 311.35,
+      "max_price": 10488.51,
+      "arrival_mt": 202.8,
       "arrival_unit": "MT",
-      "last_five_day": 7907.47,
-      "one_week_ago": 7758.34,
-      "one_month_ago": 9481.46,
-      "one_yr_ago": 7166.54,
+      "last_five_day": 8246.7,
+      "one_week_ago": 7519.63,
+      "one_month_ago": 7235.25,
+      "one_yr_ago": 7935.55,
       "yield_kg_ha": 950,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 7519.63,
-          "arrival": 478.53
-        },
         {
           "date": "19 Dec 2026",
           "price": 7744.66,
@@ -552,34 +542,34 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 8229.0,
-          "arrival": 356.0
+          "price": 8170.19,
+          "arrival": 362.33
         },
         {
           "date": "24 Dec 2026",
-          "price": 8369.09,
-          "arrival": 311.35
+          "price": 8240.77,
+          "arrival": 323.95
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 10488.51,
+          "arrival": 202.8
         }
       ]
     },
     "pomegranate": {
       "commodity_name": "Pomegranate",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
       "mandis_reported": 1,
       "msp_2026_27": null,
-      "current_price": 8000.0,
-      "min_price": 8000.0,
-      "max_price": 8000.0,
+      "current_price": 15500.0,
+      "min_price": 15000.0,
+      "max_price": 16000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 10000,
       "history": [
-        {
-          "date": "14 Oct 2026",
-          "price": 7160.0,
-          "arrival": 390.0
-        },
         {
           "date": "15 Oct 2026",
           "price": 7180.0,
@@ -607,29 +597,29 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 8000.0,
+          "price": 7500.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 15500.0,
           "arrival": null
         }
       ]
     },
     "banana": {
       "commodity_name": "Banana",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 7,
+      "mandis_reported": 11,
       "msp_2026_27": null,
-      "current_price": 4164.29,
-      "min_price": 800.0,
-      "max_price": 6800.0,
+      "current_price": 5916.67,
+      "min_price": 2500.0,
+      "max_price": 11000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 35000,
       "history": [
-        {
-          "date": "16 Oct 2026",
-          "price": 1850.0,
-          "arrival": 2380.0
-        },
         {
           "date": "23 Nov 2026",
           "price": 4478.57,
@@ -657,7 +647,12 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 4164.29,
+          "price": 3250.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 5916.67,
           "arrival": null
         }
       ]
@@ -666,11 +661,11 @@
       "commodity_name": "Grapes",
       "reported_date": "24 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 2,
+      "mandis_reported": 1,
       "msp_2026_27": null,
-      "current_price": 10000.0,
-      "min_price": 7000.0,
-      "max_price": 12000.0,
+      "current_price": 12000.0,
+      "min_price": 8000.0,
+      "max_price": 14000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 20000,
@@ -707,29 +702,24 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 10000.0,
+          "price": 12000.0,
           "arrival": null
         }
       ]
     },
     "apple": {
       "commodity_name": "Apple",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
       "mandis_reported": 3,
       "msp_2026_27": null,
-      "current_price": 4366.67,
-      "min_price": 3800.0,
-      "max_price": 5100.0,
+      "current_price": 3616.67,
+      "min_price": 2800.0,
+      "max_price": 4500.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 12000,
       "history": [
-        {
-          "date": "15 Oct 2026",
-          "price": 7380.0,
-          "arrival": 1140.0
-        },
         {
           "date": "16 Oct 2026",
           "price": 7400.0,
@@ -757,29 +747,29 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 4366.67,
+          "price": 8500.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 3616.67,
           "arrival": null
         }
       ]
     },
     "mango": {
       "commodity_name": "Mango",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 1,
+      "mandis_reported": 3,
       "msp_2026_27": null,
-      "current_price": 5000.0,
-      "min_price": 4500.0,
-      "max_price": 5500.0,
+      "current_price": 6133.33,
+      "min_price": 4000.0,
+      "max_price": 8000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 8000,
       "history": [
-        {
-          "date": "15 Oct 2026",
-          "price": 3940.0,
-          "arrival": 630.0
-        },
         {
           "date": "16 Oct 2026",
           "price": 3950.0,
@@ -807,29 +797,29 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 5000.0,
+          "price": 3300.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 6133.33,
           "arrival": null
         }
       ]
     },
     "orange": {
       "commodity_name": "Orange",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 2,
+      "mandis_reported": 1,
       "msp_2026_27": null,
-      "current_price": 4500.0,
-      "min_price": 2500.0,
-      "max_price": 7000.0,
+      "current_price": 11000.0,
+      "min_price": 10000.0,
+      "max_price": 12000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 14000,
       "history": [
-        {
-          "date": "15 Oct 2026",
-          "price": 3590.0,
-          "arrival": 710.0
-        },
         {
           "date": "16 Oct 2026",
           "price": 3600.0,
@@ -857,29 +847,29 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 4500.0,
+          "price": 8125.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 11000.0,
           "arrival": null
         }
       ]
     },
     "papaya": {
       "commodity_name": "Papaya",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 1,
+      "mandis_reported": 4,
       "msp_2026_27": null,
-      "current_price": 800.0,
-      "min_price": 500.0,
-      "max_price": 1000.0,
+      "current_price": 2937.5,
+      "min_price": 2500.0,
+      "max_price": 4000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 40000,
       "history": [
-        {
-          "date": "16 Oct 2026",
-          "price": 1650.0,
-          "arrival": 1410.0
-        },
         {
           "date": "23 Nov 2026",
           "price": 3375.0,
@@ -907,29 +897,29 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 800.0,
+          "price": 2400.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 2937.5,
           "arrival": null
         }
       ]
     },
     "watermelon": {
       "commodity_name": "Watermelon",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "data_gov_apmc",
-      "mandis_reported": 2,
+      "mandis_reported": 1,
       "msp_2026_27": null,
-      "current_price": 1850.0,
+      "current_price": 1500.0,
       "min_price": 1000.0,
-      "max_price": 2400.0,
+      "max_price": 2000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 25000,
       "history": [
-        {
-          "date": "14 Oct 2026",
-          "price": 1240.0,
-          "arrival": 1700.0
-        },
         {
           "date": "15 Oct 2026",
           "price": 1245.0,
@@ -957,7 +947,12 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 1850.0,
+          "price": 2750.0,
+          "arrival": null
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 1500.0,
           "arrival": null
         }
       ]
@@ -968,9 +963,9 @@
       "source_api": "data_gov_apmc",
       "mandis_reported": 1,
       "msp_2026_27": null,
-      "current_price": 2500.0,
-      "min_price": 2000.0,
-      "max_price": 3000.0,
+      "current_price": 7500.0,
+      "min_price": 7000.0,
+      "max_price": 8000.0,
       "arrival_mt": null,
       "arrival_unit": "MT",
       "yield_kg_ha": 18000,
@@ -1007,7 +1002,7 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 2500.0,
+          "price": 7500.0,
           "arrival": null
         }
       ]
@@ -1075,17 +1070,12 @@
       "max_price": 24281.24,
       "arrival_mt": 60.3,
       "arrival_unit": "MT",
-      "last_five_day": 16349.41,
+      "last_five_day": 16336.9,
       "one_week_ago": 17505.74,
       "one_month_ago": 24281.24,
       "one_yr_ago": 18116.72,
       "yield_kg_ha": 8000,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 16568.73,
-          "arrival": 125.6
-        },
         {
           "date": "19 Dec 2026",
           "price": 14686.89,
@@ -1108,8 +1098,8 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 16057.46,
-          "arrival": 163.19
+          "price": 16023.93,
+          "arrival": 166.19
         },
         {
           "date": "24 Dec 2026",
@@ -1212,20 +1202,20 @@
     },
     "sugarcane": {
       "commodity_name": "Sugarcane",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 285.0,
       "deviation_from_msp": 145.0,
       "deviation_percent": 50.9,
       "official_trend": "up",
       "current_price": 430.0,
-      "min_price": 342.0,
+      "min_price": 300.0,
       "max_price": 430.0,
-      "arrival_mt": 50.0,
+      "arrival_mt": 10.0,
       "arrival_unit": "MT",
-      "last_five_day": 400.67,
+      "last_five_day": 402.5,
       "one_week_ago": null,
-      "one_month_ago": null,
+      "one_month_ago": 300.0,
       "one_yr_ago": null,
       "yield_kg_ha": 74000,
       "history": [
@@ -1243,33 +1233,33 @@
           "date": "24 Dec 2026",
           "price": 430.0,
           "arrival": 50.0
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 430.0,
+          "arrival": 10.0
         }
       ]
     },
     "bajra": {
       "commodity_name": "Bajra",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 2900.0,
-      "deviation_from_msp": -213.87,
-      "deviation_percent": -7.4,
-      "official_trend": "down",
-      "current_price": 2686.13,
-      "min_price": 2570.89,
-      "max_price": 2686.13,
-      "arrival_mt": 1632.02,
+      "deviation_from_msp": 112.22,
+      "deviation_percent": 3.9,
+      "official_trend": "up",
+      "current_price": 3012.22,
+      "min_price": 2581.89,
+      "max_price": 3012.22,
+      "arrival_mt": 302.31,
       "arrival_unit": "MT",
-      "last_five_day": 2638.67,
-      "one_week_ago": 2633.55,
-      "one_month_ago": 2570.89,
-      "one_yr_ago": 2441.93,
+      "last_five_day": 2631.24,
+      "one_week_ago": 2587.28,
+      "one_month_ago": 2595.01,
+      "one_yr_ago": 2437.02,
       "yield_kg_ha": 1850,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 2587.28,
-          "arrival": 5987.12
-        },
         {
           "date": "19 Dec 2026",
           "price": 2583.07,
@@ -1292,40 +1282,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 2582.48,
-          "arrival": 5105.86
+          "price": 2581.89,
+          "arrival": 5249.07
         },
         {
           "date": "24 Dec 2026",
-          "price": 2686.13,
-          "arrival": 1632.02
+          "price": 2598.29,
+          "arrival": 4482.14
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 3012.22,
+          "arrival": 302.31
         }
       ]
     },
     "barley": {
       "commodity_name": "Barley",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 2150.0,
-      "deviation_from_msp": 826.38,
-      "deviation_percent": 38.4,
+      "deviation_from_msp": 736.67,
+      "deviation_percent": 34.3,
       "official_trend": "up",
-      "current_price": 2976.38,
-      "min_price": 2295.18,
+      "current_price": 2886.67,
+      "min_price": 2616.99,
       "max_price": 2989.55,
-      "arrival_mt": 11.47,
+      "arrival_mt": 1.5,
       "arrival_unit": "MT",
-      "last_five_day": 2838.01,
-      "one_week_ago": 2825.39,
-      "one_month_ago": 2295.18,
-      "one_yr_ago": 2292.48,
+      "last_five_day": 2834.44,
+      "one_week_ago": 2901.31,
+      "one_month_ago": 2728.82,
+      "one_yr_ago": 2262.64,
       "yield_kg_ha": 3100,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 2901.31,
-          "arrival": 253.39
-        },
         {
           "date": "19 Dec 2026",
           "price": 2836.48,
@@ -1348,40 +1338,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 2605.94,
-          "arrival": 106.8
+          "price": 2616.99,
+          "arrival": 109.38
         },
         {
           "date": "24 Dec 2026",
-          "price": 2976.38,
-          "arrival": 11.47
+          "price": 2828.81,
+          "arrival": 108.7
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 2886.67,
+          "arrival": 1.5
         }
       ]
     },
     "jowar": {
       "commodity_name": "Jowar",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 4023.0,
-      "deviation_from_msp": 1381.4,
-      "deviation_percent": 34.3,
+      "deviation_from_msp": 1850.12,
+      "deviation_percent": 46.0,
       "official_trend": "up",
-      "current_price": 5404.4,
+      "current_price": 5873.12,
       "min_price": 3010.77,
-      "max_price": 5404.4,
-      "arrival_mt": 597.0,
+      "max_price": 5873.12,
+      "arrival_mt": 119.98,
       "arrival_unit": "MT",
-      "last_five_day": 4979.6,
-      "one_week_ago": 4450.9,
-      "one_month_ago": 4387.97,
-      "one_yr_ago": 3896.02,
+      "last_five_day": 5085.04,
+      "one_week_ago": 4729.78,
+      "one_month_ago": 4008.02,
+      "one_yr_ago": 4028.51,
       "yield_kg_ha": 1650,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 4729.78,
-          "arrival": 844.32
-        },
         {
           "date": "19 Dec 2026",
           "price": 4834.89,
@@ -1404,40 +1394,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 5139.33,
-          "arrival": 910.45
+          "price": 5317.71,
+          "arrival": 1025.79
         },
         {
           "date": "24 Dec 2026",
-          "price": 5404.4,
-          "arrival": 597.0
+          "price": 5051.18,
+          "arrival": 766.78
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 5873.12,
+          "arrival": 119.98
         }
       ]
     },
     "ragi": {
       "commodity_name": "Ragi",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 5205.0,
-      "deviation_from_msp": -1953.38,
-      "deviation_percent": -37.5,
-      "official_trend": "down",
-      "current_price": 3251.62,
+      "deviation_from_msp": 341.0,
+      "deviation_percent": 6.6,
+      "official_trend": "up",
+      "current_price": 5546.0,
       "min_price": 3247.33,
-      "max_price": 3497.26,
-      "arrival_mt": 232.1,
+      "max_price": 5546.0,
+      "arrival_mt": 0.5,
       "arrival_unit": "MT",
-      "last_five_day": 3315.25,
-      "one_week_ago": 3272.42,
-      "one_month_ago": 3430.82,
-      "one_yr_ago": 3413.19,
+      "last_five_day": 3318.43,
+      "one_week_ago": 3497.26,
+      "one_month_ago": 3250.46,
+      "one_yr_ago": 3756.36,
       "yield_kg_ha": 1750,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 3497.26,
-          "arrival": 854.3
-        },
         {
           "date": "19 Dec 2026",
           "price": 3279.15,
@@ -1465,35 +1455,35 @@
         },
         {
           "date": "24 Dec 2026",
-          "price": 3251.62,
-          "arrival": 232.1
+          "price": 3251.61,
+          "arrival": 232.2
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 5546.0,
+          "arrival": 0.5
         }
       ]
     },
     "groundnut": {
       "commodity_name": "Groundnut",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 7517.0,
-      "deviation_from_msp": -151.59,
-      "deviation_percent": -2.0,
+      "deviation_from_msp": -274.05,
+      "deviation_percent": -3.6,
       "official_trend": "down",
-      "current_price": 7365.41,
+      "current_price": 7242.95,
       "min_price": 7161.11,
       "max_price": 8454.63,
-      "arrival_mt": 5205.13,
+      "arrival_mt": 2169.48,
       "arrival_unit": "MT",
-      "last_five_day": 7261.85,
-      "one_week_ago": 7347.95,
-      "one_month_ago": 7532.84,
-      "one_yr_ago": 6106.56,
+      "last_five_day": 7236.49,
+      "one_week_ago": 7249.36,
+      "one_month_ago": 7504.97,
+      "one_yr_ago": 6105.3,
       "yield_kg_ha": 1950,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 7249.36,
-          "arrival": 11004.0
-        },
         {
           "date": "19 Dec 2026",
           "price": 7187.51,
@@ -1516,40 +1506,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 7311.16,
-          "arrival": 10915.48
+          "price": 7300.31,
+          "arrival": 11075.83
         },
         {
           "date": "24 Dec 2026",
-          "price": 7365.41,
-          "arrival": 5205.13
+          "price": 7266.95,
+          "arrival": 6748.04
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 7242.95,
+          "arrival": 2169.48
         }
       ]
     },
     "mustard": {
       "commodity_name": "Mustard",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 6200.0,
-      "deviation_from_msp": 1839.6,
-      "deviation_percent": 29.7,
+      "deviation_from_msp": 2411.31,
+      "deviation_percent": 38.9,
       "official_trend": "up",
-      "current_price": 8039.6,
+      "current_price": 8611.31,
       "min_price": 7655.45,
-      "max_price": 9394.44,
-      "arrival_mt": 828.84,
+      "max_price": 9260.22,
+      "arrival_mt": 39.56,
       "arrival_unit": "MT",
-      "last_five_day": 8052.95,
-      "one_week_ago": 8241.62,
-      "one_month_ago": 9394.44,
-      "one_yr_ago": 6585.6,
+      "last_five_day": 8060.47,
+      "one_week_ago": 8059.22,
+      "one_month_ago": 9260.22,
+      "one_yr_ago": 6628.22,
       "yield_kg_ha": 1550,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 8059.22,
-          "arrival": 1972.05
-        },
         {
           "date": "19 Dec 2026",
           "price": 7655.45,
@@ -1572,40 +1562,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 8080.47,
-          "arrival": 1148.14
+          "price": 8078.78,
+          "arrival": 1187.46
         },
         {
           "date": "24 Dec 2026",
-          "price": 8039.6,
-          "arrival": 828.84
+          "price": 8069.58,
+          "arrival": 1127.21
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 8611.31,
+          "arrival": 39.56
         }
       ]
     },
     "soybean": {
       "commodity_name": "Soyabean",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": 5708.0,
-      "deviation_from_msp": 1428.09,
-      "deviation_percent": 25.0,
+      "deviation_from_msp": 1584.69,
+      "deviation_percent": 27.8,
       "official_trend": "up",
-      "current_price": 7136.09,
-      "min_price": 7092.18,
-      "max_price": 7472.3,
-      "arrival_mt": 17739.38,
+      "current_price": 7292.69,
+      "min_price": 7135.55,
+      "max_price": 7514.82,
+      "arrival_mt": 230.89,
       "arrival_unit": "MT",
-      "last_five_day": 7195.63,
-      "one_week_ago": 7092.18,
-      "one_month_ago": 7472.3,
-      "one_yr_ago": 4475.19,
+      "last_five_day": 7195.46,
+      "one_week_ago": 7170.83,
+      "one_month_ago": 7514.82,
+      "one_yr_ago": 4558.27,
       "yield_kg_ha": 1450,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 7170.83,
-          "arrival": 20516.93
-        },
         {
           "date": "19 Dec 2026",
           "price": 7155.49,
@@ -1628,40 +1618,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 7219.89,
-          "arrival": 18761.47
+          "price": 7223.01,
+          "arrival": 19432.67
         },
         {
           "date": "24 Dec 2026",
-          "price": 7136.09,
-          "arrival": 17739.38
+          "price": 7135.55,
+          "arrival": 19509.19
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 7292.69,
+          "arrival": 230.89
         }
       ]
     },
     "onion": {
       "commodity_name": "Onion",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": null,
       "deviation_from_msp": null,
       "deviation_percent": null,
       "official_trend": "stable",
-      "current_price": 1706.92,
-      "min_price": 1706.92,
-      "max_price": 3723.81,
-      "arrival_mt": 43231.35,
+      "current_price": 1843.19,
+      "min_price": 1677.25,
+      "max_price": 3407.24,
+      "arrival_mt": 6488.96,
       "arrival_unit": "MT",
-      "last_five_day": 1896.51,
-      "one_week_ago": 2142.13,
-      "one_month_ago": 3723.81,
-      "one_yr_ago": 1288.57,
+      "last_five_day": 1905.77,
+      "one_week_ago": 2149.63,
+      "one_month_ago": 3407.24,
+      "one_yr_ago": 1475.94,
       "yield_kg_ha": 18500,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 2149.63,
-          "arrival": 71304.07
-        },
         {
           "date": "19 Dec 2026",
           "price": 2067.27,
@@ -1684,40 +1674,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 1712.52,
-          "arrival": 70577.66
+          "price": 1928.61,
+          "arrival": 79882.33
         },
         {
           "date": "24 Dec 2026",
-          "price": 1706.92,
-          "arrival": 43231.35
+          "price": 1677.25,
+          "arrival": 56741.17
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 1843.19,
+          "arrival": 6488.96
         }
       ]
     },
     "potato": {
       "commodity_name": "Potato",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": null,
       "deviation_from_msp": null,
       "deviation_percent": null,
       "official_trend": "stable",
-      "current_price": 1055.44,
-      "min_price": 810.32,
-      "max_price": 1055.44,
-      "arrival_mt": 18706.32,
+      "current_price": 1016.93,
+      "min_price": 731.83,
+      "max_price": 1049.61,
+      "arrival_mt": 5814.5,
       "arrival_unit": "MT",
-      "last_five_day": 899.76,
-      "one_week_ago": 810.32,
-      "one_month_ago": 832.52,
-      "one_yr_ago": 939.43,
+      "last_five_day": 855.0,
+      "one_week_ago": 839.71,
+      "one_month_ago": 788.66,
+      "one_yr_ago": 871.64,
       "yield_kg_ha": 23000,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 839.71,
-          "arrival": 61008.42
-        },
         {
           "date": "19 Dec 2026",
           "price": 884.4,
@@ -1740,40 +1730,40 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 848.04,
-          "arrival": 47419.37
+          "price": 933.76,
+          "arrival": 54717.56
         },
         {
           "date": "24 Dec 2026",
-          "price": 1055.44,
-          "arrival": 18706.32
+          "price": 731.83,
+          "arrival": 62429.17
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 1016.93,
+          "arrival": 5814.5
         }
       ]
     },
     "tomato": {
       "commodity_name": "Tomato",
-      "reported_date": "24 Dec 2026",
+      "reported_date": "25 Dec 2026",
       "source_api": "agmarknet_v1",
       "msp_2026_27": null,
       "deviation_from_msp": null,
       "deviation_percent": null,
       "official_trend": "stable",
-      "current_price": 1362.44,
+      "current_price": 1458.09,
       "min_price": 1233.71,
-      "max_price": 2066.01,
-      "arrival_mt": 7090.69,
+      "max_price": 1948.3,
+      "arrival_mt": 2650.89,
       "arrival_unit": "MT",
-      "last_five_day": 1511.82,
-      "one_week_ago": 1554.79,
-      "one_month_ago": 2066.01,
-      "one_yr_ago": 3343.77,
+      "last_five_day": 1535.08,
+      "one_week_ago": 1487.22,
+      "one_month_ago": 1948.3,
+      "one_yr_ago": 3396.43,
       "yield_kg_ha": 24000,
       "history": [
-        {
-          "date": "18 Dec 2026",
-          "price": 1487.22,
-          "arrival": 13610.38
-        },
         {
           "date": "19 Dec 2026",
           "price": 1396.85,
@@ -1796,13 +1786,18 @@
         },
         {
           "date": "23 Dec 2026",
-          "price": 1337.47,
-          "arrival": 11688.43
+          "price": 1422.42,
+          "arrival": 12444.97
         },
         {
           "date": "24 Dec 2026",
-          "price": 1362.44,
-          "arrival": 7090.69
+          "price": 1280.66,
+          "arrival": 10503.9
+        },
+        {
+          "date": "25 Dec 2026",
+          "price": 1458.09,
+          "arrival": 2650.89
         }
       ]
     }
